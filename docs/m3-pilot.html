@@ -124,6 +124,22 @@
 </tbody></table></div>
 <div class="note"><span class="note-t">자체 정의가 많으면 미달인가</span>아니다. '외부 어휘 IRI 매핑 / 자체 정의'는 표준초안 4.1(객체)과 4.3(어휘 바인딩)의 행을 센 값이다. 자체 정의가 많다는 것은 도메인 고유 개념이 많다는 뜻이며, 자체 정의 요소도 TTA 네임스페이스의 IRI를 받으므로 ① 시맨틱은 2등급이다.</div>
 
+<h3 id="maturity">성숙도 계산 근거</h3>
+<p><a href="m3-annex.html" class="pop" target="_blank" rel="noopener">별표 10</a> 제3부의 산식을 쓴다.</p>
+<div class="note"><span class="note-t">산식</span><strong>성숙도 = 등급 합계 ÷ (적용 구성요소 수 × 2)</strong>
+<br>⑤ 운영 시맨틱은 ML 학습·검증 데이터세트를 기술하는 표준에만 적용한다. 그래서 ML이 아닌 표준은 ⑤를 N/A로 빼고 분모를 <strong>12</strong>(6개 × 2점)로, ③ AI 데이터세트는 <strong>14</strong>(7개 × 2점)로 계산한다.</div>
+<div class="tablebox"><table class="grid">
+<thead><tr><th>표준</th><th>분모</th><th>개정 전 등급 합계</th><th>개정 전</th><th>개정 후 등급 합계</th><th>개정 후</th></tr></thead>
+<tbody>
+<tr><td class="rh">0310</td><td>12</td><td>0+1+1+0+1+0 = 3</td><td>25%</td><td>2+2+2+0+2+0 = 8</td><td><span class="mat">67%</span></td></tr>
+<tr><td class="rh">0976</td><td>12</td><td>1+1+1+1+0+1 = 5</td><td>42%</td><td>2+2+2+2+0+2 = 10</td><td><span class="mat">83%</span></td></tr>
+<tr><td class="rh">1510</td><td>12</td><td>1+1+2+1+0+0 = 5</td><td>42%</td><td>2+2+2+2+0+0 = 8</td><td><span class="mat">67%</span></td></tr>
+<tr><td class="rh">1530</td><td>12</td><td>0+1+1+0+0+0 = 2</td><td>17%</td><td>2+2+2+2+0+0 = 8</td><td><span class="mat">67%</span></td></tr>
+<tr><td class="rh">1594</td><td>14</td><td>2+1+2+2+1+1+2 = 11</td><td>79%</td><td>2×7 = 14</td><td><span class="mat">100%</span></td></tr>
+</tbody></table></div>
+<p>합계는 ①②③④(⑤)⑥⑦ 순서로 더했다. 평균은 40.7%에서 76.7%로 올랐고, 위 표에는 반올림해 41% → 77%로 적었다. 개정 전 등급은 원 표준의 현행 진단 결과이고, 개정 후 등급은 개정 초안의 증빙을 보고 에디터가 매긴 값이다(<a href="m3-form-21-1.html" class="pop" target="_blank" rel="noopener">별지 제21-1호서식</a> 1부).</p>
+<div class="note warn"><span class="note-t">성숙도는 프로파일이 다른 표준끼리 비교하는 숫자가 아니다</span>산식은 ⑤만 빼고, 그 프로파일에서 요구하지 않는 구성요소도 분모에 넣는다. 0310(④ 품질 지표)은 <a href="m3-annex.html" class="pop" target="_blank" rel="noopener">별표 10</a> 제2부가 "출처·운영이 붙을 곳이 없다"고 한 프로파일인데도 ④·⑦의 0점이 분모에 들어가서, 목표를 모두 달성해도 67%에 머문다. 그래서 합격 여부는 성숙도가 아니라 <strong>"프로파일별 필수 구성요소가 모두 2등급인가"</strong>로 따로 판정한다(<a href="m3-form-21-1.html" class="pop" target="_blank" rel="noopener">별지 제21-1호서식</a> 5부). 다섯 표준이 성숙도는 달라도 판정이 모두 '충족'인 이유다.</div>
+
 <h2>3. 표준별로 무엇이 달라졌나</h2>
 
 <h3>0310 자율주행 학습용 데이터 품질 검증 지침 <span class="tag">④ 품질 지표 · 25% → 67%</span></h3>
