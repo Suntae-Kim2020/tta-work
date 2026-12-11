@@ -58,7 +58,7 @@
 
 이 절이 AI-Ready 개정의 핵심이며, 모든 기계가독 부속서가 파생되는 원천이다. 원 표준 6.2절은 클래스 19개의 속성 표(<표 6-1>~<표 6-19>)에 속성 162행을 정의한다. 이 표준은 같은 속성(같은 접두어·이름)을 하나로 묶고 원 표준의 행을 빠짐없이 대응시켜 **객체 24개와 요소 139개**로 규정한다(<표 4-1>의 '원 표준 근거'). 원 표준이 본문에서만 서술한 연결 속성 3개(`hasFile`·`hasConfiguration`·`accessService`)도 요소로 두었고, AI-Ready 개정으로 신설한 요소는 `wasDerivedFrom`·`accessRights`와 단위 코드 2개(`unitCode`·`metricUnitCode`)다.
 
-컬럼이 14개로 많으므로 <표 6-5>의 허용에 따라 표를 셋으로 나누었다 — <표 4-1>은 요소의 의미(요소 이름·표시명·정의·기본값·예시), <표 4-2>는 값의 형식(데이터 유형·값 영역·다중성·필수 여부·단위), <표 4-3>은 어휘 바인딩(출처·버전·전역 어휘 식별자·비고)이다. 세 표는 요소 이름으로 이어진다.
+컬럼이 14개로 많으므로 <표 6-5>의 허용에 따라 표를 셋으로 나누었다 — <표 4-1>은 요소의 의미(요소 이름·표시명·정의·기본값·예시), <표 4-2>는 값의 형식(데이터 유형·값 영역·다중성·필수 여부·단위), <표 4-3>은 어휘 바인딩(출처·버전·전역 어휘 식별자·비고)이다. 세 표는 요소 이름으로 이어진다. <표 4-3>의 버전 컬럼은 이 개정이 채택될 때 부여되는 판(R1)을 적는다. 이 개정에서 모든 요소에 전역 어휘 식별자·값 형식 컬럼이 새로 붙으므로, 원 표준에 있던 요소도 마지막으로 바뀐 판은 R1이다.
 
 > **작성 원칙.** 정의는 원 표준의 속성 '설명'과 클래스 설명(6.2절)·용어 정의(3절)를 이 표준의 말로 계승하고, 외부 어휘의 정의문은 옮겨 적지 않는다(작성지침 6.5.3). 예시는 원 표준의 설명에 든 예와 부록 Ⅰ의 RDF 예에서 가져왔으며, 원 표준에 예가 없으면 그렇게 적었다. 요소 이름(직렬화 키)은 원 표준의 속성명을 그대로 쓴다. 원 표준이 실재하지 않는 외부 어휘 용어(예: `dct:documentTitle`, `dct:trainingStartDate`)로 표기한 속성은 같은 뜻의 실재 용어에 매핑하고 비고에 원 표기를 남겼다. 필수 여부는 원 표준의 M/R/O를 객체별로 옮겼다 — M은 필수, R(권장)은 선택(권장), O는 선택이다. 하위 객체(`TrainingSet`·`ValidationSet`·`TestSet` ← `Dataset`, `HyperParameter` ← `Parameter`)는 상위 객체의 요소와 필수 여부를 상속한다. 다중성은 원 표준에 규정이 없어 이 개정에서 한 객체에 올 수 있는 **최대 개수**로 정했으며, 최소 개수는 필수 여부를 따른다(필수이면 1개 이상).
 
@@ -391,145 +391,145 @@
 
 | 요소 이름 | 출처 | 버전 | 전역 어휘 식별자(IRI) | 비고 |
 |---|---|---|---|---|
-| `identifier` | DCMI Metadata Terms | 이번 AI-Ready 개정판 | `http://purl.org/dc/terms/identifier` | 해당 없음 |
-| `modelName` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#modelName` |
-| `description` | DCMI Metadata Terms | 이번 AI-Ready 개정판 | `http://purl.org/dc/terms/description` | 해당 없음 |
-| `modelArchitecture` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#modelArchitecture` |
-| `framework` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#framework` |
-| `softwareVersion` | schema.org | 이번 AI-Ready 개정판 | `https://schema.org/softwareVersion` | 해당 없음 |
-| `releaseDate` | DCMI Metadata Terms | 이번 AI-Ready 개정판 | `http://purl.org/dc/terms/issued` | 원 표준 표기 dct:releaseDate — DCMI의 dct:issued로 매핑(부록 Ⅰ 예와 같음) |
-| `license` | DCMI Metadata Terms | 이번 AI-Ready 개정판 | `http://purl.org/dc/terms/license` | 범위가 객체마다 다르다(모델 xsd:anyURI, 데이터세트·문서 rdfs:Literal) — 형상별로 검증 |
-| `library` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#library` |
-| `language` | DCMI Metadata Terms | 이번 AI-Ready 개정판 | `http://purl.org/dc/terms/language` | 해당 없음 |
-| `organization` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#organization` |
-| `modelSize` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#modelSize`. 원 표준은 단위를 정하지 않는다(파라미터 수 또는 용량) |
-| `hasTask` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#hasTask` |
-| `hasDocument` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#hasDocument` |
-| `sourceCode` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#sourceCode` |
-| `providedQuants` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#providedQuants` |
-| `adapters` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#adapters` |
-| `finetunes` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#finetunes` |
-| `hasDerivativeRelation` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#hasDerivativeRelation` |
-| `intendedUse` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#intendedUse` |
-| `hasTrainingProcess` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#hasTrainingProcess` |
-| `hasExecutionEnvironment` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#hasExecutionEnvironment` |
-| `hasRepository` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#hasRepository`. 원 표준 범위 표기 koai:repositoryURL(정의되지 않은 클래스) — 저장소 URL을 IRI로 적는다 |
-| `workExample` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#workExample` |
-| `downloadCount` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#downloadCount` |
-| `likeCount` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#likeCount` |
-| `downloadsAllTime` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#downloadsAllTime` |
-| `workExampleUrl` | schema.org | 이번 AI-Ready 개정판 | `https://schema.org/workExample` | 원 표준 속성명 workExample(schema) — <표 6-1> #24 koai:workExample과 이름이 겹쳐 직렬화 키만 workExampleUrl로 구분 |
-| `hasSpaceDemo` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#hasSpaceDemo` |
-| `additionalProperty` | schema.org | 이번 AI-Ready 개정판 | `https://schema.org/additionalProperty` | 해당 없음 |
-| `modelType` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#modelType` |
-| `landingPage` | Data Catalog Vocabulary (DCAT) 3 | 이번 AI-Ready 개정판 | `http://www.w3.org/ns/dcat#landingPage` | 해당 없음 |
-| `hasSafetensors` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#hasSafetensors` |
-| `hasModelCard` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#hasModelCard` |
-| `hasFile` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#hasFile`. 원 표준은 본문에서만 서술하고 필수 여부를 정하지 않아 선택으로 둔다 |
-| `hasConfiguration` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#hasConfiguration`. 원 표준은 본문에서만 서술하고 필수 여부를 정하지 않아 선택으로 둔다 |
-| `accessService` | Data Catalog Vocabulary (DCAT) 3 | 이번 AI-Ready 개정판 | `http://www.w3.org/ns/dcat#accessService` | 원 표준은 본문에서만 서술하고 필수 여부를 정하지 않아 선택으로 둔다 |
-| `wasDerivedFrom` | PROV-O: The PROV Ontology | 이번 AI-Ready 개정판 | `http://www.w3.org/ns/prov#wasDerivedFrom` | 해당 없음 |
-| `derivativeModel` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#derivativeModel` |
-| `derivativeMethod` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#derivativeMethod`. 원 표준 부록 Ⅰ 예의 'Fine-tuning'은 Finetune에 해당 |
-| `derivativeDate` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#derivativeDate` |
-| `derivativeNote` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#derivativeNote` |
-| `title` | DCMI Metadata Terms | 이번 AI-Ready 개정판 | `http://purl.org/dc/terms/title` | 해당 없음 |
-| `creator` | DCMI Metadata Terms | 이번 AI-Ready 개정판 | `http://purl.org/dc/terms/creator` | 해당 없음 |
-| `created` | DCMI Metadata Terms | 이번 AI-Ready 개정판 | `http://purl.org/dc/terms/created` | 해당 없음 |
-| `modified` | DCMI Metadata Terms | 이번 AI-Ready 개정판 | `http://purl.org/dc/terms/modified` | 해당 없음 |
-| `keyword` | Data Catalog Vocabulary (DCAT) 3 | 이번 AI-Ready 개정판 | `http://www.w3.org/ns/dcat#keyword` | 해당 없음 |
-| `theme` | Data Catalog Vocabulary (DCAT) 3 | 이번 AI-Ready 개정판 | `http://www.w3.org/ns/dcat#theme` | 원 표준 범위 rdfs:Literal, 본문 6.2.3은 SKOS 개념 연계를 서술 — 문자열과 개념 IRI를 모두 허용 |
-| `distribution` | Data Catalog Vocabulary (DCAT) 3 | 이번 AI-Ready 개정판 | `http://www.w3.org/ns/dcat#distribution` | 해당 없음 |
-| `providedByPlatform` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#providedByPlatform` |
-| `private` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#private`. 원 표준 범위 rdfs:Literal, 값 true·false — 불리언으로 적는다 |
-| `dataType` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#dataType` |
-| `supportsTask` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#supportsTask` |
-| `relatedAImodel` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#relatedAImodel` |
-| `datasetVersion` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#datasetVersion`. 원 표준이 같은 속성을 두 번 정의(#16 선택 '버전 번호', #27 필수 '버전 문자열') — 하나로 묶고 #27의 필수를 따름 |
-| `rowCount` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#rowCount` |
-| `columnCount` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#columnCount` |
-| `datasetSize` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#datasetSize`. 원 표준은 단위를 정하지 않는다 |
-| `isPartOf` | DCMI Metadata Terms | 이번 AI-Ready 개정판 | `http://purl.org/dc/terms/isPartOf` | 해당 없음 |
-| `prevVersion` | Data Catalog Vocabulary (DCAT) 3 | 이번 AI-Ready 개정판 | `http://www.w3.org/ns/dcat#previousVersion` | 원 표준 표기 dcat:prevVersion — DCAT 3에 없는 용어여서 같은 뜻의 dcat:previousVersion으로 매핑 |
-| `nextVersion` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#nextVersion`. 원 표준 표기 dcat:nextVersion은 DCAT 3에 없는 용어 |
-| `isSplitOf` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#isSplitOf` |
-| `accessRights` | DCMI Metadata Terms | 이번 AI-Ready 개정판 | `http://purl.org/dc/terms/accessRights` | 해당 없음 |
-| `taskIdentifier` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#taskIdentifier` |
-| `taskName` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#taskName` |
-| `taskCategory` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#taskCategory` |
-| `inputFormat` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#inputFormat` |
-| `outputFormat` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#outputFormat` |
-| `hasEvaluationMetric` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#hasEvaluationMetric` |
-| `parameterName` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#parameterName` |
-| `parameterValue` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#parameterValue` |
-| `parameterType` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#parameterType` |
-| `unit` | QUDT Schema | 이번 AI-Ready 개정판 | `http://qudt.org/schema/qudt/unit` | 원 표준 koai:unit(자유 텍스트 '%, sec, tokens')을 QUDT 단위 IRI로 승격. 원 표기는 unitCode(UCUM)로 함께 적는다 |
-| `unitCode` | QUDT Schema | 이번 AI-Ready 개정판 | `http://qudt.org/schema/qudt/ucumCode` | 리터럴 유형 qudt:UCUMcs. 'sec'의 UCUM 정규 코드는 's' |
-| `usedForPhase` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#usedForPhase` |
-| `tunable` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#tunable` |
-| `defaultValue` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#defaultValue` |
-| `recommendedRange` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#recommendedRange` |
-| `metricName` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#metricName` |
-| `metricDescription` | DCMI Metadata Terms | 이번 AI-Ready 개정판 | `http://purl.org/dc/terms/description` | 원 표준 표기 dct:metricDescription — DCMI의 dct:description으로 매핑 |
-| `metricType` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#metricType` |
-| `preferredDirection` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#preferredDirection` |
-| `hasFormula` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#hasFormula` |
-| `usedInTask` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#usedInTask` |
-| `referenceURL` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#referenceURL` |
-| `metricUnit` | QUDT Schema | 이번 AI-Ready 개정판 | `http://qudt.org/schema/qudt/unit` | 원 표준 koai:metricUnit(자유 텍스트 '비율, %, 점수')을 QUDT 단위 IRI로 승격 |
-| `metricUnitCode` | QUDT Schema | 이번 AI-Ready 개정판 | `http://qudt.org/schema/qudt/ucumCode` | 리터럴 유형 qudt:UCUMcs |
-| `documentTitle` | DCMI Metadata Terms | 이번 AI-Ready 개정판 | `http://purl.org/dc/terms/title` | 원 표준 표기 dct:documentTitle — DCMI의 dct:title로 매핑 |
-| `documentAbstract` | DCMI Metadata Terms | 이번 AI-Ready 개정판 | `http://purl.org/dc/terms/abstract` | 원 표준 표기 dct:documentAbstract — dct:abstract로 매핑 |
-| `documentFormat` | DCMI Metadata Terms | 이번 AI-Ready 개정판 | `http://purl.org/dc/terms/format` | 원 표준 표기 dct:documentFormat — dct:format으로 매핑 |
-| `documentLanguage` | DCMI Metadata Terms | 이번 AI-Ready 개정판 | `http://purl.org/dc/terms/language` | 원 표준 표기 dct:documentLanguage — dct:language로 매핑 |
-| `documentVersion` | Data Catalog Vocabulary (DCAT) 3 | 이번 AI-Ready 개정판 | `http://www.w3.org/ns/dcat#version` | 원 표준 표기 dct:documentVersion — DCMI에 버전 속성이 없어 DCAT 3의 dcat:version으로 매핑 |
-| `documentCreated` | DCMI Metadata Terms | 이번 AI-Ready 개정판 | `http://purl.org/dc/terms/created` | 원 표준 표기 dct:documentCreated — dct:created로 매핑 |
-| `documentModified` | DCMI Metadata Terms | 이번 AI-Ready 개정판 | `http://purl.org/dc/terms/modified` | 원 표준 표기 dct:documentModified — dct:modified로 매핑 |
-| `documentContributor` | DCMI Metadata Terms | 이번 AI-Ready 개정판 | `http://purl.org/dc/terms/contributor` | 원 표준 표기 dct:documentContributor — dct:contributor로 매핑 |
-| `documentURL` | schema.org | 이번 AI-Ready 개정판 | `https://schema.org/url` | 원 표준 표기 foaf:documentURL — FOAF에 없는 용어이고 FOAF는 선언 어휘가 아니어서 schema:url로 매핑 |
-| `ethicalNote` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#ethicalNote` |
-| `bibliographicCitation` | DCMI Metadata Terms | 이번 AI-Ready 개정판 | `http://purl.org/dc/terms/bibliographicCitation` | 해당 없음 |
-| `riskOfMisuse` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#riskOfMisuse` |
-| `biasAndFairness` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#biasAndFairness` |
-| `intendedUseLimitation` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#intendedUseLimitation` |
-| `humanInLoopRequired` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#humanInLoopRequired` |
-| `usageExample` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#usageExample` |
-| `applicationDomain` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#applicationDomain` |
-| `apiEndpoint` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#apiEndpoint` |
-| `tutorialLink` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#tutorialLink` |
-| `trainingData` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#trainingData` |
-| `validationData` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#validationData` |
-| `evaluationData` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#evaluationData` |
-| `hasHyperParameter` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#hasHyperParameter` |
-| `trainedWithComputeResource` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#trainedWithComputeResource` |
-| `usedFramework` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#usedFramework` |
-| `trainingStartDate` | PROV-O: The PROV Ontology | 이번 AI-Ready 개정판 | `http://www.w3.org/ns/prov#startedAtTime` | 원 표준 표기 dct:trainingStartDate — DCMI에 없는 용어여서 PROV-O의 prov:startedAtTime으로 매핑 |
-| `trainingEndDate` | PROV-O: The PROV Ontology | 이번 AI-Ready 개정판 | `http://www.w3.org/ns/prov#endedAtTime` | 원 표준 표기 dct:trainingEndDate — prov:endedAtTime으로 매핑 |
-| `trainingDescription` | DCMI Metadata Terms | 이번 AI-Ready 개정판 | `http://purl.org/dc/terms/description` | 원 표준 표기 dct:trainingDescription — dct:description으로 매핑 |
-| `validationStartDate` | PROV-O: The PROV Ontology | 이번 AI-Ready 개정판 | `http://www.w3.org/ns/prov#startedAtTime` | 원 표준 표기 dct:validationStartDate — prov:startedAtTime으로 매핑 |
-| `validationEndDate` | PROV-O: The PROV Ontology | 이번 AI-Ready 개정판 | `http://www.w3.org/ns/prov#endedAtTime` | 원 표준 표기 dct:validationEndDate — prov:endedAtTime으로 매핑 |
-| `validationDescription` | DCMI Metadata Terms | 이번 AI-Ready 개정판 | `http://purl.org/dc/terms/description` | 원 표준 표기 dct:validationDescription — dct:description으로 매핑 |
-| `evaluationStartDate` | PROV-O: The PROV Ontology | 이번 AI-Ready 개정판 | `http://www.w3.org/ns/prov#startedAtTime` | 원 표준 표기 dct:evaluationStartDate — prov:startedAtTime으로 매핑 |
-| `evaluationEndDate` | PROV-O: The PROV Ontology | 이번 AI-Ready 개정판 | `http://www.w3.org/ns/prov#endedAtTime` | 원 표준 표기 dct:evaluationEndDate — prov:endedAtTime으로 매핑 |
-| `evaluationDescription` | DCMI Metadata Terms | 이번 AI-Ready 개정판 | `http://purl.org/dc/terms/description` | 원 표준 표기 dct:evaluationDescription — dct:description으로 매핑 |
-| `isPrivate` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#isPrivate` |
-| `isGated` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#isGated` |
-| `isDisabled` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#isDisabled` |
-| `fileName` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#fileName` |
-| `fileSize` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#fileSize` |
-| `blobId` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#blobId` |
-| `downloadURL` | Data Catalog Vocabulary (DCAT) 3 | 이번 AI-Ready 개정판 | `http://www.w3.org/ns/dcat#downloadURL` | 해당 없음 |
-| `modelSummary` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#modelSummary` |
-| `trainingDataDetails` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#trainingDataDetails` |
-| `evaluationResults` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#evaluationResults` |
-| `ethicalConsiderations` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#ethicalConsiderations` |
-| `howToUse` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#howToUse`. 원 표준 표기 schema:howToUse는 schema.org에 없는 용어 |
-| `architectures` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#architectures` |
-| `vocabSize` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#vocabSize` |
-| `hiddenSize` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#hiddenSize` |
-| `numHiddenLayers` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#numHiddenLayers` |
-| `numAttentionHeads` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#numAttentionHeads` |
-| `tokenizerConfig` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#tokenizerConfig` |
+| `identifier` | DCMI Metadata Terms | R1 | `http://purl.org/dc/terms/identifier` | 해당 없음 |
+| `modelName` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#modelName` |
+| `description` | DCMI Metadata Terms | R1 | `http://purl.org/dc/terms/description` | 해당 없음 |
+| `modelArchitecture` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#modelArchitecture` |
+| `framework` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#framework` |
+| `softwareVersion` | schema.org | R1 | `https://schema.org/softwareVersion` | 해당 없음 |
+| `releaseDate` | DCMI Metadata Terms | R1 | `http://purl.org/dc/terms/issued` | 원 표준 표기 dct:releaseDate — DCMI의 dct:issued로 매핑(부록 Ⅰ 예와 같음) |
+| `license` | DCMI Metadata Terms | R1 | `http://purl.org/dc/terms/license` | 범위가 객체마다 다르다(모델 xsd:anyURI, 데이터세트·문서 rdfs:Literal) — 형상별로 검증 |
+| `library` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#library` |
+| `language` | DCMI Metadata Terms | R1 | `http://purl.org/dc/terms/language` | 해당 없음 |
+| `organization` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#organization` |
+| `modelSize` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#modelSize`. 원 표준은 단위를 정하지 않는다(파라미터 수 또는 용량) |
+| `hasTask` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#hasTask` |
+| `hasDocument` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#hasDocument` |
+| `sourceCode` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#sourceCode` |
+| `providedQuants` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#providedQuants` |
+| `adapters` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#adapters` |
+| `finetunes` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#finetunes` |
+| `hasDerivativeRelation` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#hasDerivativeRelation` |
+| `intendedUse` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#intendedUse` |
+| `hasTrainingProcess` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#hasTrainingProcess` |
+| `hasExecutionEnvironment` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#hasExecutionEnvironment` |
+| `hasRepository` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#hasRepository`. 원 표준 범위 표기 koai:repositoryURL(정의되지 않은 클래스) — 저장소 URL을 IRI로 적는다 |
+| `workExample` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#workExample` |
+| `downloadCount` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#downloadCount` |
+| `likeCount` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#likeCount` |
+| `downloadsAllTime` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#downloadsAllTime` |
+| `workExampleUrl` | schema.org | R1 | `https://schema.org/workExample` | 원 표준 속성명 workExample(schema) — <표 6-1> #24 koai:workExample과 이름이 겹쳐 직렬화 키만 workExampleUrl로 구분 |
+| `hasSpaceDemo` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#hasSpaceDemo` |
+| `additionalProperty` | schema.org | R1 | `https://schema.org/additionalProperty` | 해당 없음 |
+| `modelType` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#modelType` |
+| `landingPage` | Data Catalog Vocabulary (DCAT) 3 | R1 | `http://www.w3.org/ns/dcat#landingPage` | 해당 없음 |
+| `hasSafetensors` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#hasSafetensors` |
+| `hasModelCard` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#hasModelCard` |
+| `hasFile` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#hasFile`. 원 표준은 본문에서만 서술하고 필수 여부를 정하지 않아 선택으로 둔다 |
+| `hasConfiguration` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#hasConfiguration`. 원 표준은 본문에서만 서술하고 필수 여부를 정하지 않아 선택으로 둔다 |
+| `accessService` | Data Catalog Vocabulary (DCAT) 3 | R1 | `http://www.w3.org/ns/dcat#accessService` | 원 표준은 본문에서만 서술하고 필수 여부를 정하지 않아 선택으로 둔다 |
+| `wasDerivedFrom` | PROV-O: The PROV Ontology | R1 | `http://www.w3.org/ns/prov#wasDerivedFrom` | 해당 없음 |
+| `derivativeModel` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#derivativeModel` |
+| `derivativeMethod` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#derivativeMethod`. 원 표준 부록 Ⅰ 예의 'Fine-tuning'은 Finetune에 해당 |
+| `derivativeDate` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#derivativeDate` |
+| `derivativeNote` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#derivativeNote` |
+| `title` | DCMI Metadata Terms | R1 | `http://purl.org/dc/terms/title` | 해당 없음 |
+| `creator` | DCMI Metadata Terms | R1 | `http://purl.org/dc/terms/creator` | 해당 없음 |
+| `created` | DCMI Metadata Terms | R1 | `http://purl.org/dc/terms/created` | 해당 없음 |
+| `modified` | DCMI Metadata Terms | R1 | `http://purl.org/dc/terms/modified` | 해당 없음 |
+| `keyword` | Data Catalog Vocabulary (DCAT) 3 | R1 | `http://www.w3.org/ns/dcat#keyword` | 해당 없음 |
+| `theme` | Data Catalog Vocabulary (DCAT) 3 | R1 | `http://www.w3.org/ns/dcat#theme` | 원 표준 범위 rdfs:Literal, 본문 6.2.3은 SKOS 개념 연계를 서술 — 문자열과 개념 IRI를 모두 허용 |
+| `distribution` | Data Catalog Vocabulary (DCAT) 3 | R1 | `http://www.w3.org/ns/dcat#distribution` | 해당 없음 |
+| `providedByPlatform` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#providedByPlatform` |
+| `private` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#private`. 원 표준 범위 rdfs:Literal, 값 true·false — 불리언으로 적는다 |
+| `dataType` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#dataType` |
+| `supportsTask` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#supportsTask` |
+| `relatedAImodel` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#relatedAImodel` |
+| `datasetVersion` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#datasetVersion`. 원 표준이 같은 속성을 두 번 정의(#16 선택 '버전 번호', #27 필수 '버전 문자열') — 하나로 묶고 #27의 필수를 따름 |
+| `rowCount` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#rowCount` |
+| `columnCount` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#columnCount` |
+| `datasetSize` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#datasetSize`. 원 표준은 단위를 정하지 않는다 |
+| `isPartOf` | DCMI Metadata Terms | R1 | `http://purl.org/dc/terms/isPartOf` | 해당 없음 |
+| `prevVersion` | Data Catalog Vocabulary (DCAT) 3 | R1 | `http://www.w3.org/ns/dcat#previousVersion` | 원 표준 표기 dcat:prevVersion — DCAT 3에 없는 용어여서 같은 뜻의 dcat:previousVersion으로 매핑 |
+| `nextVersion` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#nextVersion`. 원 표준 표기 dcat:nextVersion은 DCAT 3에 없는 용어 |
+| `isSplitOf` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#isSplitOf` |
+| `accessRights` | DCMI Metadata Terms | R1 | `http://purl.org/dc/terms/accessRights` | 해당 없음 |
+| `taskIdentifier` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#taskIdentifier` |
+| `taskName` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#taskName` |
+| `taskCategory` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#taskCategory` |
+| `inputFormat` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#inputFormat` |
+| `outputFormat` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#outputFormat` |
+| `hasEvaluationMetric` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#hasEvaluationMetric` |
+| `parameterName` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#parameterName` |
+| `parameterValue` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#parameterValue` |
+| `parameterType` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#parameterType` |
+| `unit` | QUDT Schema | R1 | `http://qudt.org/schema/qudt/unit` | 원 표준 koai:unit(자유 텍스트 '%, sec, tokens')을 QUDT 단위 IRI로 승격. 원 표기는 unitCode(UCUM)로 함께 적는다 |
+| `unitCode` | QUDT Schema | R1 | `http://qudt.org/schema/qudt/ucumCode` | 리터럴 유형 qudt:UCUMcs. 'sec'의 UCUM 정규 코드는 's' |
+| `usedForPhase` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#usedForPhase` |
+| `tunable` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#tunable` |
+| `defaultValue` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#defaultValue` |
+| `recommendedRange` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#recommendedRange` |
+| `metricName` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#metricName` |
+| `metricDescription` | DCMI Metadata Terms | R1 | `http://purl.org/dc/terms/description` | 원 표준 표기 dct:metricDescription — DCMI의 dct:description으로 매핑 |
+| `metricType` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#metricType` |
+| `preferredDirection` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#preferredDirection` |
+| `hasFormula` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#hasFormula` |
+| `usedInTask` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#usedInTask` |
+| `referenceURL` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#referenceURL` |
+| `metricUnit` | QUDT Schema | R1 | `http://qudt.org/schema/qudt/unit` | 원 표준 koai:metricUnit(자유 텍스트 '비율, %, 점수')을 QUDT 단위 IRI로 승격 |
+| `metricUnitCode` | QUDT Schema | R1 | `http://qudt.org/schema/qudt/ucumCode` | 리터럴 유형 qudt:UCUMcs |
+| `documentTitle` | DCMI Metadata Terms | R1 | `http://purl.org/dc/terms/title` | 원 표준 표기 dct:documentTitle — DCMI의 dct:title로 매핑 |
+| `documentAbstract` | DCMI Metadata Terms | R1 | `http://purl.org/dc/terms/abstract` | 원 표준 표기 dct:documentAbstract — dct:abstract로 매핑 |
+| `documentFormat` | DCMI Metadata Terms | R1 | `http://purl.org/dc/terms/format` | 원 표준 표기 dct:documentFormat — dct:format으로 매핑 |
+| `documentLanguage` | DCMI Metadata Terms | R1 | `http://purl.org/dc/terms/language` | 원 표준 표기 dct:documentLanguage — dct:language로 매핑 |
+| `documentVersion` | Data Catalog Vocabulary (DCAT) 3 | R1 | `http://www.w3.org/ns/dcat#version` | 원 표준 표기 dct:documentVersion — DCMI에 버전 속성이 없어 DCAT 3의 dcat:version으로 매핑 |
+| `documentCreated` | DCMI Metadata Terms | R1 | `http://purl.org/dc/terms/created` | 원 표준 표기 dct:documentCreated — dct:created로 매핑 |
+| `documentModified` | DCMI Metadata Terms | R1 | `http://purl.org/dc/terms/modified` | 원 표준 표기 dct:documentModified — dct:modified로 매핑 |
+| `documentContributor` | DCMI Metadata Terms | R1 | `http://purl.org/dc/terms/contributor` | 원 표준 표기 dct:documentContributor — dct:contributor로 매핑 |
+| `documentURL` | schema.org | R1 | `https://schema.org/url` | 원 표준 표기 foaf:documentURL — FOAF에 없는 용어이고 FOAF는 선언 어휘가 아니어서 schema:url로 매핑 |
+| `ethicalNote` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#ethicalNote` |
+| `bibliographicCitation` | DCMI Metadata Terms | R1 | `http://purl.org/dc/terms/bibliographicCitation` | 해당 없음 |
+| `riskOfMisuse` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#riskOfMisuse` |
+| `biasAndFairness` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#biasAndFairness` |
+| `intendedUseLimitation` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#intendedUseLimitation` |
+| `humanInLoopRequired` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#humanInLoopRequired` |
+| `usageExample` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#usageExample` |
+| `applicationDomain` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#applicationDomain` |
+| `apiEndpoint` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#apiEndpoint` |
+| `tutorialLink` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#tutorialLink` |
+| `trainingData` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#trainingData` |
+| `validationData` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#validationData` |
+| `evaluationData` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#evaluationData` |
+| `hasHyperParameter` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#hasHyperParameter` |
+| `trainedWithComputeResource` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#trainedWithComputeResource` |
+| `usedFramework` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#usedFramework` |
+| `trainingStartDate` | PROV-O: The PROV Ontology | R1 | `http://www.w3.org/ns/prov#startedAtTime` | 원 표준 표기 dct:trainingStartDate — DCMI에 없는 용어여서 PROV-O의 prov:startedAtTime으로 매핑 |
+| `trainingEndDate` | PROV-O: The PROV Ontology | R1 | `http://www.w3.org/ns/prov#endedAtTime` | 원 표준 표기 dct:trainingEndDate — prov:endedAtTime으로 매핑 |
+| `trainingDescription` | DCMI Metadata Terms | R1 | `http://purl.org/dc/terms/description` | 원 표준 표기 dct:trainingDescription — dct:description으로 매핑 |
+| `validationStartDate` | PROV-O: The PROV Ontology | R1 | `http://www.w3.org/ns/prov#startedAtTime` | 원 표준 표기 dct:validationStartDate — prov:startedAtTime으로 매핑 |
+| `validationEndDate` | PROV-O: The PROV Ontology | R1 | `http://www.w3.org/ns/prov#endedAtTime` | 원 표준 표기 dct:validationEndDate — prov:endedAtTime으로 매핑 |
+| `validationDescription` | DCMI Metadata Terms | R1 | `http://purl.org/dc/terms/description` | 원 표준 표기 dct:validationDescription — dct:description으로 매핑 |
+| `evaluationStartDate` | PROV-O: The PROV Ontology | R1 | `http://www.w3.org/ns/prov#startedAtTime` | 원 표준 표기 dct:evaluationStartDate — prov:startedAtTime으로 매핑 |
+| `evaluationEndDate` | PROV-O: The PROV Ontology | R1 | `http://www.w3.org/ns/prov#endedAtTime` | 원 표준 표기 dct:evaluationEndDate — prov:endedAtTime으로 매핑 |
+| `evaluationDescription` | DCMI Metadata Terms | R1 | `http://purl.org/dc/terms/description` | 원 표준 표기 dct:evaluationDescription — dct:description으로 매핑 |
+| `isPrivate` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#isPrivate` |
+| `isGated` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#isGated` |
+| `isDisabled` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#isDisabled` |
+| `fileName` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#fileName` |
+| `fileSize` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#fileSize` |
+| `blobId` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#blobId` |
+| `downloadURL` | Data Catalog Vocabulary (DCAT) 3 | R1 | `http://www.w3.org/ns/dcat#downloadURL` | 해당 없음 |
+| `modelSummary` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#modelSummary` |
+| `trainingDataDetails` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#trainingDataDetails` |
+| `evaluationResults` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#evaluationResults` |
+| `ethicalConsiderations` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#ethicalConsiderations` |
+| `howToUse` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#howToUse`. 원 표준 표기 schema:howToUse는 schema.org에 없는 용어 |
+| `architectures` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#architectures` |
+| `vocabSize` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#vocabSize` |
+| `hiddenSize` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#hiddenSize` |
+| `numHiddenLayers` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#numHiddenLayers` |
+| `numAttentionHeads` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#numAttentionHeads` |
+| `tokenizerConfig` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#tokenizerConfig` |
 
 ### 4.5 코드·열거값
 

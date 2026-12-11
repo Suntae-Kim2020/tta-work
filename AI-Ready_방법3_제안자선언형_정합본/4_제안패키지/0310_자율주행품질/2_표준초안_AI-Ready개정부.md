@@ -54,7 +54,7 @@
 
 이 절이 AI-Ready 개정의 핵심이며, 모든 기계가독 부속서가 파생되는 원천이다. 원 표준은 요소를 번호로 나열하지 않고 세 곳에서 내용을 규정한다 — ① 부록 Ⅰ <표 Ⅰ.1-1>의 JSON 스키마 사전규격 예시(7행: annotations · attributes(자동차) · id · label · type · size(height) · size(width)), ② 5·6절의 품질지표(지표 4 · 차원 2 · 오류율 산식 · 품질목표 99% · 검증 단계 6 · 오류 구분 5 · 검증기준 6), ③ 부록 Ⅰ.2·Ⅰ.3의 분석 결과 항목 16개(데이터명 · 제공된 파일 수 · 오류 파일 수 · 총 분류체계, <표 Ⅰ.2-1> 5열, <표 Ⅰ.2-2> 3열, <표 Ⅰ.3> 4열). 이 표준은 이를 빠짐없이 **객체 9개와 요소 38개**, 그리고 4.5의 품질 지표 5개 · 품질 차원 2개 · 코드 목록으로 규정한다(<표 4-1>의 '원 표준 근거'). 원 표준에 없던 요소는 `datasetId`·`created`·`distribution`·`shape` 넷이며 AI-Ready 개정으로 신설했다.
 
-컬럼이 14개로 많으므로 <표 6-5>의 허용에 따라 표를 셋으로 나누었다 — <표 4-1>은 요소의 의미(요소 이름·표시명·정의·기본값·예시), <표 4-2>는 값의 형식(데이터 유형·값 영역·다중성·필수 여부·단위), <표 4-3>은 어휘 바인딩(출처·버전·전역 어휘 식별자·비고)이다. 세 표는 요소 이름으로 이어진다.
+컬럼이 14개로 많으므로 <표 6-5>의 허용에 따라 표를 셋으로 나누었다 — <표 4-1>은 요소의 의미(요소 이름·표시명·정의·기본값·예시), <표 4-2>는 값의 형식(데이터 유형·값 영역·다중성·필수 여부·단위), <표 4-3>은 어휘 바인딩(출처·버전·전역 어휘 식별자·비고)이다. 세 표는 요소 이름으로 이어진다. <표 4-3>의 버전 컬럼은 이 개정이 채택될 때 부여되는 판(R1)을 적는다. 이 개정에서 모든 요소에 전역 어휘 식별자·값 형식 컬럼이 새로 붙으므로, 원 표준에 있던 요소도 마지막으로 바뀐 판은 R1이다.
 
 > **작성 원칙.** 정의는 원 표준의 용어 정의(3절)·지표 정의(<표 6-1>·<표 6-2>)·사전규격의 설명을 이 표준의 말로 계승하고, 외부 어휘의 정의문은 옮겨 적지 않는다(작성지침 6.5.3). 예시는 원 표준 부록 Ⅰ에서 가져왔다. 어노테이션 요소의 필수 여부는 <표 Ⅰ.1-1>의 필수값 여부(Y)를 따르며, 같은 표의 Null 불가(N)는 4.6에 규정한다. 요소 이름은 원 표준 JSON의 Key를 그대로 쓴다(예: `size(height)`). 다중성은 한 객체에 올 수 있는 **최대 개수**이고, 최소 개수는 필수 여부를 따른다(필수이면 1개 이상).
 
@@ -172,44 +172,44 @@
 
 | 요소 이름 | 출처 | 버전 | 전역 어휘 식별자(IRI) | 비고 |
 |---|---|---|---|---|
-| `datasetId` | DCMI Metadata Terms | 이번 AI-Ready 개정판 | `http://purl.org/dc/terms/identifier` | 해당 없음 |
-| `title` | DCMI Metadata Terms | 이번 AI-Ready 개정판 | `http://purl.org/dc/terms/title` | 해당 없음 |
-| `created` | DCMI Metadata Terms | 이번 AI-Ready 개정판 | `http://purl.org/dc/terms/created` | 해당 없음 |
-| `distribution` | Data Catalog Vocabulary (DCAT) 3 | 이번 AI-Ready 개정판 | `http://www.w3.org/ns/dcat#distribution` | 해당 없음 |
-| `conformsTo` | DCMI Metadata Terms | 이번 AI-Ready 개정판 | `http://purl.org/dc/terms/conformsTo` | 해당 없음 |
-| `hasLabelData` | DCMI Metadata Terms | 이번 AI-Ready 개정판 | `http://purl.org/dc/terms/hasPart` | 해당 없음 |
-| `fileCount` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/adq#fileCount` |
-| `errorFileCount` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/adq#errorFileCount` |
-| `classCount` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/adq#classCount` |
-| `hasQualityMeasurement` | Data Quality Vocabulary (DQV) | 이번 AI-Ready 개정판 | `http://www.w3.org/ns/dqv#hasQualityMeasurement` | 해당 없음 |
-| `hasErrorCount` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 값은 `ErrorCount` 객체. 네임스페이스 `https://std.tta.or.kr/ns/adq#hasErrorCount` |
-| `hasErrorRecord` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 값은 `ErrorRecord` 객체. 네임스페이스 `https://std.tta.or.kr/ns/adq#hasErrorRecord` |
-| `hasClassDistribution` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 값은 `ClassDistribution` 객체. 네임스페이스 `https://std.tta.or.kr/ns/adq#hasClassDistribution` |
-| `shape` | Shapes Constraint Language (SHACL) | 이번 AI-Ready 개정판 | `http://www.w3.org/ns/shacl#conforms` | 해당 없음 |
-| `annotations` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 값은 `Annotation` 객체. 원 표준 표는 필수 표시를 하위 Key에 두었으며, 하위 Key가 모두 필수이므로 상위 배열도 필수로 둔다 |
-| `attributes` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | Key는 클래스, Value는 인스턴스(5.2 <표 5-1> 주). 예시 사전규격의 유효값을 따른다 |
-| `id` | DCMI Metadata Terms | 이번 AI-Ready 개정판 | `http://purl.org/dc/terms/identifier` | 해당 없음 |
-| `label` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/adq#label`. 객체 분류는 TTAK.KO-11.0262/R1을 참조한다(6.3.4) |
-| `type` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/adq#annotationType` |
-| `size(height)` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/adq#sizeHeight`. 허용범위 200~400(예시 사전규격) |
-| `size(width)` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/adq#sizeWidth`. 허용범위 300~600(예시 사전규격) |
-| `isMeasurementOf` | Data Quality Vocabulary (DQV) | 이번 AI-Ready 개정판 | `http://www.w3.org/ns/dqv#isMeasurementOf` | 값은 4.5 품질 지표 목록의 IRI |
-| `value` | Data Quality Vocabulary (DQV) | 이번 AI-Ready 개정판 | `http://www.w3.org/ns/dqv#value` | 해당 없음 |
-| `computedOn` | Data Quality Vocabulary (DQV) | 이번 AI-Ready 개정판 | `http://www.w3.org/ns/dqv#computedOn` | 해당 없음 |
-| `description` | DCMI Metadata Terms | 이번 AI-Ready 개정판 | `http://purl.org/dc/terms/description` | 해당 없음 |
-| `hasDimension` | Data Quality Vocabulary (DQV) | 이번 AI-Ready 개정판 | `http://www.w3.org/ns/dqv#inDimension` | 값은 4.5 품질 차원 목록의 IRI |
-| `verificationStep` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/adq#verificationStep` |
-| `qualityTarget` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/adq#qualityTarget` |
-| `errorCategory` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/adq#errorCategory` |
-| `criterion` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/adq#verificationCriterion`. 오류 구분과의 대응은 4.6 |
-| `errorCount` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/adq#errorCount` |
-| `errorRatio` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/adq#errorRatio` |
-| `fileName` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/adq#fileName` |
-| `errorField` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/adq#errorField` |
-| `classKey` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/adq#classKey` |
-| `category` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/adq#category` |
-| `dataCount` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/adq#dataCount` |
-| `ratio` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/adq#ratio` |
+| `datasetId` | DCMI Metadata Terms | R1 | `http://purl.org/dc/terms/identifier` | 해당 없음 |
+| `title` | DCMI Metadata Terms | R1 | `http://purl.org/dc/terms/title` | 해당 없음 |
+| `created` | DCMI Metadata Terms | R1 | `http://purl.org/dc/terms/created` | 해당 없음 |
+| `distribution` | Data Catalog Vocabulary (DCAT) 3 | R1 | `http://www.w3.org/ns/dcat#distribution` | 해당 없음 |
+| `conformsTo` | DCMI Metadata Terms | R1 | `http://purl.org/dc/terms/conformsTo` | 해당 없음 |
+| `hasLabelData` | DCMI Metadata Terms | R1 | `http://purl.org/dc/terms/hasPart` | 해당 없음 |
+| `fileCount` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/adq#fileCount` |
+| `errorFileCount` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/adq#errorFileCount` |
+| `classCount` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/adq#classCount` |
+| `hasQualityMeasurement` | Data Quality Vocabulary (DQV) | R1 | `http://www.w3.org/ns/dqv#hasQualityMeasurement` | 해당 없음 |
+| `hasErrorCount` | 이 표준 | R1 | 자체 정의 | 값은 `ErrorCount` 객체. 네임스페이스 `https://std.tta.or.kr/ns/adq#hasErrorCount` |
+| `hasErrorRecord` | 이 표준 | R1 | 자체 정의 | 값은 `ErrorRecord` 객체. 네임스페이스 `https://std.tta.or.kr/ns/adq#hasErrorRecord` |
+| `hasClassDistribution` | 이 표준 | R1 | 자체 정의 | 값은 `ClassDistribution` 객체. 네임스페이스 `https://std.tta.or.kr/ns/adq#hasClassDistribution` |
+| `shape` | Shapes Constraint Language (SHACL) | R1 | `http://www.w3.org/ns/shacl#conforms` | 해당 없음 |
+| `annotations` | 이 표준 | R1 | 자체 정의 | 값은 `Annotation` 객체. 원 표준 표는 필수 표시를 하위 Key에 두었으며, 하위 Key가 모두 필수이므로 상위 배열도 필수로 둔다 |
+| `attributes` | 이 표준 | R1 | 자체 정의 | Key는 클래스, Value는 인스턴스(5.2 <표 5-1> 주). 예시 사전규격의 유효값을 따른다 |
+| `id` | DCMI Metadata Terms | R1 | `http://purl.org/dc/terms/identifier` | 해당 없음 |
+| `label` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/adq#label`. 객체 분류는 TTAK.KO-11.0262/R1을 참조한다(6.3.4) |
+| `type` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/adq#annotationType` |
+| `size(height)` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/adq#sizeHeight`. 허용범위 200~400(예시 사전규격) |
+| `size(width)` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/adq#sizeWidth`. 허용범위 300~600(예시 사전규격) |
+| `isMeasurementOf` | Data Quality Vocabulary (DQV) | R1 | `http://www.w3.org/ns/dqv#isMeasurementOf` | 값은 4.5 품질 지표 목록의 IRI |
+| `value` | Data Quality Vocabulary (DQV) | R1 | `http://www.w3.org/ns/dqv#value` | 해당 없음 |
+| `computedOn` | Data Quality Vocabulary (DQV) | R1 | `http://www.w3.org/ns/dqv#computedOn` | 해당 없음 |
+| `description` | DCMI Metadata Terms | R1 | `http://purl.org/dc/terms/description` | 해당 없음 |
+| `hasDimension` | Data Quality Vocabulary (DQV) | R1 | `http://www.w3.org/ns/dqv#inDimension` | 값은 4.5 품질 차원 목록의 IRI |
+| `verificationStep` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/adq#verificationStep` |
+| `qualityTarget` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/adq#qualityTarget` |
+| `errorCategory` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/adq#errorCategory` |
+| `criterion` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/adq#verificationCriterion`. 오류 구분과의 대응은 4.6 |
+| `errorCount` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/adq#errorCount` |
+| `errorRatio` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/adq#errorRatio` |
+| `fileName` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/adq#fileName` |
+| `errorField` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/adq#errorField` |
+| `classKey` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/adq#classKey` |
+| `category` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/adq#category` |
+| `dataCount` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/adq#dataCount` |
+| `ratio` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/adq#ratio` |
 
 ### 4.5 코드·열거값
 

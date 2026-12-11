@@ -55,7 +55,7 @@
 
 이 절이 AI-Ready 개정의 핵심이며, 모든 기계가독 부속서가 파생되는 원천이다. 원 표준 6·7절은 컬렉션(C)·데이터셋(D)·파일(F)·리포지터리(R)마다 요소를 따로 정의하여 요소 항목이 93개(C 18 · D 22 · F 27 · R 26)다. 이 표준은 같은 이름의 항목을 하나로 묶어 **객체 5개와 요소 42개**로 규정하고, 원 표준의 항목을 빠짐없이 대응시켰다(<표 4-1>의 '원 표준 요소 ID'). 원 표준에 없던 요소는 `hasPart`·`isPartOf`·`wasGeneratedBy` 셋이며 AI-Ready 개정으로 신설했다.
 
-컬럼이 14개로 많으므로 <표 6-5>의 허용에 따라 표를 셋으로 나누었다 — <표 4-1>은 요소의 의미(요소 이름·표시명·정의·기본값·예시), <표 4-2>는 값의 형식(데이터 유형·값 영역·다중성·필수 여부·단위), <표 4-3>은 어휘 바인딩(출처·버전·전역 어휘 식별자·비고)이다. 세 표는 요소 이름으로 이어진다.
+컬럼이 14개로 많으므로 <표 6-5>의 허용에 따라 표를 셋으로 나누었다 — <표 4-1>은 요소의 의미(요소 이름·표시명·정의·기본값·예시), <표 4-2>는 값의 형식(데이터 유형·값 영역·다중성·필수 여부·단위), <표 4-3>은 어휘 바인딩(출처·버전·전역 어휘 식별자·비고)이다. 세 표는 요소 이름으로 이어진다. <표 4-3>의 버전 컬럼은 이 개정이 채택될 때 부여되는 판(R1)을 적는다. 이 개정에서 모든 요소에 전역 어휘 식별자·값 형식 컬럼이 새로 붙으므로, 원 표준에 있던 요소도 마지막으로 바뀐 판은 R1이다.
 
 > **작성 원칙.** 정의는 원 표준의 '요소 설명'을 이 표준의 말로 계승하고, 외부 어휘(DCMI·DataCite·re3data.org)의 정의문은 옮겨 적지 않는다(작성지침 6.5.3). 예시는 원 표준의 '활용 예시'에서 가져왔다. 필수 여부는 원 표준 부록 Ⅱ-2의 M/R/O를 객체별로 옮겼다 — M은 필수, R(권고)은 선택(권장), O는 선택이며, 상위 요소가 있을 때만 필수인 하위 요소는 조건부다. 객체 기호는 C 컬렉션 · D 데이터셋 · F 파일 · R 리포지터리 · S 주제 개념이다. 다중성은 한 객체에 올 수 있는 **최대 개수**이고, 최소 개수는 필수 여부를 따른다(필수이면 1개 이상).
 
@@ -175,48 +175,48 @@
 
 | 요소 이름 | 출처 | 버전 | 전역 어휘 식별자(IRI) | 비고 |
 |---|---|---|---|---|
-| `hasPart` | DCMI Metadata Terms | 이번 AI-Ready 개정판 | `http://purl.org/dc/terms/hasPart` | 해당 없음 |
-| `isPartOf` | DCMI Metadata Terms | 이번 AI-Ready 개정판 | `http://purl.org/dc/terms/isPartOf` | 해당 없음 |
-| `Identifier` | DCMI Metadata Terms | 이번 AI-Ready 개정판 | `http://purl.org/dc/terms/identifier` | 해당 없음 |
-| `IdentifierType` | DataCite Ontology (SPAR) | 이번 AI-Ready 개정판 | `http://purl.org/spar/datacite/usesIdentifierScheme` | 통제어 값을 문자열로 적는다 |
-| `Title` | DCMI Metadata Terms | 이번 AI-Ready 개정판 | `http://purl.org/dc/terms/title` | 언어 태그 사용 가능 |
-| `TitleType` | DataCite Ontology (SPAR) | 이번 AI-Ready 개정판 | `http://purl.org/spar/datacite/hasTitleType` | 통제어 값을 문자열로 적는다 |
-| `Creator` | DCMI Metadata Terms | 이번 AI-Ready 개정판 | `http://purl.org/dc/terms/creator` | 해당 없음 |
-| `Publisher` | DCMI Metadata Terms | 이번 AI-Ready 개정판 | `http://purl.org/dc/terms/publisher` | 해당 없음 |
-| `PublicationYear` | DCMI Metadata Terms | 이번 AI-Ready 개정판 | `http://purl.org/dc/terms/issued` | 해당 없음 |
-| `Date` | DCMI Metadata Terms | 이번 AI-Ready 개정판 | `http://purl.org/dc/terms/date` | 해당 없음 |
-| `DateType` | DataCite Ontology (SPAR) | 이번 AI-Ready 개정판 | `http://purl.org/spar/datacite/hasDateType` | 통제어 값을 문자열로 적는다. 허용값은 객체마다 다르다(4.5) |
-| `Description` | DCMI Metadata Terms | 이번 AI-Ready 개정판 | `http://purl.org/dc/terms/description` | 언어 태그 사용 가능 |
-| `Subject` | DCMI Metadata Terms | 이번 AI-Ready 개정판 | `http://purl.org/dc/terms/subject` | 값은 `SubjectConcept` 노드(4.1) |
-| `SubjectScheme` | SKOS Simple Knowledge Organization System | 이번 AI-Ready 개정판 | `http://www.w3.org/2004/02/skos/core#inScheme` | 원 표준은 정보원의 명칭(예: DFG)만 적는 것도 허용하나, 기계가 분류체계를 식별하도록 IRI로 적는다 |
-| `SubjectID` | SKOS Simple Knowledge Organization System | 이번 AI-Ready 개정판 | `http://www.w3.org/2004/02/skos/core#notation` | 해당 없음 |
-| `SubjectName` | SKOS Simple Knowledge Organization System | 이번 AI-Ready 개정판 | `http://www.w3.org/2004/02/skos/core#prefLabel` | 언어 태그 사용 가능 |
-| `Contributor` | DCMI Metadata Terms | 이번 AI-Ready 개정판 | `http://purl.org/dc/terms/contributor` | 해당 없음 |
-| `ContributorType` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/rdm#contributorType` |
-| `Contact` | Data Catalog Vocabulary (DCAT) 3 | 이번 AI-Ready 개정판 | `http://www.w3.org/ns/dcat#contactPoint` | 해당 없음 |
-| `Rights` | DCMI Metadata Terms | 이번 AI-Ready 개정판 | `http://purl.org/dc/terms/rights` | 자유 서술. 기계가 판독하는 이용조건은 `License`와 부속서 D로 적는다 |
-| `Keyword` | Data Catalog Vocabulary (DCAT) 3 | 이번 AI-Ready 개정판 | `http://www.w3.org/ns/dcat#keyword` | 해당 없음 |
-| `AccessType` | DCMI Metadata Terms | 이번 AI-Ready 개정판 | `http://purl.org/dc/terms/accessRights` | 통제어 값을 문자열로 적는다. DCAT 3이 접근 권리에 쓰는 속성 |
-| `AccessRestriction` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/rdm#dataAccessRestriction`. 통제어 값을 문자열로 적는다 |
-| `License` | DCMI Metadata Terms | 이번 AI-Ready 개정판 | `http://purl.org/dc/terms/license` | 해당 없음 |
-| `LicenseName` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/rdm#dataLicenseName` |
-| `Coverage` | DCMI Metadata Terms | 이번 AI-Ready 개정판 | `http://purl.org/dc/terms/coverage` | 해당 없음 |
-| `Type` | DCMI Metadata Terms | 이번 AI-Ready 개정판 | `http://purl.org/dc/terms/type` | 통제어 값을 문자열로 적는다. 허용값은 객체마다 다르다(4.5) |
-| `Format` | DCMI Metadata Terms | 이번 AI-Ready 개정판 | `http://purl.org/dc/terms/format` | 해당 없음 |
-| `Size` | DCMI Metadata Terms | 이번 AI-Ready 개정판 | `http://purl.org/dc/terms/extent` | 해당 없음 |
-| `Unit` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/rdm#sizeUnit` |
-| `RepositoryUrl` | FOAF Vocabulary | 이번 AI-Ready 개정판 | `http://xmlns.com/foaf/0.1/homepage` | 해당 없음 |
-| `RepositoryLanguage` | DCMI Metadata Terms | 이번 AI-Ready 개정판 | `http://purl.org/dc/terms/language` | ISO 639-3 세 글자 소문자 코드 |
-| `InstitutionName` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/rdm#institutionName` |
-| `InstitutionCountry` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/rdm#institutionCountry`. 원 표준은 요소 설명(alpha-3, 예: KOR)과 부록 Ⅱ-1(alpha-2)이 어긋나 요소 설명을 따른다 |
-| `ResponsibilityType` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/rdm#responsibilityType` |
-| `InstitutionContact` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/rdm#institutionContact` |
-| `DatabaseAccessType` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/rdm#databaseAccessType` |
-| `DataUpload` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/rdm#dataUpload` |
-| `Versioning` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/rdm#versioning` |
-| `EnhancedPublication` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/rdm#enhancedPublication` |
-| `QualityManagement` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/rdm#qualityManagement` |
-| `wasGeneratedBy` | PROV-O: The PROV Ontology | 이번 AI-Ready 개정판 | `http://www.w3.org/ns/prov#wasGeneratedBy` | 해당 없음 |
+| `hasPart` | DCMI Metadata Terms | R1 | `http://purl.org/dc/terms/hasPart` | 해당 없음 |
+| `isPartOf` | DCMI Metadata Terms | R1 | `http://purl.org/dc/terms/isPartOf` | 해당 없음 |
+| `Identifier` | DCMI Metadata Terms | R1 | `http://purl.org/dc/terms/identifier` | 해당 없음 |
+| `IdentifierType` | DataCite Ontology (SPAR) | R1 | `http://purl.org/spar/datacite/usesIdentifierScheme` | 통제어 값을 문자열로 적는다 |
+| `Title` | DCMI Metadata Terms | R1 | `http://purl.org/dc/terms/title` | 언어 태그 사용 가능 |
+| `TitleType` | DataCite Ontology (SPAR) | R1 | `http://purl.org/spar/datacite/hasTitleType` | 통제어 값을 문자열로 적는다 |
+| `Creator` | DCMI Metadata Terms | R1 | `http://purl.org/dc/terms/creator` | 해당 없음 |
+| `Publisher` | DCMI Metadata Terms | R1 | `http://purl.org/dc/terms/publisher` | 해당 없음 |
+| `PublicationYear` | DCMI Metadata Terms | R1 | `http://purl.org/dc/terms/issued` | 해당 없음 |
+| `Date` | DCMI Metadata Terms | R1 | `http://purl.org/dc/terms/date` | 해당 없음 |
+| `DateType` | DataCite Ontology (SPAR) | R1 | `http://purl.org/spar/datacite/hasDateType` | 통제어 값을 문자열로 적는다. 허용값은 객체마다 다르다(4.5) |
+| `Description` | DCMI Metadata Terms | R1 | `http://purl.org/dc/terms/description` | 언어 태그 사용 가능 |
+| `Subject` | DCMI Metadata Terms | R1 | `http://purl.org/dc/terms/subject` | 값은 `SubjectConcept` 노드(4.1) |
+| `SubjectScheme` | SKOS Simple Knowledge Organization System | R1 | `http://www.w3.org/2004/02/skos/core#inScheme` | 원 표준은 정보원의 명칭(예: DFG)만 적는 것도 허용하나, 기계가 분류체계를 식별하도록 IRI로 적는다 |
+| `SubjectID` | SKOS Simple Knowledge Organization System | R1 | `http://www.w3.org/2004/02/skos/core#notation` | 해당 없음 |
+| `SubjectName` | SKOS Simple Knowledge Organization System | R1 | `http://www.w3.org/2004/02/skos/core#prefLabel` | 언어 태그 사용 가능 |
+| `Contributor` | DCMI Metadata Terms | R1 | `http://purl.org/dc/terms/contributor` | 해당 없음 |
+| `ContributorType` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/rdm#contributorType` |
+| `Contact` | Data Catalog Vocabulary (DCAT) 3 | R1 | `http://www.w3.org/ns/dcat#contactPoint` | 해당 없음 |
+| `Rights` | DCMI Metadata Terms | R1 | `http://purl.org/dc/terms/rights` | 자유 서술. 기계가 판독하는 이용조건은 `License`와 부속서 D로 적는다 |
+| `Keyword` | Data Catalog Vocabulary (DCAT) 3 | R1 | `http://www.w3.org/ns/dcat#keyword` | 해당 없음 |
+| `AccessType` | DCMI Metadata Terms | R1 | `http://purl.org/dc/terms/accessRights` | 통제어 값을 문자열로 적는다. DCAT 3이 접근 권리에 쓰는 속성 |
+| `AccessRestriction` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/rdm#dataAccessRestriction`. 통제어 값을 문자열로 적는다 |
+| `License` | DCMI Metadata Terms | R1 | `http://purl.org/dc/terms/license` | 해당 없음 |
+| `LicenseName` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/rdm#dataLicenseName` |
+| `Coverage` | DCMI Metadata Terms | R1 | `http://purl.org/dc/terms/coverage` | 해당 없음 |
+| `Type` | DCMI Metadata Terms | R1 | `http://purl.org/dc/terms/type` | 통제어 값을 문자열로 적는다. 허용값은 객체마다 다르다(4.5) |
+| `Format` | DCMI Metadata Terms | R1 | `http://purl.org/dc/terms/format` | 해당 없음 |
+| `Size` | DCMI Metadata Terms | R1 | `http://purl.org/dc/terms/extent` | 해당 없음 |
+| `Unit` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/rdm#sizeUnit` |
+| `RepositoryUrl` | FOAF Vocabulary | R1 | `http://xmlns.com/foaf/0.1/homepage` | 해당 없음 |
+| `RepositoryLanguage` | DCMI Metadata Terms | R1 | `http://purl.org/dc/terms/language` | ISO 639-3 세 글자 소문자 코드 |
+| `InstitutionName` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/rdm#institutionName` |
+| `InstitutionCountry` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/rdm#institutionCountry`. 원 표준은 요소 설명(alpha-3, 예: KOR)과 부록 Ⅱ-1(alpha-2)이 어긋나 요소 설명을 따른다 |
+| `ResponsibilityType` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/rdm#responsibilityType` |
+| `InstitutionContact` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/rdm#institutionContact` |
+| `DatabaseAccessType` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/rdm#databaseAccessType` |
+| `DataUpload` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/rdm#dataUpload` |
+| `Versioning` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/rdm#versioning` |
+| `EnhancedPublication` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/rdm#enhancedPublication` |
+| `QualityManagement` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/rdm#qualityManagement` |
+| `wasGeneratedBy` | PROV-O: The PROV Ontology | R1 | `http://www.w3.org/ns/prov#wasGeneratedBy` | 해당 없음 |
 
 ### 4.5 코드·열거값
 

@@ -53,7 +53,7 @@
 
 이 절이 AI-Ready 개정의 핵심이며, 모든 기계가독 부속서가 파생되는 원천이다. 원 표준 7절의 세 표 — <표 7-1> 수조 정보(8) · <표 7-2> 센싱 디바이스 정보(17) · <표 7-3> 센싱값 및 센서 상태 정보(6) — 는 요소 항목이 31개다. 이 표준은 여러 표에 되풀이되는 같은 이름의 항목(`SectionID` 3회 · `DeviceID` 2회)을 하나로 묶어 **객체 3개와 요소 28개**로 규정하고, 원 표준의 항목을 빠짐없이 대응시켰다(<표 4-1>의 '원 표준 근거'). 여기에 AI-Ready 개정으로 `ValueUnitCode` 1개를 신설하여 요소는 모두 29개다. 원 표준 <표 6-1>(센서 종류별 측정 범위·단위·타입)은 4.6과 4.7에 옮겼다.
 
-컬럼이 14개로 많으므로 <표 6-5>의 허용에 따라 표를 셋으로 나누었다 — <표 4-1>은 요소의 의미(요소 이름·표시명·정의·기본값·예시), <표 4-2>는 값의 형식(데이터 유형·값 영역·다중성·필수 여부·단위), <표 4-3>은 어휘 바인딩(출처·버전·전역 어휘 식별자·비고)이다. 세 표는 요소 이름으로 이어진다.
+컬럼이 14개로 많으므로 <표 6-5>의 허용에 따라 표를 셋으로 나누었다 — <표 4-1>은 요소의 의미(요소 이름·표시명·정의·기본값·예시), <표 4-2>는 값의 형식(데이터 유형·값 영역·다중성·필수 여부·단위), <표 4-3>은 어휘 바인딩(출처·버전·전역 어휘 식별자·비고)이다. 세 표는 요소 이름으로 이어진다. <표 4-3>의 버전 컬럼은 이 개정이 채택될 때 부여되는 판(R1)을 적는다. 이 개정에서 모든 요소에 전역 어휘 식별자·값 형식 컬럼이 새로 붙으므로, 원 표준에 있던 요소도 마지막으로 바뀐 판은 R1이다.
 
 > **작성 원칙.** 정의는 원 표준 <표 7-1>~<표 7-3>의 '정의/의미'를 이 표준의 말로 계승한다. 원 표준에는 활용 예시가 없으므로, 예시는 원 표준의 코드표·형식과 부속서 D의 예시 값으로 작성했다. 필수 여부와 다중성은 원 표준의 '지원' 열을 그대로 옮겼다 — M(1)은 필수·1, O(0-1)은 선택·0..1이다. 데이터 유형 컬럼에는 원 표준의 XML Schema 타입을 함께 적었다. 객체 기호는 S 수조 · D 디바이스 · O 관측이다.
 
@@ -143,35 +143,35 @@
 
 | 요소 이름 | 출처 | 버전 | 전역 어휘 식별자(IRI) | 비고 |
 |---|---|---|---|---|
-| `SectionID` | DCMI Metadata Terms / 이 표준 | 이번 AI-Ready 개정판 | S: `http://purl.org/dc/terms/identifier` · DO: 자체 정의 | 객체마다 IRI가 다르다 — 수조: dct:identifier(자신의 식별자), 디바이스·관측: `https://std.tta.or.kr/ns/koai#sectionRef`(소속 수조 참조). @context의 객체별 범위(type-scoped context)로 구분하므로 레코드에 `@type`이 있어야 한다 |
-| `SectionName` | DCMI Metadata Terms | 이번 AI-Ready 개정판 | `http://purl.org/dc/terms/title` | 해당 없음 |
-| `FishType` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#fishType` |
-| `FishNum` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#fishCount` |
-| `FishAge` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#fishAge`. 원 표준은 년·월·일 중 어느 단위를 썼는지 적는 방법을 정하지 않았다(아래 검토 사항) |
-| `Area` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#rearingArea` |
-| `Density` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#rearingDensity` |
-| `WaterTankType` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#waterTankType` |
-| `DeviceID` | DCMI Metadata Terms / 이 표준 | 이번 AI-Ready 개정판 | D: `http://purl.org/dc/terms/identifier` · O: 자체 정의 | 객체마다 IRI가 다르다 — 디바이스: dct:identifier(자신의 식별자), 관측: `https://std.tta.or.kr/ns/koai#deviceRef`(측정 디바이스 참조) |
-| `Class` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#deviceClass` |
-| `Type` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#sensorType`. 원 표준 타입 xs:short에 따라 정수로 적는다 |
-| `DeviceName` | DCMI Metadata Terms | 이번 AI-Ready 개정판 | `http://purl.org/dc/terms/title` | 해당 없음 |
-| `ModelName` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#modelName` |
-| `ModelNum` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#modelNumber` |
-| `ManufName` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#manufacturer` |
-| `ReptIntrv` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#reportInterval` |
-| `ValueUnit` | QUDT Schema | 이번 AI-Ready 개정판 | `http://qudt.org/schema/qudt/unit` | 원 표준의 코드 값(0x01~0x0E)을 QUDT 단위 IRI로 적는다. 코드↔IRI 대응은 4.7·부속서 C. 바이너리 인코딩은 원 표준의 코드 값을 그대로 쓴다 |
-| `ValueUnitCode` | QUDT Schema | 이번 AI-Ready 개정판 | `http://qudt.org/schema/qudt/ucumCode` | 리터럴 유형 qudt:UCUMcs. UCUM에 정의가 없는 NTU는 적지 않는다 |
-| `ValueType` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#valueType`. 원 표준 타입 xs:short에 따라 정수로 적는다 |
-| `InstallTime` | DCMI Metadata Terms | 이번 AI-Ready 개정판 | `http://purl.org/dc/terms/created` | 해당 없음 |
-| `LocX` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#locX`. 원 표준이 정수로 정의하여 그대로 따른다(아래 검토 사항) |
-| `LocY` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#locY`. 원 표준이 정수로 정의하여 그대로 따른다(아래 검토 사항) |
-| `InstallName` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#installLocationName` |
-| `InstallStatus` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#installStatus` |
-| `DevOperStatus` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#operationStatus` |
-| `SensingTime` | Semantic Sensor Network (SOSA/SSN) | 이번 AI-Ready 개정판 | `http://www.w3.org/ns/sosa/resultTime` | 해당 없음 |
-| `Value` | Semantic Sensor Network (SOSA/SSN) | 이번 AI-Ready 개정판 | `http://www.w3.org/ns/sosa/hasSimpleResult` | 값 범위는 4.6(<표 6-1>). 부속서 B가 디바이스 정보와 대조하여 검증한다 |
-| `ValueState` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#validityLevel`. 원 표준 타입 xs:short에 따라 정수로 적는다 |
-| `Status` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#sensorStatus` |
+| `SectionID` | DCMI Metadata Terms / 이 표준 | R1 | S: `http://purl.org/dc/terms/identifier` · DO: 자체 정의 | 객체마다 IRI가 다르다 — 수조: dct:identifier(자신의 식별자), 디바이스·관측: `https://std.tta.or.kr/ns/koai#sectionRef`(소속 수조 참조). @context의 객체별 범위(type-scoped context)로 구분하므로 레코드에 `@type`이 있어야 한다 |
+| `SectionName` | DCMI Metadata Terms | R1 | `http://purl.org/dc/terms/title` | 해당 없음 |
+| `FishType` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#fishType` |
+| `FishNum` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#fishCount` |
+| `FishAge` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#fishAge`. 원 표준은 년·월·일 중 어느 단위를 썼는지 적는 방법을 정하지 않았다(아래 검토 사항) |
+| `Area` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#rearingArea` |
+| `Density` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#rearingDensity` |
+| `WaterTankType` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#waterTankType` |
+| `DeviceID` | DCMI Metadata Terms / 이 표준 | R1 | D: `http://purl.org/dc/terms/identifier` · O: 자체 정의 | 객체마다 IRI가 다르다 — 디바이스: dct:identifier(자신의 식별자), 관측: `https://std.tta.or.kr/ns/koai#deviceRef`(측정 디바이스 참조) |
+| `Class` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#deviceClass` |
+| `Type` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#sensorType`. 원 표준 타입 xs:short에 따라 정수로 적는다 |
+| `DeviceName` | DCMI Metadata Terms | R1 | `http://purl.org/dc/terms/title` | 해당 없음 |
+| `ModelName` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#modelName` |
+| `ModelNum` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#modelNumber` |
+| `ManufName` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#manufacturer` |
+| `ReptIntrv` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#reportInterval` |
+| `ValueUnit` | QUDT Schema | R1 | `http://qudt.org/schema/qudt/unit` | 원 표준의 코드 값(0x01~0x0E)을 QUDT 단위 IRI로 적는다. 코드↔IRI 대응은 4.7·부속서 C. 바이너리 인코딩은 원 표준의 코드 값을 그대로 쓴다 |
+| `ValueUnitCode` | QUDT Schema | R1 | `http://qudt.org/schema/qudt/ucumCode` | 리터럴 유형 qudt:UCUMcs. UCUM에 정의가 없는 NTU는 적지 않는다 |
+| `ValueType` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#valueType`. 원 표준 타입 xs:short에 따라 정수로 적는다 |
+| `InstallTime` | DCMI Metadata Terms | R1 | `http://purl.org/dc/terms/created` | 해당 없음 |
+| `LocX` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#locX`. 원 표준이 정수로 정의하여 그대로 따른다(아래 검토 사항) |
+| `LocY` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#locY`. 원 표준이 정수로 정의하여 그대로 따른다(아래 검토 사항) |
+| `InstallName` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#installLocationName` |
+| `InstallStatus` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#installStatus` |
+| `DevOperStatus` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#operationStatus` |
+| `SensingTime` | Semantic Sensor Network (SOSA/SSN) | R1 | `http://www.w3.org/ns/sosa/resultTime` | 해당 없음 |
+| `Value` | Semantic Sensor Network (SOSA/SSN) | R1 | `http://www.w3.org/ns/sosa/hasSimpleResult` | 값 범위는 4.6(<표 6-1>). 부속서 B가 디바이스 정보와 대조하여 검증한다 |
+| `ValueState` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#validityLevel`. 원 표준 타입 xs:short에 따라 정수로 적는다 |
+| `Status` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#sensorStatus` |
 
 ### 4.5 코드·열거값
 

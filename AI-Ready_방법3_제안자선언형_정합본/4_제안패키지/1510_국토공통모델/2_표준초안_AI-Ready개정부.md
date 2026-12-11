@@ -53,7 +53,7 @@
 
 이 절이 AI-Ready 개정의 핵심이며, 모든 기계가독 부속서가 파생되는 원천이다. 원 표준은 OGC CityGML 3.0과 KS X 6808-1을 프로파일하고 그 위에 추가한 속성과 코드리스트만 정의한다 — <표 5-4> Building 모듈 추가 속성 13개(CityFurniture에도 같게 적용), <표 5-6> Dynamizer 모듈 추가 속성 8개(그중 cityObjectMemberId는 <표 5-4>와 같은 컬럼), 부속서 A 코드리스트 8종이다. 이 표준은 이를 빠짐없이 옮겨 **객체 8개와 요소 27개**로 규정한다 — 원 표준 속성 20개, 코드리스트를 담는 `class`·`function`·`usage` 3개, AI-Ready 개정으로 신설한 `geometry`·`asWKT`·`observation`·`observedAt` 4개다. 원 표준 근거는 <표 4-1>의 '원 표준 근거'에 적었다.
 
-컬럼이 14개로 많으므로 <표 6-5>의 허용에 따라 표를 셋으로 나누었다 — <표 4-1>은 요소의 의미(요소 이름·표시명·정의·기본값·예시), <표 4-2>는 값의 형식(데이터 유형·값 영역·다중성·필수 여부·단위), <표 4-3>은 어휘 바인딩(출처·버전·전역 어휘 식별자·비고)이다. 세 표는 요소 이름으로 이어진다.
+컬럼이 14개로 많으므로 <표 6-5>의 허용에 따라 표를 셋으로 나누었다 — <표 4-1>은 요소의 의미(요소 이름·표시명·정의·기본값·예시), <표 4-2>는 값의 형식(데이터 유형·값 영역·다중성·필수 여부·단위), <표 4-3>은 어휘 바인딩(출처·버전·전역 어휘 식별자·비고)이다. 세 표는 요소 이름으로 이어진다. <표 4-3>의 버전 컬럼은 이 개정이 채택될 때 부여되는 판(R1)을 적는다. 이 개정에서 모든 요소에 전역 어휘 식별자·값 형식 컬럼이 새로 붙으므로, 원 표준에 있던 요소도 마지막으로 바뀐 판은 R1이다.
 
 > **작성 원칙.** 정의는 원 표준 5·6절의 정의와 컬럼 정의를 이 표준의 말로 계승하고, 외부 어휘(CityGML·GeoSPARQL 등)의 정의문은 옮겨 적지 않는다(작성지침 6.5.3). 예시는 원 표준의 [보기]와 부록 예제에서 가져왔고, 원 표준에 예시가 없는 요소는 '해당 없음'으로 적었다. 필수 여부는 원 표준 <표 5-4>·<표 5-6>의 의무(M)/선택(O)을 객체별로 옮겼고, 다중성은 원 표준의 최대발생횟수(1 또는 N)를 따른다(최대 1 / 여러 개). 객체 기호는 B 건물 · R 건물 실 · I 건물 설치물 · F 도시 시설물 · D 문 · W 창 · Y Dynamizer(공공데이터 연계) · G 기하이다.
 
@@ -146,33 +146,33 @@
 
 | 요소 이름 | 출처 | 버전 | 전역 어휘 식별자(IRI) | 비고 |
 |---|---|---|---|---|
-| `cityObjectMemberId` | DCMI Metadata Terms | 이번 AI-Ready 개정판 | `http://purl.org/dc/terms/identifier` (Dynamizer에서는 자체 정의 — 비고) | Dynamizer에서는 연계 대상을 가리키므로 형식 범위 @context로 자체 정의 `https://std.tta.or.kr/ns/dln#linkedCityObjectId`에 매핑. 원 표준 <표 5-4>의 표기 'cityObjectMemberIId'는 6.1.1의 cityObjectMemberId 오기 |
-| `gisBuildingId` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/dln#gisBuildingId`. 컬럼정의서: https://www.vworld.kr/dtmk/dtmk_ntads_s002.do?svcCde=NA&dsId=18 |
-| `ufid` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/dln#ufid` |
-| `jusoBuildingId` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/dln#jusoBuildingId` |
-| `dtmName` | DCMI Metadata Terms | 이번 AI-Ready 개정판 | `http://purl.org/dc/terms/source` | 연계 지도(출처)의 이름을 리터럴로 적는다 |
-| `dtmCode` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/dln#layerCode` |
-| `dtmObjName` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/dln#featureName` |
-| `storeysAboveGround` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/dln#storeysAboveGround` |
-| `storeysBelowGround` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/dln#storeysBelowGround` |
-| `geometryType` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/dln#geometryType`. 원 표준은 '점·선·면과 같이' 적도록 하여 닫힌 목록으로 정하지 않으므로 sh:in을 걸지 않는다 |
-| `mapScale` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/dln#mapScale` |
-| `creationDate` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/dln#mapCreationDate` |
-| `updateDate` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/dln#mapUpdateDate` |
-| `class` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/dln#class`. 코드값을 문자열로 적는다 |
-| `function` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/dln#function`. 원 표준은 function과 usage에 같은 코드리스트를 쓴다 |
-| `usage` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/dln#usage` |
-| `opendataId` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/dln#opendataId`. 원 표준 6.1.11의 표기 'opendataID'와 <표 5-6>의 'opendataId' 중 <표 5-6>을 따른다 |
-| `surfaceId` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/dln#surfaceId` |
-| `visValue` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/dln#visValue` |
-| `xCoordinate` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/dln#xCoordinate`. 원 표준대로 문자열(CharacterString) |
-| `yCoordinate` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/dln#yCoordinate`. 원 표준대로 문자열(CharacterString) |
-| `zCoordinate` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/dln#zCoordinate`. 지하 위치를 위해 음수를 허용한다 |
-| `storeyName` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/dln#storeyName` |
-| `geometry` | GeoSPARQL 1.1 | 이번 AI-Ready 개정판 | `http://www.opengis.net/ont/geosparql#hasGeometry` | 값은 `Geometry` 노드(4.1) |
-| `asWKT` | GeoSPARQL 1.1 | 이번 AI-Ready 개정판 | `http://www.opengis.net/ont/geosparql#asWKT` | 리터럴 유형 geo:wktLiteral |
-| `observation` | Semantic Sensor Network (SOSA/SSN) | 이번 AI-Ready 개정판 | `http://www.w3.org/ns/sosa/hasSimpleResult` | 해당 없음 |
-| `observedAt` | Semantic Sensor Network (SOSA/SSN) | 이번 AI-Ready 개정판 | `http://www.w3.org/ns/sosa/resultTime` | 해당 없음 |
+| `cityObjectMemberId` | DCMI Metadata Terms | R1 | `http://purl.org/dc/terms/identifier` (Dynamizer에서는 자체 정의 — 비고) | Dynamizer에서는 연계 대상을 가리키므로 형식 범위 @context로 자체 정의 `https://std.tta.or.kr/ns/dln#linkedCityObjectId`에 매핑. 원 표준 <표 5-4>의 표기 'cityObjectMemberIId'는 6.1.1의 cityObjectMemberId 오기 |
+| `gisBuildingId` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/dln#gisBuildingId`. 컬럼정의서: https://www.vworld.kr/dtmk/dtmk_ntads_s002.do?svcCde=NA&dsId=18 |
+| `ufid` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/dln#ufid` |
+| `jusoBuildingId` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/dln#jusoBuildingId` |
+| `dtmName` | DCMI Metadata Terms | R1 | `http://purl.org/dc/terms/source` | 연계 지도(출처)의 이름을 리터럴로 적는다 |
+| `dtmCode` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/dln#layerCode` |
+| `dtmObjName` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/dln#featureName` |
+| `storeysAboveGround` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/dln#storeysAboveGround` |
+| `storeysBelowGround` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/dln#storeysBelowGround` |
+| `geometryType` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/dln#geometryType`. 원 표준은 '점·선·면과 같이' 적도록 하여 닫힌 목록으로 정하지 않으므로 sh:in을 걸지 않는다 |
+| `mapScale` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/dln#mapScale` |
+| `creationDate` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/dln#mapCreationDate` |
+| `updateDate` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/dln#mapUpdateDate` |
+| `class` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/dln#class`. 코드값을 문자열로 적는다 |
+| `function` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/dln#function`. 원 표준은 function과 usage에 같은 코드리스트를 쓴다 |
+| `usage` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/dln#usage` |
+| `opendataId` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/dln#opendataId`. 원 표준 6.1.11의 표기 'opendataID'와 <표 5-6>의 'opendataId' 중 <표 5-6>을 따른다 |
+| `surfaceId` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/dln#surfaceId` |
+| `visValue` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/dln#visValue` |
+| `xCoordinate` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/dln#xCoordinate`. 원 표준대로 문자열(CharacterString) |
+| `yCoordinate` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/dln#yCoordinate`. 원 표준대로 문자열(CharacterString) |
+| `zCoordinate` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/dln#zCoordinate`. 지하 위치를 위해 음수를 허용한다 |
+| `storeyName` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/dln#storeyName` |
+| `geometry` | GeoSPARQL 1.1 | R1 | `http://www.opengis.net/ont/geosparql#hasGeometry` | 값은 `Geometry` 노드(4.1) |
+| `asWKT` | GeoSPARQL 1.1 | R1 | `http://www.opengis.net/ont/geosparql#asWKT` | 리터럴 유형 geo:wktLiteral |
+| `observation` | Semantic Sensor Network (SOSA/SSN) | R1 | `http://www.w3.org/ns/sosa/hasSimpleResult` | 해당 없음 |
+| `observedAt` | Semantic Sensor Network (SOSA/SSN) | R1 | `http://www.w3.org/ns/sosa/resultTime` | 해당 없음 |
 
 ### 4.5 코드·열거값
 
