@@ -4,47 +4,98 @@
 # 정본은 표준 부속서 수록본이며 이 파일은 기계 처리용 제공본이다. 둘이 다를 경우 수록본에 따른다(운영요령 제19조의3제2항).
 # 이용조건 표시 근거: 운영요령 제19조의3제7항 · 작성지침 6.6
 # ============================================================================
-# DQV 품질 프로파일 — TTAK.KO-11.0310 (자율주행 학습데이터, 품질 L3)
-# 본 표준의 '정확성(구문)·다양성(통계 충분성·균일성)'을 ISO/IEC 5259-2 차원에 정렬해 dqv:QualityMeasurement로 형식화.
-# → 검증 자동생성 트랙(SHACL) 및 품질목표(99%)와 직결.
-@prefix dqv:     <http://www.w3.org/ns/dqv#> .
-@prefix dcat:    <http://www.w3.org/ns/dcat#> .
-@prefix dct:     <http://purl.org/dc/terms/> .
-@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+# C.1 품질 차원·지표 정의(규범) — 원 표준 5.3 · <표 6-1> · <표 6-2> · 6.3의 지표를 dqv:Dimension·dqv:Metric으로 형식화.
+# C.2 분석 예시(예시 인스턴스) — 원 표준 부록 Ⅰ.2·Ⅰ.3의 '자율자동차 안전 위험 시설물 데이터' 분석 결과. 표준이 특정 수치를 규정하지 않는다.
+# ISO/IEC 5259-2 정렬은 skos:closeMatch로 가리키기만 한다(차원 식별자는 이 표준의 네임스페이스에서 자체 부여).
+
+@prefix adq: <https://std.tta.or.kr/ns/adq#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix dqv: <http://www.w3.org/ns/dqv#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix iso5259: <https://std.tta.or.kr/ns/iso5259-2#> .
-@prefix ex:      <https://example.org/adq/> .
+@prefix ex: <https://example.org/adq/> .
 
 # 이 파일(문서) 자체의 이용조건 — 기계가 읽을 수 있도록 트리플로도 둔다.
 <> dct:license <https://creativecommons.org/licenses/by/4.0/> .
 
+# ---- C.1 품질 차원
+adq:AccuracyDimension a dqv:Dimension ;
+  skos:prefLabel "데이터 정확성"@ko ;
+  skos:definition "데이터가 학습에 쓰기에 정확한지를 보는 품질 차원. 의미적 정확성과 구문적 정확성으로 나뉜다."@ko .
+adq:DiversityDimension a dqv:Dimension ;
+  skos:prefLabel "데이터 다양성"@ko ;
+  skos:definition "데이터가 편향 없이 다양한지를 보는 품질 차원. 통계적 충분성·균일성을 뜻한다."@ko .
+
+# ---- C.1 품질 지표
+adq:SyntacticAccuracy a dqv:Metric ;
+  skos:prefLabel "구문적 정확성"@ko ;
+  skos:definition "라벨 데이터의 구조·속성·값이 사전에 정의한 구문 규칙(스키마의 데이터 형식·입력 범위·값)에 따라 누락 없이 정확하게 입력되어 있는 정도. 1 − 오류율/100으로 산출하며 품질목표는 99% 이상이다."@ko ;
+  dqv:inDimension adq:AccuracyDimension ;
+  adq:verificationStep "JSON 구조 분석", "Data type 분석", "Value 유효범위 검사" ;
+  adq:qualityTarget "0.99"^^xsd:decimal ;
+  skos:closeMatch iso5259:syntacticAccuracyRate .
+adq:ErrorRate a dqv:Metric ;
+  skos:prefLabel "오류율"@ko ;
+  skos:definition "구문적 정확성 검증에서 오류가 발생한 데이터의 비율. 오류율(%) = 오류 건수(데이터 수) ÷ 검사 총 건수(데이터 수) × 100."@ko ;
+  dqv:inDimension adq:AccuracyDimension ;
+  adq:verificationStep "JSON 구조 분석", "Data type 분석", "Value 유효범위 검사" .
+adq:SemanticAccuracy a dqv:Metric ;
+  skos:prefLabel "의미적 정확성"@ko ;
+  skos:definition "수집·정제된 데이터에 라벨링이 잘 수행되었는지 정확도·정밀도·재현율 등으로 확인하는 지표. 데이터 구축 단계에서 확인하며 이 표준에서는 검증하지 않는다."@ko ;
+  dqv:inDimension adq:AccuracyDimension .
+adq:StatisticalSufficiency a dqv:Metric ;
+  skos:prefLabel "통계적 충분성"@ko ;
+  skos:definition "라벨에 명시되는 클래스와 인스턴스 등 특성 정보를 지도학습에 활용하기에 유의미한 수량으로 확보한 정도. 적정 기준은 자율주행 전문가 자문으로 데이터별로 정한다."@ko ;
+  dqv:inDimension adq:DiversityDimension ;
+  adq:verificationStep "Key, Value 분석", "Value 분류 및 통계", "통계 및 오류 정리" ;
+  skos:closeMatch iso5259:classCoverage .
+adq:StatisticalUniformity a dqv:Metric ;
+  skos:prefLabel "통계적 균일성"@ko ;
+  skos:definition "클래스 분포도·인스턴스 분포도를 측정하여 클래스별 인스턴스 수량의 적정 비율을 확보한 정도. 데이터의 편향성을 방지하기 위한 지표이며, 적정 기준은 자율주행 전문가 자문으로 데이터별로 정한다."@ko ;
+  dqv:inDimension adq:DiversityDimension ;
+  adq:verificationStep "Key, Value 분석", "Value 분류 및 통계", "통계 및 오류 정리" ;
+  skos:closeMatch iso5259:classBalanceIndex .
+
+# ---- C.2 분석 예시 — 자율자동차 안전 위험 시설물 데이터 (원 표준 부록 Ⅰ.2·Ⅰ.3)
 ex:autonomous-dataset a dcat:Dataset ;
+  dct:identifier ex:autonomous-dataset ;
   dct:title "자율자동차 안전 위험 시설물 데이터" ;
-  dct:conformsTo "TTAK.KO-11.0310" ;
-  dqv:hasQualityMeasurement ex:m-accuracy, ex:m-sufficiency, ex:m-balance, ex:m-diversity .
+  dct:conformsTo <https://std.tta.or.kr/standard/TTAK.KO-11.0310> ;
+  adq:fileCount 10000 ;
+  adq:errorFileCount 500 ;
+  adq:classCount 7 ;
+  dqv:hasQualityMeasurement ex:m-accuracy, ex:m-error-rate ;
+  adq:hasErrorCount ex:err-1, ex:err-2, ex:err-3, ex:err-4, ex:err-5, ex:err-6 ;
+  adq:hasErrorRecord ex:rec-1, ex:rec-2 ;
+  adq:hasClassDistribution ex:dist-1, ex:dist-2, ex:dist-3, ex:dist-4, ex:dist-5, ex:dist-6, ex:dist-7, ex:dist-8, ex:dist-9 .
 
-# 구문 정확성 (오류율 기반, 목표 ≥ 0.99)
 ex:m-accuracy a dqv:QualityMeasurement ;
-  dqv:isMeasurementOf iso5259:syntacticAccuracyRate ;
+  dqv:isMeasurementOf adq:SyntacticAccuracy ;
   dqv:computedOn ex:autonomous-dataset ;
-  dqv:value "0.950"^^xsd:double ;
-  dct:description "제공 10,000건 중 오류 500건 → 0.95 (품질목표 0.99 미달, 재수행 필요)" .
+  dqv:value "0.95"^^xsd:decimal ;
+  dct:description "제공 10,000건 중 오류 500건 → 1 − 5.00/100 = 0.95 (품질목표 0.99 미달, 재수행 필요)" .
+ex:m-error-rate a dqv:QualityMeasurement ;
+  dqv:isMeasurementOf adq:ErrorRate ;
+  dqv:computedOn ex:autonomous-dataset ;
+  dqv:value "5.00"^^xsd:decimal ;
+  dct:description "오류 파일 비율 = 500 ÷ 10,000 × 100 = 5.00%" .
 
-# 통계적 충분성 (분류체계별 수량)
-ex:m-sufficiency a dqv:QualityMeasurement ;
-  dqv:isMeasurementOf iso5259:classCoverage ;
-  dqv:computedOn ex:autonomous-dataset ;
-  dqv:value "7"^^xsd:integer ;
-  dct:description "총 분류체계 7종, 각 클래스 인스턴스 수량 확보" .
-
-# 통계적 균일성 (클래스 균형)
-ex:m-balance a dqv:QualityMeasurement ;
-  dqv:isMeasurementOf iso5259:classBalanceIndex ;
-  dqv:computedOn ex:autonomous-dataset ;
-  dqv:value "0.86"^^xsd:double ;
-  dct:description "위반유형 7종 분포 10~17.5% → 균형 지수 0.86" .
-
-# 다양성
-ex:m-diversity a dqv:QualityMeasurement ;
-  dqv:isMeasurementOf iso5259:diversityScore ;
-  dqv:computedOn ex:autonomous-dataset ;
-  dqv:value "0.82"^^xsd:double .
+ex:err-1 a adq:ErrorCount ; adq:errorCategory "파일 오류" ; adq:verificationCriterion "파일 오류" ; adq:errorCount 0 ; adq:errorRatio "0.0"^^xsd:decimal .
+ex:err-2 a adq:ErrorCount ; adq:errorCategory "데이터 구조 오류" ; adq:verificationCriterion "필수 Key 오류" ; adq:errorCount 0 ; adq:errorRatio "0.0"^^xsd:decimal .
+ex:err-3 a adq:ErrorCount ; adq:errorCategory "데이터 입력값 오류" ; adq:verificationCriterion "Value 유효값 오류" ; adq:errorCount 10 ; adq:errorRatio "2.0"^^xsd:decimal .
+ex:err-4 a adq:ErrorCount ; adq:errorCategory "데이터 입력값 오류" ; adq:verificationCriterion "Value 유효 범위 오류" ; adq:errorCount 350 ; adq:errorRatio "70.0"^^xsd:decimal .
+ex:err-5 a adq:ErrorCount ; adq:errorCategory "데이터 형식 오류" ; adq:verificationCriterion "Value 타입 오류" ; adq:errorCount 140 ; adq:errorRatio "28.0"^^xsd:decimal .
+ex:err-6 a adq:ErrorCount ; adq:errorCategory "기타 오류" ; adq:verificationCriterion "기타 오류" ; adq:errorCount 0 ; adq:errorRatio "0.0"^^xsd:decimal .
+ex:rec-1 a adq:ErrorRecord ; adq:fileName "20211222_151357_맑음_오후_1774.json" ; adq:errorField "annotation.bbox" ; adq:verificationCriterion "Value 유효 범위 오류" .
+ex:rec-2 a adq:ErrorRecord ; adq:fileName "20220111_144320225_맑음_오후_506.json" ; adq:errorField "images.collect_time" ; adq:verificationCriterion "Value 타입 오류" .
+ex:dist-1 a adq:ClassDistribution ; adq:classKey "info.is_scripted" ; adq:category "실증영상" ; adq:dataCount 6500 ; adq:ratio "65.0"^^xsd:decimal .
+ex:dist-2 a adq:ClassDistribution ; adq:classKey "info.is_scripted" ; adq:category "연출영상" ; adq:dataCount 3500 ; adq:ratio "35.0"^^xsd:decimal .
+ex:dist-3 a adq:ClassDistribution ; adq:classKey "description.violation_type" ; adq:category "보행자도로 통행위반" ; adq:dataCount 1500 ; adq:ratio "15.0"^^xsd:decimal .
+ex:dist-4 a adq:ClassDistribution ; adq:classKey "description.violation_type" ; adq:category "동승자 탑승 위반" ; adq:dataCount 1750 ; adq:ratio "17.5"^^xsd:decimal .
+ex:dist-5 a adq:ClassDistribution ; adq:classKey "description.violation_type" ; adq:category "안전모 미착용 위반" ; adq:dataCount 1000 ; adq:ratio "10.0"^^xsd:decimal .
+ex:dist-6 a adq:ClassDistribution ; adq:classKey "description.violation_type" ; adq:category "무단횡단 위반" ; adq:dataCount 1650 ; adq:ratio "16.5"^^xsd:decimal .
+ex:dist-7 a adq:ClassDistribution ; adq:classKey "description.violation_type" ; adq:category "횡단보도 주행 위반" ; adq:dataCount 1250 ; adq:ratio "12.5"^^xsd:decimal .
+ex:dist-8 a adq:ClassDistribution ; adq:classKey "description.violation_type" ; adq:category "신호 위반" ; adq:dataCount 1350 ; adq:ratio "13.5"^^xsd:decimal .
+ex:dist-9 a adq:ClassDistribution ; adq:classKey "description.violation_type" ; adq:category "정지선 위반" ; adq:dataCount 1500 ; adq:ratio "15.0"^^xsd:decimal .

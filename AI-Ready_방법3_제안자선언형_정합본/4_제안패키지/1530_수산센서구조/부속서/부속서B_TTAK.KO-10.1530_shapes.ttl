@@ -5,152 +5,126 @@
 # 이용조건 표시 근거: 운영요령 제19조의3제7항 · 작성지침 6.6
 # ============================================================================
 # SHACL 검증 스키마 — TTAK.KO-10.1530
-# 재생성: 요소 정의표(원천)의 M(필수)/R/O·카디널리티로 minCount/maxCount 구동.
-# 값 제약(범위·단위)은 원 표준 <표 6-1>에서 옮긴다 — 설계 명세 §4·§5의 → SHACL 매핑 참조.
-#
-# [단위와 값범위는 한 쌍이다]
-#   표 6-1은 센서에 따라 단위를 복수로 허용하며, 허용 범위가 단위마다 다르다
-#   (예: 용존CO2 mg/L·ppm 0~20 / % 0~200). 따라서 단위 하나를 골라 고정하지 않고,
-#   (단위, 범위) 짝을 sh:or 로 나열해 원 표준이 허용하는 표현을 모두 통과시킨다.
-#   단위 IRI·UCUM 코드의 근거는 부속서 C(단위 매핑)를 참조한다.
+# 4절 요소 정의표(원천)에서 생성: 객체별 필수 여부 → sh:minCount, 다중성 → sh:maxCount,
+# 코드표(4.5) → sh:in, 원 표준 XML Schema 타입 → sh:datatype.
+# 센서 종류별 측정 범위(4.6 = 원 표준 <표 6-1>)는 두 단계로 검증한다.
+#   ① 디바이스: (센서 종류, 단위, 값 타입) 조합과 (단위, UCUM 코드) 짝 — sh:or
+#   ② 관측: 측정 디바이스(DeviceID)의 종류·단위·값 타입과 대조한 센싱값 범위 — sh:sparql
+#      (관측 검증은 해당 디바이스 정보를 함께 담은 데이터에서 수행한다)
 
-@prefix brick: <https://brickschema.org/schema/Brick#> .
-@prefix csvw: <http://www.w3.org/ns/csvw#> .
-@prefix dc: <http://purl.org/dc/elements/1.1/> .
-@prefix dcam: <http://purl.org/dc/dcam/> .
-@prefix dcat: <http://www.w3.org/ns/dcat#> .
-@prefix dcmitype: <http://purl.org/dc/dcmitype/> .
 @prefix dct: <http://purl.org/dc/terms/> .
-@prefix doap: <http://usefulinc.com/ns/doap#> .
-@prefix foaf: <http://xmlns.com/foaf/0.1/> .
-@prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix koai: <https://std.tta.or.kr/ns/koai#> .
-@prefix odrl: <http://www.w3.org/ns/odrl/2/> .
-@prefix org: <http://www.w3.org/ns/org#> .
-@prefix owl: <http://www.w3.org/2002/07/owl#> .
-@prefix prof: <http://www.w3.org/ns/dx/prof/> .
-@prefix prov: <http://www.w3.org/ns/prov#> .
-@prefix qb: <http://purl.org/linked-data/cube#> .
 @prefix qudt: <http://qudt.org/schema/qudt/> .
-@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
-@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix schema: <https://schema.org/> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
-@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix sosa: <http://www.w3.org/ns/sosa/> .
-@prefix ssn: <http://www.w3.org/ns/ssn/> .
-@prefix time: <http://www.w3.org/2006/time#> .
 @prefix unit: <http://qudt.org/vocab/unit/> .
-@prefix vann: <http://purl.org/vocab/vann/> .
-@prefix void: <http://rdfs.org/ns/void#> .
-@prefix wgs: <https://www.w3.org/2003/01/geo/wgs84_pos#> .
-@prefix xml: <http://www.w3.org/XML/1998/namespace> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # 이 파일(문서) 자체의 이용조건 — 기계가 읽을 수 있도록 트리플로도 둔다.
 <> dct:license <https://creativecommons.org/licenses/by/4.0/> .
 
-koai:CO2ObsShape a sh:NodeShape ;
-  sh:targetClass koai:CO2Observation ;
-  sh:property [ sh:path qudt:unit ; sh:name "단위 (mg/L · ppm · %)" ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( unit:MilliGM-PER-L unit:PPM unit:PERCENT ) ] ;
-  sh:property [ sh:path sosa:hasSimpleResult ; sh:name "용존CO2" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:float ] ;
-  sh:or (
-    [ sh:property [ sh:path qudt:unit ; sh:hasValue unit:MilliGM-PER-L ] ; sh:property [ sh:path sosa:hasSimpleResult ; sh:minInclusive 0 ; sh:maxInclusive 20 ] ]
-    [ sh:property [ sh:path qudt:unit ; sh:hasValue unit:PPM ] ;           sh:property [ sh:path sosa:hasSimpleResult ; sh:minInclusive 0 ; sh:maxInclusive 20 ] ]
-    [ sh:property [ sh:path qudt:unit ; sh:hasValue unit:PERCENT ] ;       sh:property [ sh:path sosa:hasSimpleResult ; sh:minInclusive 0 ; sh:maxInclusive 200 ] ]
-  ) ;
-  sh:message "용존CO2 — mg/L·ppm은 0~20, %는 0~200 (표 6-1)" .
-
-koai:ConductivityObsShape a sh:NodeShape ;
-  sh:targetClass koai:ConductivityObservation ;
-  sh:property [ sh:path qudt:unit ; sh:name "단위 μS/cm" ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue unit:MicroS-PER-CentiM ] ;
-  sh:property [ sh:path sosa:hasSimpleResult ; sh:name "전도도 0~200 μS/cm" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:float ; sh:minInclusive 0 ; sh:maxInclusive 200 ; sh:message "전도도는 0~200 μS/cm (표 6-1)" ] .
-
-koai:DOObsShape a sh:NodeShape ;
-  sh:targetClass koai:DOObservation ;
-  sh:property [ sh:path qudt:unit ; sh:name "단위 (mg/L · %)" ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( unit:MilliGM-PER-L unit:PERCENT ) ] ;
-  sh:property [ sh:path sosa:hasSimpleResult ; sh:name "용존산소" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:float ] ;
-  sh:or (
-    [ sh:property [ sh:path qudt:unit ; sh:hasValue unit:MilliGM-PER-L ] ; sh:property [ sh:path sosa:hasSimpleResult ; sh:minInclusive 0 ; sh:maxInclusive 50 ] ]
-    [ sh:property [ sh:path qudt:unit ; sh:hasValue unit:PERCENT ] ;       sh:property [ sh:path sosa:hasSimpleResult ; sh:minInclusive 0 ; sh:maxInclusive 200 ] ]
-  ) ;
-  sh:message "용존산소 — mg/L은 0~50, %는 0~200 (표 6-1)" .
-
-koai:DeviceShape a sh:NodeShape ;
-  sh:targetClass sosa:Sensor ;
-  sh:property [ sh:path dct:identifier ; sh:name "디바이스 식별자" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
-  sh:property [ sh:path koai:operationStatus ; sh:name "운용상태" ; sh:maxCount 1 ; sh:in ( "OFF" "READY" ) ] ;
-  sh:property [ sh:path koai:reportInterval ; sh:name "센싱주기(분)" ; sh:maxCount 1 ; sh:datatype xsd:short ] ;
-  # 표 6-1이 허용하는 단위 전체. mg/L·ppm·%·ppt는 센서에 따라 병용되므로 모두 허용한다.
-  sh:property [ sh:path qudt:unit ; sh:name "측정 단위(QUDT IRI)" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:in ( unit:PH unit:DEG_C unit:L-PER-MIN unit:MilliGM-PER-L unit:GM-PER-KiloGM unit:MilliV unit:MicroS-PER-CentiM unit:NTU unit:M unit:PPM unit:PERCENT unit:PPTH ) ] ;
-  sh:property [ sh:path qudt:ucumCode ; sh:name "측정 단위(UCUM 코드)" ; sh:maxCount 1 ; sh:datatype qudt:UCUMcs ] .
-
-koai:FlowObsShape a sh:NodeShape ;
-  sh:targetClass koai:FlowObservation ;
-  sh:property [ sh:path qudt:unit ; sh:name "단위 L/min" ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue unit:L-PER-MIN ] ;
-  sh:property [ sh:path sosa:hasSimpleResult ; sh:name "유량 2~3600 L/min" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 2 ; sh:maxInclusive 3600 ; sh:message "유량은 2~3600 L/min (표 6-1)" ] .
-
-koai:ORPObsShape a sh:NodeShape ;
-  sh:targetClass koai:ORPObservation ;
-  sh:property [ sh:path qudt:unit ; sh:name "단위 mV" ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue unit:MilliV ] ;
-  sh:property [ sh:path sosa:hasSimpleResult ; sh:name "ORP -1000~1400 mV" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:float ; sh:minInclusive -1000 ; sh:maxInclusive 1400 ; sh:message "ORP는 -1000~1400 mV (표 6-1)" ] .
-
-koai:ObservationShape a sh:NodeShape ;
-  sh:targetClass sosa:Observation ;
-  sh:property [ sh:path koai:validityLevel ; sh:name "값수준" ; sh:maxCount 1 ; sh:in ( "low" "normal" "high" ) ] ;
-  sh:property [ sh:path sosa:hasResultQuality ; sh:name "센서상태" ; sh:maxCount 1 ; sh:in ( "준비" "정상" "동작전압이상" "동작전류이상" "동작온도이상" "소모품교체" "센서교정요망" "센서점검필요" "오작동" ) ] ;
-  sh:property [ sh:path sosa:hasSimpleResult ; sh:name "센싱값" ; sh:minCount 1 ; sh:maxCount 1 ] ;
-  sh:property [ sh:path sosa:resultTime ; sh:name "센싱시각" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ;
-  # 값은 단위 없이 오지 못한다. QUDT 단위 IRI(규범)에 더해 UCUM 코드를 함께 싣는다 —
-  # @context를 해석하지 않는 소비자(게이트웨이·기존 계측 시스템)는 IRI를 읽지 못하지만
-  # UCUM은 문법이라 파싱만으로 차원 계산·단위 변환이 된다(요소 정의표 ValueUnitCode M(1)).
-  # 다만 NTU는 UCUM에 정의가 없어 QUDT IRI만 둔다 — 부속서 C가 밝힌 유일한 예외다.
-  sh:or (
-    [ sh:property [ sh:path qudt:ucumCode ; sh:minCount 1 ; sh:datatype qudt:UCUMcs ] ]
-    [ sh:property [ sh:path qudt:unit ; sh:hasValue unit:NTU ] ]
-  ) ;
-  sh:message "단위 코드(UCUM)를 함께 실어야 한다. UCUM에 정의가 없는 NTU(탁도)만 예외다." .
-
-koai:PHObsShape a sh:NodeShape ;
-  sh:targetClass koai:PHObservation ;
-  sh:property [ sh:path qudt:unit ; sh:name "단위 pH" ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue unit:PH ] ;
-  sh:property [ sh:path sosa:hasSimpleResult ; sh:name "pH 0~14" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:float ; sh:minInclusive 0 ; sh:maxInclusive 14 ; sh:message "pH는 0~14 (표 6-1)" ] .
-
-koai:SalinityObsShape a sh:NodeShape ;
-  sh:targetClass koai:SalinityObservation ;
-  sh:property [ sh:path qudt:unit ; sh:name "단위 (g/kg · ppt · ppm)" ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( unit:GM-PER-KiloGM unit:PPTH unit:PPM ) ] ;
-  sh:property [ sh:path sosa:hasSimpleResult ; sh:name "염도" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:float ] ;
-  sh:or (
-    [ sh:property [ sh:path qudt:unit ; sh:hasValue unit:GM-PER-KiloGM ] ; sh:property [ sh:path sosa:hasSimpleResult ; sh:minInclusive 5 ; sh:maxInclusive 60 ] ]
-    [ sh:property [ sh:path qudt:unit ; sh:hasValue unit:PPTH ] ;          sh:property [ sh:path sosa:hasSimpleResult ; sh:minInclusive 0 ; sh:maxInclusive 50 ] ]
-    [ sh:property [ sh:path qudt:unit ; sh:hasValue unit:PPM ] ;           sh:property [ sh:path sosa:hasSimpleResult ; sh:minInclusive 0 ; sh:maxInclusive 50000 ] ]
-  ) ;
-  sh:message "염도 — g/kg은 5~60, ppt는 0~50, ppm은 0~50000 (표 6-1)" .
+koai:Prefixes sh:declare
+  [ sh:prefix "dct" ; sh:namespace "http://purl.org/dc/terms/"^^xsd:anyURI ] ,
+  [ sh:prefix "koai" ; sh:namespace "https://std.tta.or.kr/ns/koai#"^^xsd:anyURI ] ,
+  [ sh:prefix "qudt" ; sh:namespace "http://qudt.org/schema/qudt/"^^xsd:anyURI ] ,
+  [ sh:prefix "sosa" ; sh:namespace "http://www.w3.org/ns/sosa/"^^xsd:anyURI ] ,
+  [ sh:prefix "unit" ; sh:namespace "http://qudt.org/vocab/unit/"^^xsd:anyURI ] ,
+  [ sh:prefix "xsd" ; sh:namespace "http://www.w3.org/2001/XMLSchema#"^^xsd:anyURI ] .
 
 koai:SectionShape a sh:NodeShape ;
   sh:targetClass koai:WaterTank ;
-  sh:property [ sh:path dct:identifier ; sh:name "수조 식별자" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
-  sh:property [ sh:path koai:fishCount ; sh:name "사육수량" ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:message "사육수량은 0 이상" ] ;
-  sh:property [ sh:path koai:fishType ; sh:name "어종" ; sh:datatype xsd:string ] ;
-  sh:property [ sh:path koai:rearingArea ; sh:name "사육면적" ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ; sh:message "사육면적은 0 이상" ] ;
-  sh:property [ sh:path koai:rearingDensity ; sh:name "사육밀도" ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ; sh:message "사육밀도는 0 이상" ] .
+  sh:property [ sh:path dct:identifier ; sh:name "수조 식별자" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ; sh:message "수조 식별자(dct:identifier): 필수 · 최대 1개 · 문자열" ] ;
+  sh:property [ sh:path dct:title ; sh:name "수조명" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:message "수조명(dct:title): 최대 1개 · 문자열" ] ;
+  sh:property [ sh:path koai:fishType ; sh:name "어종" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:message "어종(koai:fishType): 필수 · 최대 1개 · 문자열" ] ;
+  sh:property [ sh:path koai:fishCount ; sh:name "사육수량" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:message "사육수량(koai:fishCount): 필수 · 최대 1개 · 정수 · 0 이상" ] ;
+  sh:property [ sh:path koai:fishAge ; sh:name "사육연령" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:message "사육연령(koai:fishAge): 필수 · 최대 1개 · 정수" ] ;
+  sh:property [ sh:path koai:rearingArea ; sh:name "사육면적" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ; sh:message "사육면적(koai:rearingArea): 필수 · 최대 1개 · 십진수 · 0 이상" ] ;
+  sh:property [ sh:path koai:rearingDensity ; sh:name "사육밀도" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ; sh:message "사육밀도(koai:rearingDensity): 필수 · 최대 1개 · 십진수 · 0 이상" ] ;
+  sh:property [ sh:path koai:waterTankType ; sh:name "수조 형태" ; sh:maxCount 1 ; sh:in ( "0x01" "0x02" "0x03" "0x04" ) ; sh:message "수조 형태(koai:waterTankType): 최대 1개 · 4.5의 코드 값" ] .
 
-koai:TurbidityObsShape a sh:NodeShape ;
-  sh:targetClass koai:TurbidityObservation ;
-  sh:property [ sh:path qudt:unit ; sh:name "단위 (NTU · mg/L)" ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( unit:NTU unit:MilliGM-PER-L ) ] ;
-  sh:property [ sh:path sosa:hasSimpleResult ; sh:name "탁도" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:float ] ;
+koai:DeviceShape a sh:NodeShape ;
+  sh:targetClass sosa:Sensor ;
+  sh:property [ sh:path koai:sectionRef ; sh:name "수조 식별자" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ; sh:message "수조 식별자(koai:sectionRef): 필수 · 최대 1개 · 문자열" ] ;
+  sh:property [ sh:path dct:identifier ; sh:name "디바이스 식별자" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ; sh:message "디바이스 식별자(dct:identifier): 필수 · 최대 1개 · 문자열" ] ;
+  sh:property [ sh:path koai:deviceClass ; sh:name "디바이스 분류" ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "0x01" "0x02" "0x03" ) ; sh:message "디바이스 분류(koai:deviceClass): 필수 · 최대 1개 · 4.5의 코드 값" ] ;
+  sh:property [ sh:path koai:sensorType ; sh:name "센서 종류" ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "1"^^xsd:short "2"^^xsd:short "3"^^xsd:short "4"^^xsd:short "5"^^xsd:short "6"^^xsd:short "7"^^xsd:short "8"^^xsd:short "9"^^xsd:short "10"^^xsd:short "11"^^xsd:short ) ; sh:message "센서 종류(koai:sensorType): 필수 · 최대 1개 · 4.5의 코드 값" ] ;
+  sh:property [ sh:path dct:title ; sh:name "디바이스 이름" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:message "디바이스 이름(dct:title): 최대 1개 · 문자열" ] ;
+  sh:property [ sh:path koai:modelName ; sh:name "모델명" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:message "모델명(koai:modelName): 최대 1개 · 문자열" ] ;
+  sh:property [ sh:path koai:modelNumber ; sh:name "모델 번호" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:message "모델 번호(koai:modelNumber): 최대 1개 · 문자열" ] ;
+  sh:property [ sh:path koai:manufacturer ; sh:name "제조사 이름" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:message "제조사 이름(koai:manufacturer): 최대 1개 · 문자열" ] ;
+  sh:property [ sh:path koai:reportInterval ; sh:name "센싱 주기" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:short ; sh:minInclusive 1 ; sh:message "센싱 주기(koai:reportInterval): 필수 · 최대 1개 · 정수(short) · 1 이상" ] ;
+  sh:property [ sh:path qudt:unit ; sh:name "센싱값 단위" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:in ( unit:L-PER-MIN unit:PH unit:DEG_C unit:MilliGM-PER-L unit:GM-PER-L unit:PPM unit:PPTH unit:MilliV unit:MicroS-PER-CentiM unit:NTU unit:M unit:PERCENT unit:GM-PER-KiloGM ) ; sh:message "센싱값 단위(qudt:unit): 필수 · 최대 1개 · 4.7의 단위 IRI" ] ;
+  sh:property [ sh:path qudt:ucumCode ; sh:name "센싱값 단위 코드(UCUM)" ; sh:maxCount 1 ; sh:datatype qudt:UCUMcs ; sh:message "센싱값 단위 코드(UCUM)(qudt:ucumCode): 최대 1개 · UCUM 코드" ] ;
+  sh:property [ sh:path koai:valueType ; sh:name "센싱값 타입" ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "1"^^xsd:short "2"^^xsd:short ) ; sh:message "센싱값 타입(koai:valueType): 필수 · 최대 1개 · 4.5의 코드 값" ] ;
+  sh:property [ sh:path dct:created ; sh:name "설치 일시" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ; sh:message "설치 일시(dct:created): 필수 · 최대 1개 · 날짜시간" ] ;
+  sh:property [ sh:path koai:locX ; sh:name "설치 위치 x 좌표(위도)" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:message "설치 위치 x 좌표(위도)(koai:locX): 필수 · 최대 1개 · 정수" ] ;
+  sh:property [ sh:path koai:locY ; sh:name "설치 위치 y 좌표(경도)" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:message "설치 위치 y 좌표(경도)(koai:locY): 필수 · 최대 1개 · 정수" ] ;
+  sh:property [ sh:path koai:installLocationName ; sh:name "설치 위치 이름" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:message "설치 위치 이름(koai:installLocationName): 최대 1개 · 문자열" ] ;
+  sh:property [ sh:path koai:installStatus ; sh:name "설치 상태" ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "0x01" "0x02" "0x03" "0x04" ) ; sh:message "설치 상태(koai:installStatus): 필수 · 최대 1개 · 4.5의 코드 값" ] ;
+  sh:property [ sh:path koai:operationStatus ; sh:name "운용 상태" ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "0x01" "0x02" ) ; sh:message "운용 상태(koai:operationStatus): 필수 · 최대 1개 · 4.5의 코드 값" ] ;
   sh:or (
-    [ sh:property [ sh:path qudt:unit ; sh:hasValue unit:NTU ] ;           sh:property [ sh:path sosa:hasSimpleResult ; sh:minInclusive 0 ; sh:maxInclusive 4000 ] ]
-    [ sh:property [ sh:path qudt:unit ; sh:hasValue unit:MilliGM-PER-L ] ; sh:property [ sh:path sosa:hasSimpleResult ; sh:minInclusive 0 ; sh:maxInclusive 4500 ] ]
+    [ sh:property [ sh:path koai:sensorType ; sh:hasValue "1"^^xsd:short ] ; sh:property [ sh:path qudt:unit ; sh:in ( unit:L-PER-MIN ) ] ; sh:property [ sh:path koai:valueType ; sh:hasValue "1"^^xsd:short ] ]  # 유량 센서
+    [ sh:property [ sh:path koai:sensorType ; sh:hasValue "2"^^xsd:short ] ; sh:property [ sh:path qudt:unit ; sh:in ( unit:PH ) ] ; sh:property [ sh:path koai:valueType ; sh:hasValue "2"^^xsd:short ] ]  # 수소 이온 농도 센서
+    [ sh:property [ sh:path koai:sensorType ; sh:hasValue "3"^^xsd:short ] ; sh:property [ sh:path qudt:unit ; sh:in ( unit:DEG_C ) ] ; sh:property [ sh:path koai:valueType ; sh:hasValue "2"^^xsd:short ] ]  # 수온 센서
+    [ sh:property [ sh:path koai:sensorType ; sh:hasValue "4"^^xsd:short ] ; sh:property [ sh:path qudt:unit ; sh:in ( unit:MilliGM-PER-L unit:PPM unit:PERCENT ) ] ; sh:property [ sh:path koai:valueType ; sh:hasValue "2"^^xsd:short ] ]  # 용존 이산화탄소 센서
+    [ sh:property [ sh:path koai:sensorType ; sh:hasValue "5"^^xsd:short ] ; sh:property [ sh:path qudt:unit ; sh:in ( unit:MilliGM-PER-L unit:PERCENT ) ] ; sh:property [ sh:path koai:valueType ; sh:hasValue "2"^^xsd:short ] ]  # 용존 산소 센서
+    [ sh:property [ sh:path koai:sensorType ; sh:hasValue "6"^^xsd:short ] ; sh:property [ sh:path qudt:unit ; sh:in ( unit:GM-PER-KiloGM unit:PPTH unit:PPM ) ] ; sh:property [ sh:path koai:valueType ; sh:hasValue "2"^^xsd:short ] ]  # 염도 센서
+    [ sh:property [ sh:path koai:sensorType ; sh:hasValue "7"^^xsd:short ] ; sh:property [ sh:path qudt:unit ; sh:in ( unit:MilliV ) ] ; sh:property [ sh:path koai:valueType ; sh:hasValue "2"^^xsd:short ] ]  # 산화 환원 전위 센서
+    [ sh:property [ sh:path koai:sensorType ; sh:hasValue "8"^^xsd:short ] ; sh:property [ sh:path qudt:unit ; sh:in ( unit:MicroS-PER-CentiM ) ] ; sh:property [ sh:path koai:valueType ; sh:hasValue "2"^^xsd:short ] ]  # 전도도 센서
+    [ sh:property [ sh:path koai:sensorType ; sh:hasValue "9"^^xsd:short ] ; sh:property [ sh:path qudt:unit ; sh:in ( unit:NTU unit:MilliGM-PER-L ) ] ; sh:property [ sh:path koai:valueType ; sh:hasValue "2"^^xsd:short ] ]  # 탁도 센서
+    [ sh:property [ sh:path koai:sensorType ; sh:hasValue "10"^^xsd:short ] ; sh:property [ sh:path qudt:unit ; sh:in ( unit:MilliGM-PER-L unit:GM-PER-L ) ] ; sh:property [ sh:path koai:valueType ; sh:hasValue "2"^^xsd:short ] ]  # 부유물 센서
+    [ sh:property [ sh:path koai:sensorType ; sh:hasValue "11"^^xsd:short ] ; sh:property [ sh:path qudt:unit ; sh:in ( unit:M ) ] ; sh:property [ sh:path koai:valueType ; sh:hasValue "2"^^xsd:short ] ]  # 수위 센서
   ) ;
-  sh:message "탁도 — NTU는 0~4000, mg/L은 0~4500 (표 6-1)" .
+  sh:or (
+    [ sh:property [ sh:path qudt:unit ; sh:hasValue unit:L-PER-MIN ] ; sh:property [ sh:path qudt:ucumCode ; sh:minCount 1 ; sh:hasValue "L.min-1"^^qudt:UCUMcs ] ]
+    [ sh:property [ sh:path qudt:unit ; sh:hasValue unit:PH ] ; sh:property [ sh:path qudt:ucumCode ; sh:minCount 1 ; sh:hasValue "[pH]"^^qudt:UCUMcs ] ]
+    [ sh:property [ sh:path qudt:unit ; sh:hasValue unit:DEG_C ] ; sh:property [ sh:path qudt:ucumCode ; sh:minCount 1 ; sh:hasValue "Cel"^^qudt:UCUMcs ] ]
+    [ sh:property [ sh:path qudt:unit ; sh:hasValue unit:MilliGM-PER-L ] ; sh:property [ sh:path qudt:ucumCode ; sh:minCount 1 ; sh:hasValue "mg.L-1"^^qudt:UCUMcs ] ]
+    [ sh:property [ sh:path qudt:unit ; sh:hasValue unit:GM-PER-L ] ; sh:property [ sh:path qudt:ucumCode ; sh:minCount 1 ; sh:hasValue "g.L-1"^^qudt:UCUMcs ] ]
+    [ sh:property [ sh:path qudt:unit ; sh:hasValue unit:PPM ] ; sh:property [ sh:path qudt:ucumCode ; sh:minCount 1 ; sh:hasValue "[ppm]"^^qudt:UCUMcs ] ]
+    [ sh:property [ sh:path qudt:unit ; sh:hasValue unit:PPTH ] ; sh:property [ sh:path qudt:ucumCode ; sh:minCount 1 ; sh:hasValue "[ppth]"^^qudt:UCUMcs ] ]
+    [ sh:property [ sh:path qudt:unit ; sh:hasValue unit:MilliV ] ; sh:property [ sh:path qudt:ucumCode ; sh:minCount 1 ; sh:hasValue "mV"^^qudt:UCUMcs ] ]
+    [ sh:property [ sh:path qudt:unit ; sh:hasValue unit:MicroS-PER-CentiM ] ; sh:property [ sh:path qudt:ucumCode ; sh:minCount 1 ; sh:hasValue "uS.cm-1"^^qudt:UCUMcs ] ]
+    [ sh:property [ sh:path qudt:unit ; sh:hasValue unit:NTU ] ; sh:property [ sh:path qudt:ucumCode ; sh:maxCount 0 ] ]
+    [ sh:property [ sh:path qudt:unit ; sh:hasValue unit:M ] ; sh:property [ sh:path qudt:ucumCode ; sh:minCount 1 ; sh:hasValue "m"^^qudt:UCUMcs ] ]
+    [ sh:property [ sh:path qudt:unit ; sh:hasValue unit:PERCENT ] ; sh:property [ sh:path qudt:ucumCode ; sh:minCount 1 ; sh:hasValue "%"^^qudt:UCUMcs ] ]
+    [ sh:property [ sh:path qudt:unit ; sh:hasValue unit:GM-PER-KiloGM ] ; sh:property [ sh:path qudt:ucumCode ; sh:minCount 1 ; sh:hasValue "g.kg-1"^^qudt:UCUMcs ] ]
+  ) ;
+  sh:message "디바이스: 센서 종류·단위·값 타입 조합은 4.6(<표 6-1>), 단위와 UCUM 코드 짝은 4.7을 따른다" .
 
-koai:WaterLevelObsShape a sh:NodeShape ;
-  sh:targetClass koai:WaterLevelObservation ;
-  sh:property [ sh:path qudt:unit ; sh:name "단위 m" ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue unit:M ] ;
-  sh:property [ sh:path sosa:hasSimpleResult ; sh:name "수위 1~20 m" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:float ; sh:minInclusive 1 ; sh:maxInclusive 20 ; sh:message "수위는 1~20 m (표 6-1)" ] .
-
-koai:WaterTempObsShape a sh:NodeShape ;
-  sh:targetClass koai:WaterTempObservation ;
-  sh:property [ sh:path qudt:unit ; sh:name "단위 ℃" ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue unit:DEG_C ] ;
-  sh:property [ sh:path sosa:hasSimpleResult ; sh:name "수온 0~50℃" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:float ; sh:minInclusive 0 ; sh:maxInclusive 50 ; sh:message "수온은 0~50℃ (표 6-1)" ] .
+koai:ObservationShape a sh:NodeShape ;
+  sh:targetClass sosa:Observation ;
+  sh:property [ sh:path koai:sectionRef ; sh:name "수조 식별자" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ; sh:message "수조 식별자(koai:sectionRef): 필수 · 최대 1개 · 문자열" ] ;
+  sh:property [ sh:path koai:deviceRef ; sh:name "디바이스 식별자" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ; sh:message "디바이스 식별자(koai:deviceRef): 필수 · 최대 1개 · 문자열" ] ;
+  sh:property [ sh:path sosa:resultTime ; sh:name "센싱 시각" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ; sh:message "센싱 시각(sosa:resultTime): 필수 · 최대 1개 · 날짜시간" ] ;
+  sh:property [ sh:path sosa:hasSimpleResult ; sh:name "센싱값" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "센싱값(sosa:hasSimpleResult): 필수 · 최대 1개" ] ;
+  sh:property [ sh:path koai:validityLevel ; sh:name "센서 값 수준" ; sh:maxCount 1 ; sh:in ( "1"^^xsd:short "2"^^xsd:short "3"^^xsd:short ) ; sh:message "센서 값 수준(koai:validityLevel): 최대 1개 · 4.5의 코드 값" ] ;
+  sh:property [ sh:path koai:sensorStatus ; sh:name "센서 상태" ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "0x01" "0x02" "0x03" "0x04" "0x05" "0x06" "0x07" "0x08" "0x09" "0x0A" "0x0B" "0x0C" "0x0D" "0x0E" "0x0F" "0x10" "0x11" "0x12" "0x13" "0x14" "0x15" ) ; sh:message "센서 상태(koai:sensorStatus): 필수 · 최대 1개 · 4.5의 코드 값" ] ;
+  sh:sparql [
+    sh:message "센싱값이 측정 디바이스의 센서 종류·단위별 측정 범위(4.6, <표 6-1>) 또는 값 타입(ValueType)에 맞지 않는다" ;
+    sh:prefixes koai:Prefixes ;
+    sh:select """
+    SELECT $this ?v WHERE {
+      $this koai:deviceRef ?id ; sosa:hasSimpleResult ?v .
+      ?dev a sosa:Sensor ; dct:identifier ?id ; koai:sensorType ?t ; qudt:unit ?u ; koai:valueType ?vt .
+      FILTER ( !isNumeric(?v) || (?vt = 1 && datatype(?v) != xsd:integer) ||
+        !( (?t = 1 && ?u = unit:L-PER-MIN && ?v >= 2 && ?v <= 3600)
+        || (?t = 2 && ?u = unit:PH && ?v >= 0 && ?v <= 14)
+        || (?t = 3 && ?u = unit:DEG_C && ?v >= 0 && ?v <= 50)
+        || (?t = 4 && ?u = unit:MilliGM-PER-L && ?v >= 0 && ?v <= 20)
+        || (?t = 4 && ?u = unit:PPM && ?v >= 0 && ?v <= 20)
+        || (?t = 4 && ?u = unit:PERCENT && ?v >= 0 && ?v <= 200)
+        || (?t = 5 && ?u = unit:MilliGM-PER-L && ?v >= 0 && ?v <= 50)
+        || (?t = 5 && ?u = unit:PERCENT && ?v >= 0 && ?v <= 200)
+        || (?t = 6 && ?u = unit:GM-PER-KiloGM && ?v >= 5 && ?v <= 60)
+        || (?t = 6 && ?u = unit:PPTH && ?v >= 0 && ?v <= 50)
+        || (?t = 6 && ?u = unit:PPM && ?v >= 0 && ?v <= 50000)
+        || (?t = 7 && ?u = unit:MilliV && ?v >= -1000 && ?v <= 1400)
+        || (?t = 8 && ?u = unit:MicroS-PER-CentiM && ?v >= 0 && ?v <= 200)
+        || (?t = 9 && ?u = unit:NTU && ?v >= 0 && ?v <= 4000)
+        || (?t = 9 && ?u = unit:MilliGM-PER-L && ?v >= 0 && ?v <= 4500)
+        || (?t = 10 && ?u = unit:MilliGM-PER-L && ?v >= 0 && ?v <= 50000)
+        || (?t = 10 && ?u = unit:GM-PER-L && ?v >= 0 && ?v <= 50)
+        || (?t = 11 && ?u = unit:M && ?v >= 1 && ?v <= 20) ) )
+    }
+    """ ] .

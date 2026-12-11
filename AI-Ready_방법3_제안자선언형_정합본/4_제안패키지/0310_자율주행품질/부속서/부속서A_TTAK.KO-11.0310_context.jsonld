@@ -13,37 +13,58 @@
     "xsd": "http://www.w3.org/2001/XMLSchema#",
 
     "Dataset": "dcat:Dataset",
+    "LabelData": "adq:LabelData",
     "Annotation": "oa:Annotation",
+    "QualityMeasurement": "dqv:QualityMeasurement",
+    "Metric": "dqv:Metric",
+    "Dimension": "dqv:Dimension",
+    "ErrorCount": "adq:ErrorCount",
+    "ErrorRecord": "adq:ErrorRecord",
+    "ClassDistribution": "adq:ClassDistribution",
 
     "datasetId": { "@id": "dct:identifier", "@type": "@id" },
+    "title": "dct:title",
     "created": { "@id": "dct:created", "@type": "xsd:date" },
     "distribution": { "@id": "dcat:distribution", "@type": "@id" },
-
-    "annotations": { "@id": "adq:hasAnnotation", "@container": "@set" },
-    "attributes": "adq:attributes",
-    "label": { "@id": "adq:label", "@type": "@vocab" },
-    "type": { "@id": "adq:annotationType", "@type": "@vocab" },
-    "size": "adq:size",
-
+    "conformsTo": { "@id": "dct:conformsTo", "@type": "@id" },
+    "hasLabelData": { "@id": "dct:hasPart", "@type": "@id" },
+    "fileCount": "adq:fileCount",
+    "errorFileCount": "adq:errorFileCount",
+    "classCount": "adq:classCount",
     "hasQualityMeasurement": { "@id": "dqv:hasQualityMeasurement", "@type": "@id" },
-    "hasDimension": { "@id": "dqv:inDimension", "@type": "@id" },
+    "hasErrorCount": { "@id": "adq:hasErrorCount", "@type": "@id" },
+    "hasErrorRecord": { "@id": "adq:hasErrorRecord", "@type": "@id" },
+    "hasClassDistribution": { "@id": "adq:hasClassDistribution", "@type": "@id" },
+    "shape": "sh:conforms",
+    "annotations": { "@id": "adq:hasAnnotation", "@container": "@set" },
+    "attributes": { "@id": "adq:attributes", "@container": "@index" },
+    "id": "dct:identifier",
+    "label": "adq:label",
+    "type": "adq:annotationType",
+    "size(height)": "adq:sizeHeight",
+    "size(width)": "adq:sizeWidth",
     "isMeasurementOf": { "@id": "dqv:isMeasurementOf", "@type": "@id" },
     "value": "dqv:value",
-
-    "syntaxAccuracy": { "@id": "adq:syntaxAccuracy", "@type": "dqv:QualityMeasurement" },
-    "statSufficiency": { "@id": "adq:statisticalSufficiency", "@type": "dqv:QualityMeasurement" },
-    "statUniformity": { "@id": "adq:statisticalUniformity", "@type": "dqv:QualityMeasurement" },
-
-    "accuracy": "adq:AccuracyDimension",
-    "diversity": "adq:DiversityDimension",
-
-    "conformsTo": { "@id": "dct:conformsTo", "@type": "@id" },
-    "shape": { "@id": "sh:conforms", "@type": "xsd:boolean" }
+    "computedOn": { "@id": "dqv:computedOn", "@type": "@id" },
+    "description": "dct:description",
+    "hasDimension": { "@id": "dqv:inDimension", "@type": "@id" },
+    "verificationStep": "adq:verificationStep",
+    "qualityTarget": "adq:qualityTarget",
+    "errorCategory": "adq:errorCategory",
+    "criterion": "adq:verificationCriterion",
+    "errorCount": "adq:errorCount",
+    "errorRatio": "adq:errorRatio",
+    "fileName": "adq:fileName",
+    "errorField": "adq:errorField",
+    "classKey": "adq:classKey",
+    "category": "adq:category",
+    "dataCount": "adq:dataCount",
+    "ratio": "adq:ratio"
   },
   "_meta": {
     "standard": "TTAK.KO-11.0310",
     "title": "JSON 형태의 자율주행 학습용 데이터 품질 검증 지침 — 정확성 및 다양성",
-    "profile": "③ AI 데이터세트(품질 블록)",
-    "note": "정확성(구문)·다양성(통계) 지표를 DQV QualityMeasurement로, 검증 규칙(구조·타입·유효범위)을 SHACL sh:conforms로 형식화 → 검증 자동생성 트랙 직결. adq 접두어는 자율주행 데이터품질 확장 네임스페이스. 품질 모델은 ISO/IEC 5259-2 정렬 권장."
+    "profile": "④ 품질 지표",
+    "note": "키는 원 표준 JSON 스키마 사전규격(부록 Ⅰ <표 Ⅰ.1-1>)의 Key를 그대로 쓴다. 품질은 dqv:QualityMeasurement로, 지표·차원은 부속서 C의 dqv:Metric·dqv:Dimension IRI로 가리킨다. 지표·차원 값은 adq: 접두어의 축약 IRI로 적는다(예: adq:SyntacticAccuracy). attributes는 클래스 Key를 색인으로 두는 @index 컨테이너다."
   }
 }

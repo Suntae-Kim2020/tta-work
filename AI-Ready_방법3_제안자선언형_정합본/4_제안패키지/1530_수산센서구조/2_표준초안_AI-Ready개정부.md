@@ -22,18 +22,19 @@
 | 인용 표준 · 어휘 | 발행 주체 | 이 표준에서의 용도(접두어) | 사용 방식 |
 |---|---|---|---|
 | JSON-LD 1.1 | W3C | 요소↔IRI 매핑의 규범 직렬화(부속서 A) | 직렬화 규격 |
-| Semantic Sensor Network (SOSA/SSN) | W3C | sosa: 클래스 2 · 속성 4 / 부속서 A·B·D에서 사용 | IRI로 가리킴 |
-| Semantic Sensor Network (SOSA/SSN) | W3C | ssn: 부속서 A에서 사용 | IRI로 가리킴 |
-| QUDT Schema | QUDT.org | qudt: ucumCode: 단위 코드 문자열 | IRI로 가리킴 |
-| QUDT Units Vocabulary | QUDT.org | unit: 부속서 A·B·C에서 사용 | IRI로 가리킴 |
-| DCMI Metadata Terms | DCMI | dct: 식별자·명칭·설치시각 | IRI로 가리킴 |
-| GeoSPARQL 1.1 | OGC | geo: 설치 위치 좌표 | IRI로 가리킴 |
+| RDF 1.1 Turtle | W3C | 부속서 B·C·D의 규범 직렬화(.ttl) | 직렬화 규격 |
+| Semantic Sensor Network (SOSA/SSN) | W3C | sosa: 디바이스·관측 클래스, 센싱 시각·센싱값 / 부속서 A·B·D에서 사용 | IRI로 가리킴 |
+| QUDT Schema | QUDT.org | qudt: 센싱값 단위(IRI)·단위 코드(UCUM) | IRI로 가리킴 |
+| QUDT Units Vocabulary | QUDT.org | unit: `ValueUnit`의 값(4.7) / 부속서 A·B·C에서 사용 | IRI로 가리킴 |
+| DCMI Metadata Terms | DCMI | dct: 수조·디바이스 식별자·이름, 설치 일시 | IRI로 가리킴 |
 | PROV-O: The PROV Ontology | W3C | prov: 부속서 D에서 사용 | IRI로 가리킴 |
 | SKOS Simple Knowledge Organization System | W3C | skos: 부속서 C에서 사용 | IRI로 가리킴 |
-| Shapes Constraint Language (SHACL) | W3C | sh: 값 검증 언어 — 부속서 B | IRI로 가리킴 |
+| Shapes Constraint Language (SHACL) | W3C | sh: 값 검증 언어 — 부속서 B | 검증 언어 규격 |
 | FOAF Vocabulary | FOAF Project | foaf: 부속서 D에서 사용 | IRI로 가리킴 |
 | XML Schema Part 2: Datatypes | W3C | xsd: 데이터 유형(리터럴) | IRI로 가리킴 |
 
+> JSON-LD 1.1과 RDF 1.1 Turtle은 기계가독 부속서를 기록하는 직렬화 규격이고, SHACL은 부속서 B의 형상을 해석하는 검증 언어 규격이다. 부속서가 그 규칙대로 읽혀야 성립하므로 규범적으로 의존하며(작성지침 6.5.3 셋째 문단), 규격의 본문은 옮겨 적지 아니한다.
+>
 > 모든 외부 어휘는 그 표준이 정의한 용어·클래스·속성·데이터 타입을 **IRI로 가리키기만** 하고 정의문을 옮겨 적지 아니한다. 따라서 작성지침 6.5.3 단서에 따라 직접 인용에 해당하지 아니하며, ISO/IEC 표준도 같은 방식으로 등재한다. 각 요소의 정의는 4절에서 **이 표준의 말로** 쓴다.
 
 ## 3. 용어, 정의 및 약어
@@ -50,105 +51,217 @@
 
 ## 4. 데이터 요소 정의 (요소 정의표)
 
-이 절이 AI-Ready 개정의 핵심이며, 모든 기계가독 부속서가 파생되는 원천이다. 원 표준이 정의한 데이터 요소 27개 전체를 작성지침 6.5.7의 요소 정의표로 규정한다(이 표준 필수 M 7개 · 권장 R 6개). 컬럼이 14개로 많으므로 <표 6-5>의 허용에 따라 표를 둘로 나누었다 — <표 4-1>은 값의 형식(요소 이름·표시명·데이터 유형·값 영역·다중성·필수 여부·단위), <표 4-2>는 어휘 바인딩(요소 이름·출처·버전·전역 어휘 식별자·비고)이다.
+이 절이 AI-Ready 개정의 핵심이며, 모든 기계가독 부속서가 파생되는 원천이다. 원 표준 7절의 세 표 — <표 7-1> 수조 정보(8) · <표 7-2> 센싱 디바이스 정보(17) · <표 7-3> 센싱값 및 센서 상태 정보(6) — 는 요소 항목이 31개다. 이 표준은 여러 표에 되풀이되는 같은 이름의 항목(`SectionID` 3회 · `DeviceID` 2회)을 하나로 묶어 **객체 3개와 요소 28개**로 규정하고, 원 표준의 항목을 빠짐없이 대응시켰다(<표 4-1>의 '원 표준 근거'). 여기에 AI-Ready 개정으로 `ValueUnitCode` 1개를 신설하여 요소는 모두 29개다. 원 표준 <표 6-1>(센서 종류별 측정 범위·단위·타입)은 4.6과 4.7에 옮겼다.
 
-> **개정부 초안의 범위.** 14개 컬럼 가운데 **정의·기본값·예시**는 원 표준의 요소 상세를 그대로 계승하므로 이 개정부 초안에서는 생략하고, 통합본 작성 시 <표 6-5>에 따라 모두 채운다. 다중성·필수 여부는 소속 객체 기준이다(예: 파라미터 이름은 "파라미터가 있으면 반드시"). '권장'은 원 표준의 R(권장)을 뜻하며 작성지침의 필수 여부 구분(필수·선택·조건부)에서는 선택에 해당하므로 비고에 적었다.
+컬럼이 14개로 많으므로 <표 6-5>의 허용에 따라 표를 셋으로 나누었다 — <표 4-1>은 요소의 의미(요소 이름·표시명·정의·기본값·예시), <표 4-2>는 값의 형식(데이터 유형·값 영역·다중성·필수 여부·단위), <표 4-3>은 어휘 바인딩(출처·버전·전역 어휘 식별자·비고)이다. 세 표는 요소 이름으로 이어진다.
+
+> **작성 원칙.** 정의는 원 표준 <표 7-1>~<표 7-3>의 '정의/의미'를 이 표준의 말로 계승한다. 원 표준에는 활용 예시가 없으므로, 예시는 원 표준의 코드표·형식과 부속서 D의 예시 값으로 작성했다. 필수 여부와 다중성은 원 표준의 '지원' 열을 그대로 옮겼다 — M(1)은 필수·1, O(0-1)은 선택·0..1이다. 데이터 유형 컬럼에는 원 표준의 XML Schema 타입을 함께 적었다. 객체 기호는 S 수조 · D 디바이스 · O 관측이다.
+
+> **객체별로 뜻이 다른 같은 이름.** 원 표준은 `SectionID`를 수조 정보에서는 수조 자신의 식별자로, 디바이스 정보·관측에서는 소속 수조의 식별자로 쓴다. `DeviceID`도 같다. 원 표준의 키 이름을 바꾸지 않기 위해 부속서 A는 JSON-LD 1.1의 객체별 범위(type-scoped context)로 두 뜻을 구분한다. 따라서 이 표준을 따르는 JSON-LD 레코드는 `@type`(`Section`·`Device`·`Observation`)을 적어야 한다.
 
 ### 4.1 객체(클래스)
 
 요소가 소속되는 객체다. 객체는 값을 갖지 않으므로 다중성·필수 여부는 해당 없음이다.
 
-| 객체 이름 | 표시명 | 출처 | 전역 어휘 식별자(IRI) |
-|---|---|---|---|
-| `Section` | 수조 | 이 표준 | 자체 정의 (`https://std.tta.or.kr/ns/koai#WaterTank`) |
-| `Device` | 센서 | Semantic Sensor Network (SOSA/SSN) | `http://www.w3.org/ns/sosa/Sensor` |
-| `Observation` | 관측 | Semantic Sensor Network (SOSA/SSN) | `http://www.w3.org/ns/sosa/Observation` |
+| 객체 이름 | 표시명 | 정의 | 원 표준 근거 | 출처 | 전역 어휘 식별자(IRI) |
+|---|---|---|---|---|---|
+| `Section` (S) | 수조 | 유수식 스마트 수산양식장에서 어종을 사육하는 수조. 수조에 속한 센서들을 식별하기 위해 각 수조를 먼저 식별한다. | <표 7-1> 수조 정보 데이터 | 이 표준 | 자체 정의 (`https://std.tta.or.kr/ns/koai#WaterTank`) |
+| `Device` (D) | 디바이스(센싱 디바이스) | 수조 또는 그 주변에 실장되어 <표 6-1>의 센서 종류별로 센싱하는 디바이스. 디바이스 속성 정보(분류·종류·모델·센싱 주기·단위·설치 정보·상태)를 가진다. | <표 7-2> 센싱 디바이스 정보 데이터 | Semantic Sensor Network (SOSA/SSN) | `http://www.w3.org/ns/sosa/Sensor` |
+| `Observation` (O) | 관측(센싱값 및 센서 상태) | 디바이스가 측정한 센싱값 1건과 그 시점의 센서 값 수준·센서 상태. | <표 7-3> 센싱값 및 센서 상태 정보 데이터 | Semantic Sensor Network (SOSA/SSN) | `http://www.w3.org/ns/sosa/Observation` |
 
-### 4.2 요소 — 값의 형식 <표 4-1>
+### 4.2 요소 — 정의 <표 4-1>
 
-| 요소 이름 | 표시명 | 데이터 유형 | 값 영역 | 다중성 | 필수 여부 | 단위 |
+| 요소 이름 | 표시명 | 정의 | 기본값 | 예시 | 원 표준 근거 |
+|---|---|---|---|---|---|
+| `SectionID` | 수조 식별자 | 수조를 구분하는 식별자. 수조 정보에서는 그 수조 자신의 식별자이며, 데이터의 수명주기 동안 변경되어서는 안 된다. 디바이스 정보와 관측에서는 그 디바이스가 속한 수조(<표 7-1>)의 식별자를 가리킨다. | 해당 없음 | TANK-01 | <표 7-1> · <표 7-2> · <표 7-3> SectionID |
+| `SectionName` | 수조명 | 수조의 이름. 사용자가 직관적으로 장치를 식별할 수 있는 이름이다. | 해당 없음 | 1번 넙치 수조 | <표 7-1> SectionName |
+| `FishType` | 어종 | 수조 내에서 사육 중인 어종. | 해당 없음 | 넙치 | <표 7-1> FishType |
+| `FishNum` | 사육수량 | 수조 내에서 사육 중인 어종의 사육수량. 마리 수로 나타낸다. | 해당 없음 | 1200 | <표 7-1> FishNum |
+| `FishAge` | 사육연령 | 수조 내에서 사육 중인 어종의 사육연령. 년, 월 또는 일로 나타낸다. | 해당 없음 | 8 (월로 나타낸 경우) | <표 7-1> FishAge |
+| `Area` | 사육면적 | 사육 중인 수조의 사육면적. m²로 나타낸다. | 해당 없음 | 25.0 | <표 7-1> Area |
+| `Density` | 사육밀도 | 사육 중인 수조의 사육밀도. 단위 면적 또는 단위 용적 중에 사육하고 있는 사육생물의 밀도(원 표준 3.17)이며 kg/m³로 나타낸다. | 해당 없음 | 18.5 | <표 7-1> Density |
+| `WaterTankType` | 수조 형태 | 사육 중인 수조의 형태. 코드 값으로 적는다(4.5). | 해당 없음 | 0x01 (원형) | <표 7-1> WaterTankType |
+| `DeviceID` | 디바이스 식별자 | 디바이스를 구분하는 식별자. 데이터의 수명주기 동안 변경되어서는 안 된다. 관측에서는 그 센싱값을 측정한 디바이스(<표 7-2>)의 식별자를 가리킨다. | 해당 없음 | DEV-PH-01 | <표 7-2> · <표 7-3> DeviceID |
+| `Class` | 디바이스 분류 | 디바이스의 대분류(센서·구동기·그 외 기타). 코드 값으로 적는다(4.5). | 해당 없음 | 0x01 (센서) | <표 7-2> Class |
+| `Type` | 센서 종류 | 디바이스 대분류 내의 세부 종류. 센서 종류는 <표 6-1>의 11종이며 여러 장치가 같은 종류로 설정될 수 있다. 코드 값으로 적는다(4.5). | 해당 없음 | 2 (0x02, 수소 이온 농도 센서) | <표 7-2> Type |
+| `DeviceName` | 디바이스 이름 | 디바이스 이름. 사용자가 직관적으로 장치를 식별할 수 있는 이름이다. | 해당 없음 | 1번 수조 pH 센서 | <표 7-2> DeviceName |
+| `ModelName` | 모델명 | 디바이스 모델명. 제어 기능 모듈의 UI에 단순 표출하기 위한 필드로 한글 기입이 가능하며, 여러 장치가 같은 모델명으로 설정될 수 있다. | 해당 없음 | 수질 pH 센서 S-100 | <표 7-2> ModelName |
+| `ModelNum` | 모델 번호 | 디바이스 모델 번호. 제조사가 자체 관리하는 해당 제품의 모델번호를 영문과 숫자를 조합한 문자열로 적는다. | 해당 없음 | S100PH | <표 7-2> ModelNum |
+| `ManufName` | 제조사 이름 | 디바이스 제조사 이름. 사용자가 제조사를 쉽게 구분할 수 있는 이름이다. | 해당 없음 | OO계측 | <표 7-2> ManufName |
+| `ReptIntrv` | 센싱 주기 | 센싱값의 주기. 분 단위로 적는다. | 해당 없음 | 10 | <표 7-2> ReptIntrv |
+| `ValueUnit` | 센싱값 단위 | 센싱값의 단위. 디폴트는 표준에서 정한 단위이며, 디폴트를 선택하면 디바이스 종류별로 <표 6-1>에서 정한 단위를 쓴다. | <표 6-1>의 센서 종류별 단위 | `http://qudt.org/vocab/unit/PH` (코드 0x02, pH) | <표 7-2> ValueUnit |
+| `ValueUnitCode` | 센싱값 단위 코드(UCUM) | 센싱값 단위의 UCUM 코드. @context를 해석하지 않는 소비자(센서 게이트웨이·기존 계측 시스템)가 단위를 읽을 수 있게 `ValueUnit`과 함께 적는다. | 해당 없음 | [pH] | 원 표준에 없음 — AI-Ready 개정으로 신설(부속서 C) |
+| `ValueType` | 센싱값 타입 | 센싱값의 타입(integer·float). 코드 값으로 적는다(4.5). | 2 (0x02, float) | 2 (0x02, float) | <표 7-2> ValueType |
+| `InstallTime` | 설치 일시 | 디바이스의 설치 일시. CCYY-MM-DDThh:mm:ss.sss 형식으로 적는다(원 표준 <표 5-1>). | 해당 없음 | 2024-01-01T09:00:00 | <표 7-2> InstallTime |
+| `LocX` | 설치 위치 x 좌표(위도) | 디바이스가 설치된 장소의 x 좌표(위도). | 해당 없음 | 35 | <표 7-2> LocX |
+| `LocY` | 설치 위치 y 좌표(경도) | 디바이스가 설치된 장소의 y 좌표(경도). | 해당 없음 | 129 | <표 7-2> LocY |
+| `InstallName` | 설치 위치 이름 | 디바이스 설치 위치의 이름. | 해당 없음 | A동 1번 수조 배수구 | <표 7-2> InstallName |
+| `InstallStatus` | 설치 상태 | 디바이스의 설치 상태(설치 전·설치 완료·준비 완료·삭제). 코드 값으로 적는다(4.5). | 해당 없음 | 0x02 (Installed, 설치 완료 상태) | <표 7-2> InstallStatus |
+| `DevOperStatus` | 운용 상태 | 디바이스의 운용 상태(장비 discovery 전·연동준비 완료). 코드 값으로 적는다(4.5). | 해당 없음 | 0x02 (장비 discovery 완료 및 연동준비 완료) | <표 7-2> DevOperStatus |
+| `SensingTime` | 센싱 시각 | 디바이스를 등록하여 디바이스 데이터(센싱값)가 생성된 시간. 데이터의 수명주기 동안 변경되어서는 안 된다. | 해당 없음 | 2024-01-31T13:20:00.5 | <표 7-3> SensingTime |
+| `Value` | 센싱값 | 센서 종류에 해당하는 센싱값. 데이터 타입은 디바이스의 `ValueType`을, 값 범위와 단위는 <표 6-1>의 센서 종류별 범위와 디바이스의 `ValueUnit`을 따른다. float로 표현하는 경우 4바이트 IEEE 754 단정밀도를 따른다. | 해당 없음 | 7.8 (pH 센서) | <표 7-3> Value |
+| `ValueState` | 센서 값 수준 | 센싱값이 <표 6-1>의 센서 값 범위에 비추어 어느 수준(최소값 미만·범위 안·최대값 초과)인지. 코드 값으로 적는다(4.5). | 해당 없음 | 2 (0x02, normal) | <표 7-3> ValueState |
+| `Status` | 센서 상태 | 센서의 상태(정상 및 고장 여부 등). 코드 값으로 적으며, 0x0A~0x15는 제조사가 정의하는 에러코드다(4.5). | 해당 없음 | 0x02 (정상) | <표 7-3> Status |
+
+### 4.3 요소 — 값의 형식 <표 4-2>
+
+| 요소 이름 | 표시명 | 데이터 유형 (원 표준 타입) | 값 영역 | 다중성 | 필수 여부 (객체별) | 단위 |
 |---|---|---|---|---|---|---|
-| `SectionID` | 수조 식별자 | 문자열 | 제한 없음 | 1 | 필수 | 해당 없음 |
-| `SectionName` | 수조명 | 문자열 | 제한 없음 | 0..1 | 선택 | 해당 없음 |
-| `FishType` | 어종 | 문자열 | 제한 없음 | 0..n | 선택 | 해당 없음 |
-| `FishNum` | 개체 수 | 정수 | 0 이상 | 0..1 | 선택 | 해당 없음 |
-| `Area` | 사육 면적 | 실수 | 0 이상 | 0..1 | 선택 | m² |
-| `Density` | 사육 밀도 | 실수 | 0 이상 | 0..1 | 선택 | kg/m³ |
-| `DeviceID` | 센서 식별자 | 문자열 | 제한 없음 | 1 | 필수 | 해당 없음 |
-| `DeviceName` | 센서명 | 문자열 | 제한 없음 | 0..1 | 선택 | 해당 없음 |
-| `ModelName` | 모델명 | 문자열 | 제한 없음 | 0..1 | 선택 | 해당 없음 |
-| `ManufName` | 제조사 | 문자열 | 제한 없음 | 0..1 | 선택 | 해당 없음 |
-| `Type` | 관측 대상 | 코드 | pH · 수온 · 유량 · 용존CO2 · 용존산소 · 염도 · ORP · 전도도 · 탁도 · 수위 (표 6-1) | 1 | 필수 | 해당 없음 |
-| `ReptIntrv` | 보고 주기 | 정수 | 제한 없음 | 0..1 | 선택 | s |
-| `ValueUnit` | 단위(IRI) | 코드 | unit:PH · DEG_C · L-PER-MIN · MilliGM-PER-L · GM-PER-KiloGM · MilliV · MicroS-PER-CentiM · NTU · M · PPM · PERCENT · PPTH (부속서 C) | 1 | 필수 | 해당 없음 |
-| `ValueUnitCode` | 단위 코드(UCUM) | 문자열 | 부속서 C의 UCUM 코드. NTU는 UCUM에 정의가 없어 예외 | 1 | 필수 | 해당 없음 |
-| `ValueType` | 값 유형 | 문자열 | 제한 없음 | 0..1 | 선택 | 해당 없음 |
-| `InstallTime` | 설치 시각 | 날짜시간 | 제한 없음 | 0..1 | 선택 | 해당 없음 |
-| `LocX` | 위도 | 문자열 | 제한 없음 | 0..1 | 선택 | ° |
-| `LocY` | 경도 | 문자열 | 제한 없음 | 0..1 | 선택 | ° |
-| `InstallStatus` | 설치 상태 | 코드 | 코드 목록(부속서 B sh:in) | 0..1 | 선택 | 해당 없음 |
-| `DevOperStatus` | 운영 상태 | 코드 | OFF · READY | 0..1 | 선택 | 해당 없음 |
-| `SensingTime` | 측정 시각 | 날짜시간 | 제한 없음 | 1 | 필수 | 해당 없음 |
-| `Value` | 측정값 | 실수 | 관측대상·단위별 (표 6-1) — pH 0~14 / 수온 0~50℃ / 유량 2~3600 L/min / 용존CO2 mg/L·ppm 0~20, % 0~200 / 용존산소 mg/L 0~50, % 0~200 / 염도 g/kg 5~60, ppt 0~50, ppm 0~50000 / ORP -1000~1400 mV / 전도도 0~200 μS/cm / 탁도 NTU 0~4000, mg/L 0~4500 / 수위 1~20 m | 1 | 필수 | 관측대상별(부속서 C) |
-| `ValueState` | 유효성 수준 | 코드 | low · normal · high | 0..1 | 선택 | 해당 없음 |
-| `Status` | 결과 품질 | 코드 | 준비 · 정상 · 동작전압이상 · 동작전류이상 · 동작온도이상 · 소모품교체 · 센서교정요망 · 센서점검필요 · 오작동 | 0..1 | 선택 | 해당 없음 |
+| `SectionID` | 수조 식별자 | 식별자(문자열) (xs:ID) | 제한 없음 | S 1 · D 1 · O 1 | S 필수 · D 필수 · O 필수 | 해당 없음 |
+| `SectionName` | 수조명 | 문자열 (xs:string) | 제한 없음 | 0..1 | S 선택 | 해당 없음 |
+| `FishType` | 어종 | 문자열 (xs:string) | 제한 없음 | 1 | S 필수 | 해당 없음 |
+| `FishNum` | 사육수량 | 정수 (xs:integer) | 0 이상 | 1 | S 필수 | 마리 |
+| `FishAge` | 사육연령 | 정수 (xs:integer) | 제한 없음 | 1 | S 필수 | 년·월 또는 일 |
+| `Area` | 사육면적 | 실수(십진수) (xs:decimal) | 0 이상 | 1 | S 필수 | m² (`http://qudt.org/vocab/unit/M2`) |
+| `Density` | 사육밀도 | 실수(십진수) (xs:decimal) | 0 이상 | 1 | S 필수 | kg/m³ (`http://qudt.org/vocab/unit/KiloGM-PER-M3`) |
+| `WaterTankType` | 수조 형태 | 코드(문자열) (xs:NMTOKEN) | 0x01 원형 · 0x02 사각 · 0x03 팔각 · 0x04 그 외 기타 | 0..1 | S 선택 | 해당 없음 |
+| `DeviceID` | 디바이스 식별자 | 식별자(문자열) (xs:ID) | 제한 없음 | D 1 · O 1 | D 필수 · O 필수 | 해당 없음 |
+| `Class` | 디바이스 분류 | 코드(문자열) (xs:NMTOKEN) | 0x01 센서 · 0x02 구동기 · 0x03 그 외 기타 | 1 | D 필수 | 해당 없음 |
+| `Type` | 센서 종류 | 코드(정수) (xs:short) | 코드 11개(4.5) | 1 | D 필수 | 해당 없음 |
+| `DeviceName` | 디바이스 이름 | 문자열 (xs:string) | 제한 없음 | 0..1 | D 선택 | 해당 없음 |
+| `ModelName` | 모델명 | 문자열 (xs:string) | 제한 없음 | 0..1 | D 선택 | 해당 없음 |
+| `ModelNum` | 모델 번호 | 문자열 (xs:string) | 제한 없음 | 0..1 | D 선택 | 해당 없음 |
+| `ManufName` | 제조사 이름 | 문자열 (xs:string) | 제한 없음 | 0..1 | D 선택 | 해당 없음 |
+| `ReptIntrv` | 센싱 주기 | 정수(short) (xs:short) | 1 이상 | 1 | D 필수 | 분 (`http://qudt.org/vocab/unit/MIN`) |
+| `ValueUnit` | 센싱값 단위 | 식별자(QUDT 단위 IRI) (xs:short) | 4.7의 단위 IRI 13종 | 1 | D 필수 | 해당 없음 |
+| `ValueUnitCode` | 센싱값 단위 코드(UCUM) | 문자열(UCUM 코드) ((신설)) | 4.7의 UCUM 코드 | 0..1 | D 조건부 — `ValueUnit`이 NTU가 아니면 필수 | 해당 없음 |
+| `ValueType` | 센싱값 타입 | 코드(정수) (xs:short) | 1 integer · 2 float | 1 | D 필수 | 해당 없음 |
+| `InstallTime` | 설치 일시 | 날짜시간 (xs:dateTime) | CCYY-MM-DDThh:mm:ss(.sss) | 1 | D 필수 | 해당 없음 |
+| `LocX` | 설치 위치 x 좌표(위도) | 정수 (xs:integer) | 제한 없음 | 1 | D 필수 | 해당 없음 |
+| `LocY` | 설치 위치 y 좌표(경도) | 정수 (xs:integer) | 제한 없음 | 1 | D 필수 | 해당 없음 |
+| `InstallName` | 설치 위치 이름 | 문자열 (xs:string) | 제한 없음 | 0..1 | D 선택 | 해당 없음 |
+| `InstallStatus` | 설치 상태 | 코드(문자열) (xs:NMTOKEN) | 0x01 Empty(설치 전 상태) · 0x02 Installed(설치 완료 상태) · 0x03 Ready(준비 완료 상태) · 0x04 Removed(삭제 상태) | 1 | D 필수 | 해당 없음 |
+| `DevOperStatus` | 운용 상태 | 코드(문자열) (xs:NMTOKEN) | 0x01 OFF, 장비 discovery 전 · 0x02 장비 discovery 완료 및 연동준비 완료 | 1 | D 필수 | 해당 없음 |
+| `SensingTime` | 센싱 시각 | 날짜시간 (xs:dateTime) | CCYY-MM-DDThh:mm:ss(.sss) | 1 | O 필수 | 해당 없음 |
+| `Value` | 센싱값 | 정수 또는 실수 (타입에 따라 적용됨) | 센서 종류·단위별 범위(4.6, <표 6-1>) | 1 | O 필수 | 디바이스의 `ValueUnit` |
+| `ValueState` | 센서 값 수준 | 코드(정수) (xs:short) | 1 low (< 최소값) · 2 normal (최소~최대) · 3 high (> 최대값) | 0..1 | O 선택 | 해당 없음 |
+| `Status` | 센서 상태 | 코드(문자열) (xs:NMTOKEN) | 코드 21개(4.5) | 1 | O 필수 | 해당 없음 |
 
-### 4.3 요소 — 어휘 바인딩 <표 4-2>
+### 4.4 요소 — 어휘 바인딩 <표 4-3>
 
-전역 어휘 식별자(IRI) 컬럼은 에디터가 선언서 2의 어휘 범위 안에서 작성했다. 자체 정의 요소는 '자체 정의'로 적고 비고에 이 표준의 네임스페이스 IRI를 밝힌다. 직렬화 키(@context의 키)는 요소 이름과 같다.
+전역 어휘 식별자(IRI) 컬럼은 에디터가 선언서 2의 어휘 범위 안에서 작성했다. 기존 어휘에 대응 용어가 없는 요소는 '자체 정의'로 적고 비고에 이 표준의 네임스페이스(`https://std.tta.or.kr/ns/koai#`)의 IRI를 밝힌다. 직렬화 키(@context의 키)는 요소 이름과 같다.
 
 | 요소 이름 | 출처 | 버전 | 전역 어휘 식별자(IRI) | 비고 |
 |---|---|---|---|---|
-| `SectionID` | DCMI Metadata Terms | 이번 AI-Ready 개정판 | `http://purl.org/dc/terms/identifier` | 리터럴 유형 xsd:ID |
+| `SectionID` | DCMI Metadata Terms / 이 표준 | 이번 AI-Ready 개정판 | S: `http://purl.org/dc/terms/identifier` · DO: 자체 정의 | 객체마다 IRI가 다르다 — 수조: dct:identifier(자신의 식별자), 디바이스·관측: `https://std.tta.or.kr/ns/koai#sectionRef`(소속 수조 참조). @context의 객체별 범위(type-scoped context)로 구분하므로 레코드에 `@type`이 있어야 한다 |
 | `SectionName` | DCMI Metadata Terms | 이번 AI-Ready 개정판 | `http://purl.org/dc/terms/title` | 해당 없음 |
 | `FishType` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#fishType` |
 | `FishNum` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#fishCount` |
+| `FishAge` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#fishAge`. 원 표준은 년·월·일 중 어느 단위를 썼는지 적는 방법을 정하지 않았다(아래 검토 사항) |
 | `Area` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#rearingArea` |
-| `Density` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#rearingDensity` · 권장 |
-| `DeviceID` | DCMI Metadata Terms | 이번 AI-Ready 개정판 | `http://purl.org/dc/terms/identifier` | 리터럴 유형 xsd:ID |
+| `Density` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#rearingDensity` |
+| `WaterTankType` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#waterTankType` |
+| `DeviceID` | DCMI Metadata Terms / 이 표준 | 이번 AI-Ready 개정판 | D: `http://purl.org/dc/terms/identifier` · O: 자체 정의 | 객체마다 IRI가 다르다 — 디바이스: dct:identifier(자신의 식별자), 관측: `https://std.tta.or.kr/ns/koai#deviceRef`(측정 디바이스 참조) |
+| `Class` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#deviceClass` |
+| `Type` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#sensorType`. 원 표준 타입 xs:short에 따라 정수로 적는다 |
 | `DeviceName` | DCMI Metadata Terms | 이번 AI-Ready 개정판 | `http://purl.org/dc/terms/title` | 해당 없음 |
 | `ModelName` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#modelName` |
+| `ModelNum` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#modelNumber` |
 | `ManufName` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#manufacturer` |
-| `Type` | Semantic Sensor Network (SOSA/SSN) | 이번 AI-Ready 개정판 | `http://www.w3.org/ns/sosa/observedProperty` | 해당 없음 |
 | `ReptIntrv` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#reportInterval` |
-| `ValueUnit` | QUDT Schema | 이번 AI-Ready 개정판 | `http://qudt.org/schema/qudt/unit` | 해당 없음 |
-| `ValueUnitCode` | QUDT Schema | 이번 AI-Ready 개정판 | `http://qudt.org/schema/qudt/ucumCode` | 리터럴 유형 qudt:UCUMcs |
-| `ValueType` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#valueType` |
-| `InstallTime` | DCMI Metadata Terms | 이번 AI-Ready 개정판 | `http://purl.org/dc/terms/created` | 권장 |
-| `LocX` | GeoSPARQL 1.1 | 이번 AI-Ready 개정판 | `http://www.opengis.net/ont/geosparql#lat` | 권장 |
-| `LocY` | GeoSPARQL 1.1 | 이번 AI-Ready 개정판 | `http://www.opengis.net/ont/geosparql#long` | 권장 |
+| `ValueUnit` | QUDT Schema | 이번 AI-Ready 개정판 | `http://qudt.org/schema/qudt/unit` | 원 표준의 코드 값(0x01~0x0E)을 QUDT 단위 IRI로 적는다. 코드↔IRI 대응은 4.7·부속서 C. 바이너리 인코딩은 원 표준의 코드 값을 그대로 쓴다 |
+| `ValueUnitCode` | QUDT Schema | 이번 AI-Ready 개정판 | `http://qudt.org/schema/qudt/ucumCode` | 리터럴 유형 qudt:UCUMcs. UCUM에 정의가 없는 NTU는 적지 않는다 |
+| `ValueType` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#valueType`. 원 표준 타입 xs:short에 따라 정수로 적는다 |
+| `InstallTime` | DCMI Metadata Terms | 이번 AI-Ready 개정판 | `http://purl.org/dc/terms/created` | 해당 없음 |
+| `LocX` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#locX`. 원 표준이 정수로 정의하여 그대로 따른다(아래 검토 사항) |
+| `LocY` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#locY`. 원 표준이 정수로 정의하여 그대로 따른다(아래 검토 사항) |
+| `InstallName` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#installLocationName` |
 | `InstallStatus` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#installStatus` |
 | `DevOperStatus` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#operationStatus` |
 | `SensingTime` | Semantic Sensor Network (SOSA/SSN) | 이번 AI-Ready 개정판 | `http://www.w3.org/ns/sosa/resultTime` | 해당 없음 |
-| `Value` | Semantic Sensor Network (SOSA/SSN) | 이번 AI-Ready 개정판 | `http://www.w3.org/ns/sosa/hasSimpleResult` | 해당 없음 |
-| `ValueState` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#validityLevel` · 권장 |
-| `Status` | Semantic Sensor Network (SOSA/SSN) | 이번 AI-Ready 개정판 | `http://www.w3.org/ns/sosa/hasResultQuality` | 권장 |
+| `Value` | Semantic Sensor Network (SOSA/SSN) | 이번 AI-Ready 개정판 | `http://www.w3.org/ns/sosa/hasSimpleResult` | 값 범위는 4.6(<표 6-1>). 부속서 B가 디바이스 정보와 대조하여 검증한다 |
+| `ValueState` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#validityLevel`. 원 표준 타입 xs:short에 따라 정수로 적는다 |
+| `Status` | 이 표준 | 이번 AI-Ready 개정판 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/koai#sensorStatus` |
 
-### 4.4 코드·열거값
+### 4.5 코드·열거값
 
-코드(열거) 유형 요소의 허용값이다. 부속서의 SHACL 형상에서 `sh:in` 제약으로 검증한다.
+코드 유형 요소의 허용값이다. 원 표준의 코드표를 그대로 계승한다. 원 표준 타입이 xs:NMTOKEN인 요소는 코드 값 문자열(예: `0x01`)을, xs:short인 요소는 그 정수 값(예: 0x0A → 10)을 데이터 값으로 적는다. 부속서 B의 SHACL 형상에서 `sh:in`으로 검증한다. `ValueUnit`의 코드는 4.7에 둔다.
 
-| 요소 | 허용값 목록 |
-|---|---|
-| 운용상태(koai:operationStatus) | OFF · READY |
-| 값수준(koai:validityLevel) | low · normal · high |
-| 센서상태(sosa:hasResultQuality) | 준비 · 정상 · 동작전압이상 · 동작전류이상 · 동작온도이상 · 소모품교체 · 센서교정요망 · 센서점검필요 · 오작동 |
-
-### 4.5 단위
-
-측정값 요소의 단위를 QUDT 단위 IRI(규범)와 UCUM 코드(비-RDF 소비자용)에 함께 결합한다(작성지침 부속서 B.4). 단위 부속서에 같은 내용을 기계가독 형식으로 둔다.
-
-| 단위(표기) | QUDT 단위 IRI | UCUM 코드 | 적용 범위 |
+| 요소 | 원 표준 코드 값 | 데이터 값 | 의미 (원 표준 표기) |
 |---|---|---|---|
-| pH | `http://qudt.org/vocab/unit/PH` | [pH] | 측정범위 0~14 |
-| ℃ | `http://qudt.org/vocab/unit/DEG_C` | Cel | 수온 측정범위 0~50 |
-| L/min | `http://qudt.org/vocab/unit/L-PER-MIN` | L.min-1 | 유량 측정범위 2~3600 |
-| mg/L | `http://qudt.org/vocab/unit/MilliGM-PER-L` | mg.L-1 | 용존CO2 0~20, 용존산소 0~50 |
-| g/kg | `http://qudt.org/vocab/unit/GM-PER-KiloGM` | g.kg-1 | 염도 측정범위 5~60 |
-| mV | `http://qudt.org/vocab/unit/MilliV` | mV | ORP 측정범위 -1000~1400 |
-| μS/cm | `http://qudt.org/vocab/unit/MicroS-PER-CentiM` | uS.cm-1 | 전도도 측정범위 0~200 |
-| NTU | `http://qudt.org/vocab/unit/NTU` | — (미정의) | 탁도 측정범위 0~4000. UCUM에 정의가 없어 QUDT IRI만 사용한다. |
-| m | `http://qudt.org/vocab/unit/M` | m | 수위 측정범위 1~20 |
+| `WaterTankType` | 0x01 | `0x01` | 원형 |
+| `WaterTankType` | 0x02 | `0x02` | 사각 |
+| `WaterTankType` | 0x03 | `0x03` | 팔각 |
+| `WaterTankType` | 0x04 | `0x04` | 그 외 기타 |
+| `Class` | 0x01 | `0x01` | 센서 |
+| `Class` | 0x02 | `0x02` | 구동기 |
+| `Class` | 0x03 | `0x03` | 그 외 기타 |
+| `Type` | 0x01 | `1` | 유량 센서 |
+| `Type` | 0x02 | `2` | 수소 이온 농도 센서 |
+| `Type` | 0x03 | `3` | 수온 센서 |
+| `Type` | 0x04 | `4` | 용존 이산화탄소 센서 |
+| `Type` | 0x05 | `5` | 용존 산소 센서 |
+| `Type` | 0x06 | `6` | 염도 센서 |
+| `Type` | 0x07 | `7` | 산화 환원 전위 센서 |
+| `Type` | 0x08 | `8` | 전도도 센서 |
+| `Type` | 0x09 | `9` | 탁도 센서 |
+| `Type` | 0x0A | `10` | 부유물 센서 |
+| `Type` | 0x0B | `11` | 수위 센서 |
+| `ValueType` | 0x01 | `1` | integer |
+| `ValueType` | 0x02 | `2` | float |
+| `InstallStatus` | 0x01 | `0x01` | Empty(설치 전 상태) |
+| `InstallStatus` | 0x02 | `0x02` | Installed(설치 완료 상태) |
+| `InstallStatus` | 0x03 | `0x03` | Ready(준비 완료 상태) |
+| `InstallStatus` | 0x04 | `0x04` | Removed(삭제 상태) |
+| `DevOperStatus` | 0x01 | `0x01` | OFF, 장비 discovery 전 |
+| `DevOperStatus` | 0x02 | `0x02` | 장비 discovery 완료 및 연동준비 완료 |
+| `ValueState` | 0x01 | `1` | low (< 최소값) |
+| `ValueState` | 0x02 | `2` | normal (최소~최대) |
+| `ValueState` | 0x03 | `3` | high (> 최대값) |
+| `Status` | 0x01 | `0x01` | 준비 |
+| `Status` | 0x02 | `0x02` | 정상 |
+| `Status` | 0x03 | `0x03` | 동작 전압 이상 |
+| `Status` | 0x04 | `0x04` | 동작 전류 이상 |
+| `Status` | 0x05 | `0x05` | 동작 온도 이상 |
+| `Status` | 0x06 | `0x06` | 센서 및 소모품 교체 요망 |
+| `Status` | 0x07 | `0x07` | 센서 교정 요망 |
+| `Status` | 0x08 | `0x08` | 센서 점검 필요 |
+| `Status` | 0x09 | `0x09` | 그 외 오작동 원인 |
+| `Status` | 0x0A~0x15 | `0x0A` ~ `0x15` (12개) | 제조사 정의 에러코드 |
+
+### 4.6 형상 전체에 걸리는 값 제약 — 센서 종류별 측정 범위
+
+원 표준 <표 6-1>을 옮긴 것이다. 센서 종류에 따라 허용 단위가 하나 이상이고, 단위마다 측정 범위가 다르다. 디바이스의 `Type`·`ValueUnit`·`ValueType` 조합은 부속서 B의 디바이스 형상이 `sh:or`로, 관측의 `Value`는 측정한 디바이스(`DeviceID`)의 센서 종류·단위·값 타입과 대조하여 부속서 B의 SPARQL 제약(`sh:sparql`)으로 검증한다. 관측 검증은 해당 디바이스 정보를 함께 담은 데이터에서 수행한다.
+
+| 센서 종류 (`Type`) | 데이터 측정 범위 | 데이터 단위 (`ValueUnit`) | 데이터 타입 (`ValueType`) |
+|---|---|---|---|
+| 유량 센서 (1) | 2~3600 L/min | L/min | xs:integer (1) |
+| 수소 이온 농도 센서 (2) | 0~14 pH | pH | xs:float (2) |
+| 수온 센서 (3) | 0~50 ℃ | ℃ | xs:float (2) |
+| 용존 이산화탄소 센서 (4) | 0~20 mg/L / 0~20 ppm / 0~200 % | mg/L, ppm, % | xs:float (2) |
+| 용존 산소 센서 (5) | 0~50 mg/L / 0~200 % | mg/L, % | xs:float (2) |
+| 염도 센서 (6) | 5~60 g/kg / 0~50 ppt / 0~50000 ppm | g/kg, ppt, ppm | xs:float (2) |
+| 산화 환원 전위 센서 (7) | -1000~1400 mV | mV | xs:float (2) |
+| 전도도 센서 (8) | 0~200 μS/cm | μS/cm | xs:float (2) |
+| 탁도 센서 (9) | 0~4000 NTU / 0~4500 mg/L | NTU, mg/L | xs:float (2) |
+| 부유물 센서 (10) | 0 mg/L ~ 50 g/L (mg/L로 0~50000, g/L로 0~50) | mg/L, g/L | xs:float (2) |
+| 수위 센서 (11) | 1~20 m | m | xs:float (2) |
+
+| 적용 대상 | 값 범위 · 유효 조건 |
+|---|---|
+| D의 `ValueUnit`·`ValueUnitCode` | `ValueUnitCode`는 `ValueUnit`에 대응하는 UCUM 코드(4.7)여야 하며, NTU에는 적지 않는다(sh:or) |
+| O의 `Value`·`ValueType` | 디바이스의 `ValueType`이 1(integer)이면 정수, 2(float)이면 수 값이어야 한다(sh:sparql) |
+
+### 4.7 단위
+
+원 표준 <표 7-2> `ValueUnit`의 코드 값을 QUDT 단위 IRI(규범)와 UCUM 코드(비-RDF 소비자용)에 결합한다(작성지침 부속서 B.4). 부속서 C에 같은 내용을 기계가독 형식으로 둔다. UCUM 코드는 QUDT 공식 어휘의 `qudt:ucumCode` 값이다.
+
+| 원 표준 코드 값 | 표기 | QUDT 단위 IRI | UCUM 코드 | 쓰이는 센서 (<표 6-1>) |
+|---|---|---|---|---|
+| 0x01 | L/min | `http://qudt.org/vocab/unit/L-PER-MIN` | L.min-1 | 유량 |
+| 0x02 | pH | `http://qudt.org/vocab/unit/PH` | [pH] | 수소 이온 농도 |
+| 0x03 | ℃ | `http://qudt.org/vocab/unit/DEG_C` | Cel | 수온 |
+| 0x04 | mg/L | `http://qudt.org/vocab/unit/MilliGM-PER-L` | mg.L-1 | 용존 이산화탄소, 용존 산소, 탁도, 부유물 |
+| 0x05 | g/L | `http://qudt.org/vocab/unit/GM-PER-L` | g.L-1 | 부유물 |
+| 0x06 | ppm | `http://qudt.org/vocab/unit/PPM` | [ppm] | 용존 이산화탄소, 염도 |
+| 0x07 | ppt | `http://qudt.org/vocab/unit/PPTH` | [ppth] | 염도 |
+| 0x08 | mV | `http://qudt.org/vocab/unit/MilliV` | mV | 산화 환원 전위 |
+| 0x09 | μS/cm | `http://qudt.org/vocab/unit/MicroS-PER-CentiM` | uS.cm-1 | 전도도 |
+| 0x0A | NTU | `http://qudt.org/vocab/unit/NTU` | — (UCUM 미정의) | 탁도 |
+| 0x0B | m/L | 대응 단위 없음 | — | <표 6-1>에 쓰이지 않음 — 원 표준 확인 필요(부록 검토 사항) |
+| 0x0C | m | `http://qudt.org/vocab/unit/M` | m | 수위 |
+| 0x0D | % | `http://qudt.org/vocab/unit/PERCENT` | % | 용존 이산화탄소, 용존 산소 |
+| 0x0E | g/kg | `http://qudt.org/vocab/unit/GM-PER-KiloGM` | g.kg-1 | 염도 |
 
 ## 5. 기계가독 산출물 및 부속서
 
@@ -181,16 +294,14 @@
 
 ### A.2 설계
 
-4절 요소 정의표의 요소 이름을 키로, 전역 어휘 식별자(IRI)를 값으로 하는 JSON-LD 1.1 @context다. <표 4-2>와 1:1로 대응하며, 자체 정의 요소는 이 표준의 네임스페이스로 전개된다. 네임스페이스 접두어는 다음과 같다.
+4절 요소 정의표의 요소 이름을 키로, 전역 어휘 식별자(IRI)를 값으로 하는 JSON-LD 1.1 @context다. <표 4-3>과 1:1로 대응하며, 자체 정의 요소는 이 표준의 네임스페이스로 전개된다. 원 표준에서 객체마다 뜻이 다른 `SectionID`·`DeviceID`는 클래스 용어 안의 객체별 범위(`@context`)로 매핑한다(4절 머리말). 네임스페이스 접두어는 다음과 같다.
 
 | 접두어 | 네임스페이스 IRI |
 |---|---|
 | sosa | `http://www.w3.org/ns/sosa/` |
-| ssn | `http://www.w3.org/ns/ssn/` |
 | qudt | `http://qudt.org/schema/qudt/` |
 | unit | `http://qudt.org/vocab/unit/` |
 | dct | `http://purl.org/dc/terms/` |
-| geo | `http://www.opengis.net/ont/geosparql#` |
 | koai | `https://std.tta.or.kr/ns/koai#` |
 | xsd | `http://www.w3.org/2001/XMLSchema#` |
 
@@ -205,52 +316,50 @@
   "@context": {
     "@version": 1.1,
     "sosa": "http://www.w3.org/ns/sosa/",
-    "ssn": "http://www.w3.org/ns/ssn/",
     "qudt": "http://qudt.org/schema/qudt/",
     "unit": "http://qudt.org/vocab/unit/",
     "dct": "http://purl.org/dc/terms/",
-    "geo": "http://www.opengis.net/ont/geosparql#",
     "koai": "https://std.tta.or.kr/ns/koai#",
     "xsd": "http://www.w3.org/2001/XMLSchema#",
 
-    "Section": "koai:WaterTank",
-    "Device": "sosa:Sensor",
-    "Observation": "sosa:Observation",
+    "Section": { "@id": "koai:WaterTank", "@context": { "SectionID": "dct:identifier" } },
+    "Device": { "@id": "sosa:Sensor", "@context": { "SectionID": "koai:sectionRef", "DeviceID": "dct:identifier" } },
+    "Observation": { "@id": "sosa:Observation", "@context": { "SectionID": "koai:sectionRef", "DeviceID": "koai:deviceRef" } },
 
-    "SectionID": { "@id": "dct:identifier", "@type": "xsd:ID" },
     "SectionName": "dct:title",
     "FishType": "koai:fishType",
     "FishNum": { "@id": "koai:fishCount", "@type": "xsd:integer" },
+    "FishAge": { "@id": "koai:fishAge", "@type": "xsd:integer" },
     "Area": { "@id": "koai:rearingArea", "@type": "xsd:decimal" },
     "Density": { "@id": "koai:rearingDensity", "@type": "xsd:decimal" },
-
-    "DeviceID": { "@id": "dct:identifier", "@type": "xsd:ID" },
+    "WaterTankType": "koai:waterTankType",
+    "Class": "koai:deviceClass",
+    "Type": { "@id": "koai:sensorType", "@type": "xsd:short" },
     "DeviceName": "dct:title",
     "ModelName": "koai:modelName",
+    "ModelNum": "koai:modelNumber",
     "ManufName": "koai:manufacturer",
-    "Type": { "@id": "sosa:observedProperty", "@type": "@vocab" },
     "ReptIntrv": { "@id": "koai:reportInterval", "@type": "xsd:short" },
-    "ValueUnit": { "@id": "qudt:unit", "@type": "@vocab" },
+    "ValueUnit": { "@id": "qudt:unit", "@type": "@id" },
     "ValueUnitCode": { "@id": "qudt:ucumCode", "@type": "qudt:UCUMcs" },
-    "ValueType": "koai:valueType",
-
+    "ValueType": { "@id": "koai:valueType", "@type": "xsd:short" },
     "InstallTime": { "@id": "dct:created", "@type": "xsd:dateTime" },
-    "LocX": "geo:lat",
-    "LocY": "geo:long",
-    "InstallStatus": { "@id": "koai:installStatus", "@type": "@vocab" },
-    "DevOperStatus": { "@id": "koai:operationStatus", "@type": "@vocab" },
-
+    "LocX": { "@id": "koai:locX", "@type": "xsd:integer" },
+    "LocY": { "@id": "koai:locY", "@type": "xsd:integer" },
+    "InstallName": "koai:installLocationName",
+    "InstallStatus": "koai:installStatus",
+    "DevOperStatus": "koai:operationStatus",
     "SensingTime": { "@id": "sosa:resultTime", "@type": "xsd:dateTime" },
-    "Value": { "@id": "sosa:hasSimpleResult", "@type": "xsd:float" },
-    "ValueState": { "@id": "koai:validityLevel", "@type": "@vocab" },
-    "Status": { "@id": "sosa:hasResultQuality", "@type": "@vocab" }
+    "Value": "sosa:hasSimpleResult",
+    "ValueState": { "@id": "koai:validityLevel", "@type": "xsd:short" },
+    "Status": "koai:sensorStatus"
   },
   "_meta": {
     "standard": "TTAK.KO-10.1530",
     "title": "유수식 스마트 수산양식 시스템의 센서 데이터 구조",
     "profile": "② 자기기술형 레코드",
-    "note": "센서 코드값(Type 0x01~0x0B, ValueUnit)을 SOSA observedProperty·QUDT unit IRI로 승격. 측정범위·enum은 SHACL(sh:minInclusive 등)로 형식화. 매핑 대상 단위: pH·oC(unit:DEG_C)·mg/L(unit:MilliGM-PER-L)·NTU 등.",
-    "unitNote": "단위는 두 경로로 표기한다. ValueUnit=qudt:unit(QUDT 단위 IRI, 규범) / ValueUnitCode=qudt:ucumCode(UCUM 코드 문자열). 후자는 이 @context를 해석하지 않는 소비자(센서 게이트웨이·기존 계측 시스템)를 위한 것이다 — 그들에게 'unit:MilliGM-PER-L'은 뜻 없는 문자열이나 'mg.L-1'은 국제 표준 코드이며, UCUM은 문법이라 파싱만으로 차원 계산·단위 변환이 된다. UCUM은 지수 표기이므로 'mg/L'이 아니라 'mg.L-1'이다. 단위별 IRI·UCUM 코드 대응은 부속서_units/TTAK.KO-10.1530_units.ttl 참조. 탁도(NTU)는 UCUM 미정의로 IRI 경로만 가능."
+    "note": "SectionID·DeviceID는 객체마다 뜻이 달라 객체별 범위(type-scoped context)로 매핑한다 — 레코드에 @type(Section·Device·Observation)이 있어야 한다. 코드 값은 원 표준 코드표를 따른다(xs:NMTOKEN은 0x01 형식 문자열, xs:short는 정수).",
+    "unitNote": "단위는 두 경로로 표기한다. ValueUnit=qudt:unit(QUDT 단위 IRI, 규범) / ValueUnitCode=qudt:ucumCode(UCUM 코드 문자열). 후자는 이 @context를 해석하지 않는 소비자(센서 게이트웨이·기존 계측 시스템)를 위한 것이다. 원 표준 ValueUnit 코드 값(0x01~0x0E)과의 대응은 부속서 C. 탁도(NTU)는 UCUM 미정의로 IRI 경로만 가능."
   }
 }
 ```
@@ -261,7 +370,7 @@
 |---|---|
 | 파일 | `부속서/부속서A_TTAK.KO-10.1530_context.jsonld` |
 | 형식 | JSON-LD |
-| 무결성 확인 값 | `sha256:b302f179d31f3b0886644a7c67b3807b69b772a24d976f804e65911bb13a49ec` |
+| 무결성 확인 값 | `sha256:07f7b00ecefc923061936787e52cb858afd318003576feef5d71e5786c9963da` |
 | 이용조건 | CC BY 4.0 — 파일 머리말에 표시 |
 | 정본 | 이 부속서의 수록본 |
 
@@ -275,7 +384,7 @@
 
 ### B.2 설계
 
-4절 요소 정의표의 필수 여부·다중성·값 영역을 SHACL 형상으로 옮긴 것이다. 필수 여부와 다중성은 `sh:minCount`·`sh:maxCount`로, 값 범위는 `sh:minInclusive`·`sh:maxInclusive`로, 허용값(코드)은 `sh:in`으로, 길이·형식은 `sh:pattern`·`sh:minLength`·`sh:maxLength`로, 단위는 `sh:hasValue` 또는 `sh:in`으로 대응한다. 형상 전체에 걸리는 규칙(4.6)은 `sh:or`·`sh:closed`·`sh:targetNode`로 표현한다. 요소 정의표를 고치면 이 형상을 다시 생성한다.
+4절 요소 정의표의 필수 여부·다중성·값 영역을 SHACL 형상으로 옮긴 것이다. 필수 여부와 다중성은 `sh:minCount`·`sh:maxCount`로, 값 범위는 `sh:minInclusive`·`sh:maxInclusive`로, 허용값(코드)은 `sh:in`으로, 길이·형식은 `sh:pattern`·`sh:minLength`·`sh:maxLength`로, 단위는 `sh:hasValue` 또는 `sh:in`으로 대응한다. 형상 전체에 걸리는 규칙(4.6)은 `sh:or`로 표현하고, 관측의 센싱값처럼 다른 객체(측정 디바이스)의 값과 대조해야 하는 규칙은 SHACL의 SPARQL 제약(`sh:sparql`)으로 표현한다. 요소 정의표를 고치면 이 형상을 다시 생성한다.
 
 ### B.3 수록본 (병행형 · 정본)
 
@@ -289,155 +398,129 @@
 # 이용조건 표시 근거: 운영요령 제19조의3제7항 · 작성지침 6.6
 # ============================================================================
 # SHACL 검증 스키마 — TTAK.KO-10.1530
-# 재생성: 요소 정의표(원천)의 M(필수)/R/O·카디널리티로 minCount/maxCount 구동.
-# 값 제약(범위·단위)은 원 표준 <표 6-1>에서 옮긴다 — 설계 명세 §4·§5의 → SHACL 매핑 참조.
-#
-# [단위와 값범위는 한 쌍이다]
-#   표 6-1은 센서에 따라 단위를 복수로 허용하며, 허용 범위가 단위마다 다르다
-#   (예: 용존CO2 mg/L·ppm 0~20 / % 0~200). 따라서 단위 하나를 골라 고정하지 않고,
-#   (단위, 범위) 짝을 sh:or 로 나열해 원 표준이 허용하는 표현을 모두 통과시킨다.
-#   단위 IRI·UCUM 코드의 근거는 부속서 C(단위 매핑)를 참조한다.
+# 4절 요소 정의표(원천)에서 생성: 객체별 필수 여부 → sh:minCount, 다중성 → sh:maxCount,
+# 코드표(4.5) → sh:in, 원 표준 XML Schema 타입 → sh:datatype.
+# 센서 종류별 측정 범위(4.6 = 원 표준 <표 6-1>)는 두 단계로 검증한다.
+#   ① 디바이스: (센서 종류, 단위, 값 타입) 조합과 (단위, UCUM 코드) 짝 — sh:or
+#   ② 관측: 측정 디바이스(DeviceID)의 종류·단위·값 타입과 대조한 센싱값 범위 — sh:sparql
+#      (관측 검증은 해당 디바이스 정보를 함께 담은 데이터에서 수행한다)
 
-@prefix brick: <https://brickschema.org/schema/Brick#> .
-@prefix csvw: <http://www.w3.org/ns/csvw#> .
-@prefix dc: <http://purl.org/dc/elements/1.1/> .
-@prefix dcam: <http://purl.org/dc/dcam/> .
-@prefix dcat: <http://www.w3.org/ns/dcat#> .
-@prefix dcmitype: <http://purl.org/dc/dcmitype/> .
 @prefix dct: <http://purl.org/dc/terms/> .
-@prefix doap: <http://usefulinc.com/ns/doap#> .
-@prefix foaf: <http://xmlns.com/foaf/0.1/> .
-@prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix koai: <https://std.tta.or.kr/ns/koai#> .
-@prefix odrl: <http://www.w3.org/ns/odrl/2/> .
-@prefix org: <http://www.w3.org/ns/org#> .
-@prefix owl: <http://www.w3.org/2002/07/owl#> .
-@prefix prof: <http://www.w3.org/ns/dx/prof/> .
-@prefix prov: <http://www.w3.org/ns/prov#> .
-@prefix qb: <http://purl.org/linked-data/cube#> .
 @prefix qudt: <http://qudt.org/schema/qudt/> .
-@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
-@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix schema: <https://schema.org/> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
-@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix sosa: <http://www.w3.org/ns/sosa/> .
-@prefix ssn: <http://www.w3.org/ns/ssn/> .
-@prefix time: <http://www.w3.org/2006/time#> .
 @prefix unit: <http://qudt.org/vocab/unit/> .
-@prefix vann: <http://purl.org/vocab/vann/> .
-@prefix void: <http://rdfs.org/ns/void#> .
-@prefix wgs: <https://www.w3.org/2003/01/geo/wgs84_pos#> .
-@prefix xml: <http://www.w3.org/XML/1998/namespace> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # 이 파일(문서) 자체의 이용조건 — 기계가 읽을 수 있도록 트리플로도 둔다.
 <> dct:license <https://creativecommons.org/licenses/by/4.0/> .
 
-koai:CO2ObsShape a sh:NodeShape ;
-  sh:targetClass koai:CO2Observation ;
-  sh:property [ sh:path qudt:unit ; sh:name "단위 (mg/L · ppm · %)" ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( unit:MilliGM-PER-L unit:PPM unit:PERCENT ) ] ;
-  sh:property [ sh:path sosa:hasSimpleResult ; sh:name "용존CO2" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:float ] ;
-  sh:or (
-    [ sh:property [ sh:path qudt:unit ; sh:hasValue unit:MilliGM-PER-L ] ; sh:property [ sh:path sosa:hasSimpleResult ; sh:minInclusive 0 ; sh:maxInclusive 20 ] ]
-    [ sh:property [ sh:path qudt:unit ; sh:hasValue unit:PPM ] ;           sh:property [ sh:path sosa:hasSimpleResult ; sh:minInclusive 0 ; sh:maxInclusive 20 ] ]
-    [ sh:property [ sh:path qudt:unit ; sh:hasValue unit:PERCENT ] ;       sh:property [ sh:path sosa:hasSimpleResult ; sh:minInclusive 0 ; sh:maxInclusive 200 ] ]
-  ) ;
-  sh:message "용존CO2 — mg/L·ppm은 0~20, %는 0~200 (표 6-1)" .
-
-koai:ConductivityObsShape a sh:NodeShape ;
-  sh:targetClass koai:ConductivityObservation ;
-  sh:property [ sh:path qudt:unit ; sh:name "단위 μS/cm" ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue unit:MicroS-PER-CentiM ] ;
-  sh:property [ sh:path sosa:hasSimpleResult ; sh:name "전도도 0~200 μS/cm" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:float ; sh:minInclusive 0 ; sh:maxInclusive 200 ; sh:message "전도도는 0~200 μS/cm (표 6-1)" ] .
-
-koai:DOObsShape a sh:NodeShape ;
-  sh:targetClass koai:DOObservation ;
-  sh:property [ sh:path qudt:unit ; sh:name "단위 (mg/L · %)" ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( unit:MilliGM-PER-L unit:PERCENT ) ] ;
-  sh:property [ sh:path sosa:hasSimpleResult ; sh:name "용존산소" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:float ] ;
-  sh:or (
-    [ sh:property [ sh:path qudt:unit ; sh:hasValue unit:MilliGM-PER-L ] ; sh:property [ sh:path sosa:hasSimpleResult ; sh:minInclusive 0 ; sh:maxInclusive 50 ] ]
-    [ sh:property [ sh:path qudt:unit ; sh:hasValue unit:PERCENT ] ;       sh:property [ sh:path sosa:hasSimpleResult ; sh:minInclusive 0 ; sh:maxInclusive 200 ] ]
-  ) ;
-  sh:message "용존산소 — mg/L은 0~50, %는 0~200 (표 6-1)" .
-
-koai:DeviceShape a sh:NodeShape ;
-  sh:targetClass sosa:Sensor ;
-  sh:property [ sh:path dct:identifier ; sh:name "디바이스 식별자" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
-  sh:property [ sh:path koai:operationStatus ; sh:name "운용상태" ; sh:maxCount 1 ; sh:in ( "OFF" "READY" ) ] ;
-  sh:property [ sh:path koai:reportInterval ; sh:name "센싱주기(분)" ; sh:maxCount 1 ; sh:datatype xsd:short ] ;
-  # 표 6-1이 허용하는 단위 전체. mg/L·ppm·%·ppt는 센서에 따라 병용되므로 모두 허용한다.
-  sh:property [ sh:path qudt:unit ; sh:name "측정 단위(QUDT IRI)" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:in ( unit:PH unit:DEG_C unit:L-PER-MIN unit:MilliGM-PER-L unit:GM-PER-KiloGM unit:MilliV unit:MicroS-PER-CentiM unit:NTU unit:M unit:PPM unit:PERCENT unit:PPTH ) ] ;
-  sh:property [ sh:path qudt:ucumCode ; sh:name "측정 단위(UCUM 코드)" ; sh:maxCount 1 ; sh:datatype qudt:UCUMcs ] .
-
-koai:FlowObsShape a sh:NodeShape ;
-  sh:targetClass koai:FlowObservation ;
-  sh:property [ sh:path qudt:unit ; sh:name "단위 L/min" ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue unit:L-PER-MIN ] ;
-  sh:property [ sh:path sosa:hasSimpleResult ; sh:name "유량 2~3600 L/min" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 2 ; sh:maxInclusive 3600 ; sh:message "유량은 2~3600 L/min (표 6-1)" ] .
-
-koai:ORPObsShape a sh:NodeShape ;
-  sh:targetClass koai:ORPObservation ;
-  sh:property [ sh:path qudt:unit ; sh:name "단위 mV" ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue unit:MilliV ] ;
-  sh:property [ sh:path sosa:hasSimpleResult ; sh:name "ORP -1000~1400 mV" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:float ; sh:minInclusive -1000 ; sh:maxInclusive 1400 ; sh:message "ORP는 -1000~1400 mV (표 6-1)" ] .
-
-koai:ObservationShape a sh:NodeShape ;
-  sh:targetClass sosa:Observation ;
-  sh:property [ sh:path koai:validityLevel ; sh:name "값수준" ; sh:maxCount 1 ; sh:in ( "low" "normal" "high" ) ] ;
-  sh:property [ sh:path sosa:hasResultQuality ; sh:name "센서상태" ; sh:maxCount 1 ; sh:in ( "준비" "정상" "동작전압이상" "동작전류이상" "동작온도이상" "소모품교체" "센서교정요망" "센서점검필요" "오작동" ) ] ;
-  sh:property [ sh:path sosa:hasSimpleResult ; sh:name "센싱값" ; sh:minCount 1 ; sh:maxCount 1 ] ;
-  sh:property [ sh:path sosa:resultTime ; sh:name "센싱시각" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ;
-  # 값은 단위 없이 오지 못한다. QUDT 단위 IRI(규범)에 더해 UCUM 코드를 함께 싣는다 —
-  # @context를 해석하지 않는 소비자(게이트웨이·기존 계측 시스템)는 IRI를 읽지 못하지만
-  # UCUM은 문법이라 파싱만으로 차원 계산·단위 변환이 된다(요소 정의표 ValueUnitCode M(1)).
-  # 다만 NTU는 UCUM에 정의가 없어 QUDT IRI만 둔다 — 부속서 C가 밝힌 유일한 예외다.
-  sh:or (
-    [ sh:property [ sh:path qudt:ucumCode ; sh:minCount 1 ; sh:datatype qudt:UCUMcs ] ]
-    [ sh:property [ sh:path qudt:unit ; sh:hasValue unit:NTU ] ]
-  ) ;
-  sh:message "단위 코드(UCUM)를 함께 실어야 한다. UCUM에 정의가 없는 NTU(탁도)만 예외다." .
-
-koai:PHObsShape a sh:NodeShape ;
-  sh:targetClass koai:PHObservation ;
-  sh:property [ sh:path qudt:unit ; sh:name "단위 pH" ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue unit:PH ] ;
-  sh:property [ sh:path sosa:hasSimpleResult ; sh:name "pH 0~14" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:float ; sh:minInclusive 0 ; sh:maxInclusive 14 ; sh:message "pH는 0~14 (표 6-1)" ] .
-
-koai:SalinityObsShape a sh:NodeShape ;
-  sh:targetClass koai:SalinityObservation ;
-  sh:property [ sh:path qudt:unit ; sh:name "단위 (g/kg · ppt · ppm)" ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( unit:GM-PER-KiloGM unit:PPTH unit:PPM ) ] ;
-  sh:property [ sh:path sosa:hasSimpleResult ; sh:name "염도" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:float ] ;
-  sh:or (
-    [ sh:property [ sh:path qudt:unit ; sh:hasValue unit:GM-PER-KiloGM ] ; sh:property [ sh:path sosa:hasSimpleResult ; sh:minInclusive 5 ; sh:maxInclusive 60 ] ]
-    [ sh:property [ sh:path qudt:unit ; sh:hasValue unit:PPTH ] ;          sh:property [ sh:path sosa:hasSimpleResult ; sh:minInclusive 0 ; sh:maxInclusive 50 ] ]
-    [ sh:property [ sh:path qudt:unit ; sh:hasValue unit:PPM ] ;           sh:property [ sh:path sosa:hasSimpleResult ; sh:minInclusive 0 ; sh:maxInclusive 50000 ] ]
-  ) ;
-  sh:message "염도 — g/kg은 5~60, ppt는 0~50, ppm은 0~50000 (표 6-1)" .
+koai:Prefixes sh:declare
+  [ sh:prefix "dct" ; sh:namespace "http://purl.org/dc/terms/"^^xsd:anyURI ] ,
+  [ sh:prefix "koai" ; sh:namespace "https://std.tta.or.kr/ns/koai#"^^xsd:anyURI ] ,
+  [ sh:prefix "qudt" ; sh:namespace "http://qudt.org/schema/qudt/"^^xsd:anyURI ] ,
+  [ sh:prefix "sosa" ; sh:namespace "http://www.w3.org/ns/sosa/"^^xsd:anyURI ] ,
+  [ sh:prefix "unit" ; sh:namespace "http://qudt.org/vocab/unit/"^^xsd:anyURI ] ,
+  [ sh:prefix "xsd" ; sh:namespace "http://www.w3.org/2001/XMLSchema#"^^xsd:anyURI ] .
 
 koai:SectionShape a sh:NodeShape ;
   sh:targetClass koai:WaterTank ;
-  sh:property [ sh:path dct:identifier ; sh:name "수조 식별자" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
-  sh:property [ sh:path koai:fishCount ; sh:name "사육수량" ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:message "사육수량은 0 이상" ] ;
-  sh:property [ sh:path koai:fishType ; sh:name "어종" ; sh:datatype xsd:string ] ;
-  sh:property [ sh:path koai:rearingArea ; sh:name "사육면적" ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ; sh:message "사육면적은 0 이상" ] ;
-  sh:property [ sh:path koai:rearingDensity ; sh:name "사육밀도" ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ; sh:message "사육밀도는 0 이상" ] .
+  sh:property [ sh:path dct:identifier ; sh:name "수조 식별자" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ; sh:message "수조 식별자(dct:identifier): 필수 · 최대 1개 · 문자열" ] ;
+  sh:property [ sh:path dct:title ; sh:name "수조명" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:message "수조명(dct:title): 최대 1개 · 문자열" ] ;
+  sh:property [ sh:path koai:fishType ; sh:name "어종" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:message "어종(koai:fishType): 필수 · 최대 1개 · 문자열" ] ;
+  sh:property [ sh:path koai:fishCount ; sh:name "사육수량" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:message "사육수량(koai:fishCount): 필수 · 최대 1개 · 정수 · 0 이상" ] ;
+  sh:property [ sh:path koai:fishAge ; sh:name "사육연령" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:message "사육연령(koai:fishAge): 필수 · 최대 1개 · 정수" ] ;
+  sh:property [ sh:path koai:rearingArea ; sh:name "사육면적" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ; sh:message "사육면적(koai:rearingArea): 필수 · 최대 1개 · 십진수 · 0 이상" ] ;
+  sh:property [ sh:path koai:rearingDensity ; sh:name "사육밀도" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ; sh:message "사육밀도(koai:rearingDensity): 필수 · 최대 1개 · 십진수 · 0 이상" ] ;
+  sh:property [ sh:path koai:waterTankType ; sh:name "수조 형태" ; sh:maxCount 1 ; sh:in ( "0x01" "0x02" "0x03" "0x04" ) ; sh:message "수조 형태(koai:waterTankType): 최대 1개 · 4.5의 코드 값" ] .
 
-koai:TurbidityObsShape a sh:NodeShape ;
-  sh:targetClass koai:TurbidityObservation ;
-  sh:property [ sh:path qudt:unit ; sh:name "단위 (NTU · mg/L)" ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( unit:NTU unit:MilliGM-PER-L ) ] ;
-  sh:property [ sh:path sosa:hasSimpleResult ; sh:name "탁도" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:float ] ;
+koai:DeviceShape a sh:NodeShape ;
+  sh:targetClass sosa:Sensor ;
+  sh:property [ sh:path koai:sectionRef ; sh:name "수조 식별자" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ; sh:message "수조 식별자(koai:sectionRef): 필수 · 최대 1개 · 문자열" ] ;
+  sh:property [ sh:path dct:identifier ; sh:name "디바이스 식별자" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ; sh:message "디바이스 식별자(dct:identifier): 필수 · 최대 1개 · 문자열" ] ;
+  sh:property [ sh:path koai:deviceClass ; sh:name "디바이스 분류" ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "0x01" "0x02" "0x03" ) ; sh:message "디바이스 분류(koai:deviceClass): 필수 · 최대 1개 · 4.5의 코드 값" ] ;
+  sh:property [ sh:path koai:sensorType ; sh:name "센서 종류" ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "1"^^xsd:short "2"^^xsd:short "3"^^xsd:short "4"^^xsd:short "5"^^xsd:short "6"^^xsd:short "7"^^xsd:short "8"^^xsd:short "9"^^xsd:short "10"^^xsd:short "11"^^xsd:short ) ; sh:message "센서 종류(koai:sensorType): 필수 · 최대 1개 · 4.5의 코드 값" ] ;
+  sh:property [ sh:path dct:title ; sh:name "디바이스 이름" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:message "디바이스 이름(dct:title): 최대 1개 · 문자열" ] ;
+  sh:property [ sh:path koai:modelName ; sh:name "모델명" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:message "모델명(koai:modelName): 최대 1개 · 문자열" ] ;
+  sh:property [ sh:path koai:modelNumber ; sh:name "모델 번호" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:message "모델 번호(koai:modelNumber): 최대 1개 · 문자열" ] ;
+  sh:property [ sh:path koai:manufacturer ; sh:name "제조사 이름" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:message "제조사 이름(koai:manufacturer): 최대 1개 · 문자열" ] ;
+  sh:property [ sh:path koai:reportInterval ; sh:name "센싱 주기" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:short ; sh:minInclusive 1 ; sh:message "센싱 주기(koai:reportInterval): 필수 · 최대 1개 · 정수(short) · 1 이상" ] ;
+  sh:property [ sh:path qudt:unit ; sh:name "센싱값 단위" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:in ( unit:L-PER-MIN unit:PH unit:DEG_C unit:MilliGM-PER-L unit:GM-PER-L unit:PPM unit:PPTH unit:MilliV unit:MicroS-PER-CentiM unit:NTU unit:M unit:PERCENT unit:GM-PER-KiloGM ) ; sh:message "센싱값 단위(qudt:unit): 필수 · 최대 1개 · 4.7의 단위 IRI" ] ;
+  sh:property [ sh:path qudt:ucumCode ; sh:name "센싱값 단위 코드(UCUM)" ; sh:maxCount 1 ; sh:datatype qudt:UCUMcs ; sh:message "센싱값 단위 코드(UCUM)(qudt:ucumCode): 최대 1개 · UCUM 코드" ] ;
+  sh:property [ sh:path koai:valueType ; sh:name "센싱값 타입" ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "1"^^xsd:short "2"^^xsd:short ) ; sh:message "센싱값 타입(koai:valueType): 필수 · 최대 1개 · 4.5의 코드 값" ] ;
+  sh:property [ sh:path dct:created ; sh:name "설치 일시" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ; sh:message "설치 일시(dct:created): 필수 · 최대 1개 · 날짜시간" ] ;
+  sh:property [ sh:path koai:locX ; sh:name "설치 위치 x 좌표(위도)" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:message "설치 위치 x 좌표(위도)(koai:locX): 필수 · 최대 1개 · 정수" ] ;
+  sh:property [ sh:path koai:locY ; sh:name "설치 위치 y 좌표(경도)" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:message "설치 위치 y 좌표(경도)(koai:locY): 필수 · 최대 1개 · 정수" ] ;
+  sh:property [ sh:path koai:installLocationName ; sh:name "설치 위치 이름" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:message "설치 위치 이름(koai:installLocationName): 최대 1개 · 문자열" ] ;
+  sh:property [ sh:path koai:installStatus ; sh:name "설치 상태" ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "0x01" "0x02" "0x03" "0x04" ) ; sh:message "설치 상태(koai:installStatus): 필수 · 최대 1개 · 4.5의 코드 값" ] ;
+  sh:property [ sh:path koai:operationStatus ; sh:name "운용 상태" ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "0x01" "0x02" ) ; sh:message "운용 상태(koai:operationStatus): 필수 · 최대 1개 · 4.5의 코드 값" ] ;
   sh:or (
-    [ sh:property [ sh:path qudt:unit ; sh:hasValue unit:NTU ] ;           sh:property [ sh:path sosa:hasSimpleResult ; sh:minInclusive 0 ; sh:maxInclusive 4000 ] ]
-    [ sh:property [ sh:path qudt:unit ; sh:hasValue unit:MilliGM-PER-L ] ; sh:property [ sh:path sosa:hasSimpleResult ; sh:minInclusive 0 ; sh:maxInclusive 4500 ] ]
+    [ sh:property [ sh:path koai:sensorType ; sh:hasValue "1"^^xsd:short ] ; sh:property [ sh:path qudt:unit ; sh:in ( unit:L-PER-MIN ) ] ; sh:property [ sh:path koai:valueType ; sh:hasValue "1"^^xsd:short ] ]  # 유량 센서
+    [ sh:property [ sh:path koai:sensorType ; sh:hasValue "2"^^xsd:short ] ; sh:property [ sh:path qudt:unit ; sh:in ( unit:PH ) ] ; sh:property [ sh:path koai:valueType ; sh:hasValue "2"^^xsd:short ] ]  # 수소 이온 농도 센서
+    [ sh:property [ sh:path koai:sensorType ; sh:hasValue "3"^^xsd:short ] ; sh:property [ sh:path qudt:unit ; sh:in ( unit:DEG_C ) ] ; sh:property [ sh:path koai:valueType ; sh:hasValue "2"^^xsd:short ] ]  # 수온 센서
+    [ sh:property [ sh:path koai:sensorType ; sh:hasValue "4"^^xsd:short ] ; sh:property [ sh:path qudt:unit ; sh:in ( unit:MilliGM-PER-L unit:PPM unit:PERCENT ) ] ; sh:property [ sh:path koai:valueType ; sh:hasValue "2"^^xsd:short ] ]  # 용존 이산화탄소 센서
+    [ sh:property [ sh:path koai:sensorType ; sh:hasValue "5"^^xsd:short ] ; sh:property [ sh:path qudt:unit ; sh:in ( unit:MilliGM-PER-L unit:PERCENT ) ] ; sh:property [ sh:path koai:valueType ; sh:hasValue "2"^^xsd:short ] ]  # 용존 산소 센서
+    [ sh:property [ sh:path koai:sensorType ; sh:hasValue "6"^^xsd:short ] ; sh:property [ sh:path qudt:unit ; sh:in ( unit:GM-PER-KiloGM unit:PPTH unit:PPM ) ] ; sh:property [ sh:path koai:valueType ; sh:hasValue "2"^^xsd:short ] ]  # 염도 센서
+    [ sh:property [ sh:path koai:sensorType ; sh:hasValue "7"^^xsd:short ] ; sh:property [ sh:path qudt:unit ; sh:in ( unit:MilliV ) ] ; sh:property [ sh:path koai:valueType ; sh:hasValue "2"^^xsd:short ] ]  # 산화 환원 전위 센서
+    [ sh:property [ sh:path koai:sensorType ; sh:hasValue "8"^^xsd:short ] ; sh:property [ sh:path qudt:unit ; sh:in ( unit:MicroS-PER-CentiM ) ] ; sh:property [ sh:path koai:valueType ; sh:hasValue "2"^^xsd:short ] ]  # 전도도 센서
+    [ sh:property [ sh:path koai:sensorType ; sh:hasValue "9"^^xsd:short ] ; sh:property [ sh:path qudt:unit ; sh:in ( unit:NTU unit:MilliGM-PER-L ) ] ; sh:property [ sh:path koai:valueType ; sh:hasValue "2"^^xsd:short ] ]  # 탁도 센서
+    [ sh:property [ sh:path koai:sensorType ; sh:hasValue "10"^^xsd:short ] ; sh:property [ sh:path qudt:unit ; sh:in ( unit:MilliGM-PER-L unit:GM-PER-L ) ] ; sh:property [ sh:path koai:valueType ; sh:hasValue "2"^^xsd:short ] ]  # 부유물 센서
+    [ sh:property [ sh:path koai:sensorType ; sh:hasValue "11"^^xsd:short ] ; sh:property [ sh:path qudt:unit ; sh:in ( unit:M ) ] ; sh:property [ sh:path koai:valueType ; sh:hasValue "2"^^xsd:short ] ]  # 수위 센서
   ) ;
-  sh:message "탁도 — NTU는 0~4000, mg/L은 0~4500 (표 6-1)" .
+  sh:or (
+    [ sh:property [ sh:path qudt:unit ; sh:hasValue unit:L-PER-MIN ] ; sh:property [ sh:path qudt:ucumCode ; sh:minCount 1 ; sh:hasValue "L.min-1"^^qudt:UCUMcs ] ]
+    [ sh:property [ sh:path qudt:unit ; sh:hasValue unit:PH ] ; sh:property [ sh:path qudt:ucumCode ; sh:minCount 1 ; sh:hasValue "[pH]"^^qudt:UCUMcs ] ]
+    [ sh:property [ sh:path qudt:unit ; sh:hasValue unit:DEG_C ] ; sh:property [ sh:path qudt:ucumCode ; sh:minCount 1 ; sh:hasValue "Cel"^^qudt:UCUMcs ] ]
+    [ sh:property [ sh:path qudt:unit ; sh:hasValue unit:MilliGM-PER-L ] ; sh:property [ sh:path qudt:ucumCode ; sh:minCount 1 ; sh:hasValue "mg.L-1"^^qudt:UCUMcs ] ]
+    [ sh:property [ sh:path qudt:unit ; sh:hasValue unit:GM-PER-L ] ; sh:property [ sh:path qudt:ucumCode ; sh:minCount 1 ; sh:hasValue "g.L-1"^^qudt:UCUMcs ] ]
+    [ sh:property [ sh:path qudt:unit ; sh:hasValue unit:PPM ] ; sh:property [ sh:path qudt:ucumCode ; sh:minCount 1 ; sh:hasValue "[ppm]"^^qudt:UCUMcs ] ]
+    [ sh:property [ sh:path qudt:unit ; sh:hasValue unit:PPTH ] ; sh:property [ sh:path qudt:ucumCode ; sh:minCount 1 ; sh:hasValue "[ppth]"^^qudt:UCUMcs ] ]
+    [ sh:property [ sh:path qudt:unit ; sh:hasValue unit:MilliV ] ; sh:property [ sh:path qudt:ucumCode ; sh:minCount 1 ; sh:hasValue "mV"^^qudt:UCUMcs ] ]
+    [ sh:property [ sh:path qudt:unit ; sh:hasValue unit:MicroS-PER-CentiM ] ; sh:property [ sh:path qudt:ucumCode ; sh:minCount 1 ; sh:hasValue "uS.cm-1"^^qudt:UCUMcs ] ]
+    [ sh:property [ sh:path qudt:unit ; sh:hasValue unit:NTU ] ; sh:property [ sh:path qudt:ucumCode ; sh:maxCount 0 ] ]
+    [ sh:property [ sh:path qudt:unit ; sh:hasValue unit:M ] ; sh:property [ sh:path qudt:ucumCode ; sh:minCount 1 ; sh:hasValue "m"^^qudt:UCUMcs ] ]
+    [ sh:property [ sh:path qudt:unit ; sh:hasValue unit:PERCENT ] ; sh:property [ sh:path qudt:ucumCode ; sh:minCount 1 ; sh:hasValue "%"^^qudt:UCUMcs ] ]
+    [ sh:property [ sh:path qudt:unit ; sh:hasValue unit:GM-PER-KiloGM ] ; sh:property [ sh:path qudt:ucumCode ; sh:minCount 1 ; sh:hasValue "g.kg-1"^^qudt:UCUMcs ] ]
+  ) ;
+  sh:message "디바이스: 센서 종류·단위·값 타입 조합은 4.6(<표 6-1>), 단위와 UCUM 코드 짝은 4.7을 따른다" .
 
-koai:WaterLevelObsShape a sh:NodeShape ;
-  sh:targetClass koai:WaterLevelObservation ;
-  sh:property [ sh:path qudt:unit ; sh:name "단위 m" ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue unit:M ] ;
-  sh:property [ sh:path sosa:hasSimpleResult ; sh:name "수위 1~20 m" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:float ; sh:minInclusive 1 ; sh:maxInclusive 20 ; sh:message "수위는 1~20 m (표 6-1)" ] .
-
-koai:WaterTempObsShape a sh:NodeShape ;
-  sh:targetClass koai:WaterTempObservation ;
-  sh:property [ sh:path qudt:unit ; sh:name "단위 ℃" ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue unit:DEG_C ] ;
-  sh:property [ sh:path sosa:hasSimpleResult ; sh:name "수온 0~50℃" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:float ; sh:minInclusive 0 ; sh:maxInclusive 50 ; sh:message "수온은 0~50℃ (표 6-1)" ] .
+koai:ObservationShape a sh:NodeShape ;
+  sh:targetClass sosa:Observation ;
+  sh:property [ sh:path koai:sectionRef ; sh:name "수조 식별자" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ; sh:message "수조 식별자(koai:sectionRef): 필수 · 최대 1개 · 문자열" ] ;
+  sh:property [ sh:path koai:deviceRef ; sh:name "디바이스 식별자" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ; sh:message "디바이스 식별자(koai:deviceRef): 필수 · 최대 1개 · 문자열" ] ;
+  sh:property [ sh:path sosa:resultTime ; sh:name "센싱 시각" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ; sh:message "센싱 시각(sosa:resultTime): 필수 · 최대 1개 · 날짜시간" ] ;
+  sh:property [ sh:path sosa:hasSimpleResult ; sh:name "센싱값" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "센싱값(sosa:hasSimpleResult): 필수 · 최대 1개" ] ;
+  sh:property [ sh:path koai:validityLevel ; sh:name "센서 값 수준" ; sh:maxCount 1 ; sh:in ( "1"^^xsd:short "2"^^xsd:short "3"^^xsd:short ) ; sh:message "센서 값 수준(koai:validityLevel): 최대 1개 · 4.5의 코드 값" ] ;
+  sh:property [ sh:path koai:sensorStatus ; sh:name "센서 상태" ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "0x01" "0x02" "0x03" "0x04" "0x05" "0x06" "0x07" "0x08" "0x09" "0x0A" "0x0B" "0x0C" "0x0D" "0x0E" "0x0F" "0x10" "0x11" "0x12" "0x13" "0x14" "0x15" ) ; sh:message "센서 상태(koai:sensorStatus): 필수 · 최대 1개 · 4.5의 코드 값" ] ;
+  sh:sparql [
+    sh:message "센싱값이 측정 디바이스의 센서 종류·단위별 측정 범위(4.6, <표 6-1>) 또는 값 타입(ValueType)에 맞지 않는다" ;
+    sh:prefixes koai:Prefixes ;
+    sh:select """
+    SELECT $this ?v WHERE {
+      $this koai:deviceRef ?id ; sosa:hasSimpleResult ?v .
+      ?dev a sosa:Sensor ; dct:identifier ?id ; koai:sensorType ?t ; qudt:unit ?u ; koai:valueType ?vt .
+      FILTER ( !isNumeric(?v) || (?vt = 1 && datatype(?v) != xsd:integer) ||
+        !( (?t = 1 && ?u = unit:L-PER-MIN && ?v >= 2 && ?v <= 3600)
+        || (?t = 2 && ?u = unit:PH && ?v >= 0 && ?v <= 14)
+        || (?t = 3 && ?u = unit:DEG_C && ?v >= 0 && ?v <= 50)
+        || (?t = 4 && ?u = unit:MilliGM-PER-L && ?v >= 0 && ?v <= 20)
+        || (?t = 4 && ?u = unit:PPM && ?v >= 0 && ?v <= 20)
+        || (?t = 4 && ?u = unit:PERCENT && ?v >= 0 && ?v <= 200)
+        || (?t = 5 && ?u = unit:MilliGM-PER-L && ?v >= 0 && ?v <= 50)
+        || (?t = 5 && ?u = unit:PERCENT && ?v >= 0 && ?v <= 200)
+        || (?t = 6 && ?u = unit:GM-PER-KiloGM && ?v >= 5 && ?v <= 60)
+        || (?t = 6 && ?u = unit:PPTH && ?v >= 0 && ?v <= 50)
+        || (?t = 6 && ?u = unit:PPM && ?v >= 0 && ?v <= 50000)
+        || (?t = 7 && ?u = unit:MilliV && ?v >= -1000 && ?v <= 1400)
+        || (?t = 8 && ?u = unit:MicroS-PER-CentiM && ?v >= 0 && ?v <= 200)
+        || (?t = 9 && ?u = unit:NTU && ?v >= 0 && ?v <= 4000)
+        || (?t = 9 && ?u = unit:MilliGM-PER-L && ?v >= 0 && ?v <= 4500)
+        || (?t = 10 && ?u = unit:MilliGM-PER-L && ?v >= 0 && ?v <= 50000)
+        || (?t = 10 && ?u = unit:GM-PER-L && ?v >= 0 && ?v <= 50)
+        || (?t = 11 && ?u = unit:M && ?v >= 1 && ?v <= 20) ) )
+    }
+    """ ] .
 ```
 
 ### B.4 제공 파일
@@ -446,7 +529,7 @@ koai:WaterTempObsShape a sh:NodeShape ;
 |---|---|
 | 파일 | `부속서/부속서B_TTAK.KO-10.1530_shapes.ttl` |
 | 형식 | Turtle |
-| 무결성 확인 값 | `sha256:fbe9d8d2ff09a78baaf163c9f7b58bf89c4b36fddb38cba6e18b0ed3eeb2af5b` |
+| 무결성 확인 값 | `sha256:6a3404d56d1f21053a7a09081421045551bce99217afe4340dae0b353c3e51b8` |
 | 이용조건 | CC BY 4.0 — 파일 머리말에 표시 |
 | 정본 | 이 부속서의 수록본 |
 
@@ -460,7 +543,7 @@ koai:WaterTempObsShape a sh:NodeShape ;
 
 ### C.2 설계
 
-4.5의 단위 결합을 기계가독 형식으로 둔 것이다. 각 단위를 `qudt:unit`(QUDT 단위 IRI, 규범)과 `qudt:ucumCode`(UCUM 코드, 비-RDF 소비자용)로 함께 기술하며, UCUM 코드는 QUDT 공식 어휘의 값을 그대로 옮겼다. 원 표준이 단위를 복수 허용하는 요소는 허용 단위를 모두 등재하고, (단위, 범위) 짝의 검증은 SHACL 형상이 `sh:or`로 수행한다.
+4.7의 단위 결합을 기계가독 형식으로 둔 것이다. 각 단위 개념의 `skos:notation`은 원 표준 `ValueUnit`의 코드 값이다. 각 단위를 `qudt:unit`(QUDT 단위 IRI, 규범)과 `qudt:ucumCode`(UCUM 코드, 비-RDF 소비자용)로 함께 기술하며, UCUM 코드는 QUDT 공식 어휘의 값을 그대로 옮겼다. 원 표준이 단위를 복수 허용하는 요소는 허용 단위를 모두 등재하고, (단위, 범위) 짝의 검증은 SHACL 형상이 `sh:or`로 수행한다.
 
 ### C.3 수록본 (병행형 · 정본)
 
@@ -477,30 +560,20 @@ koai:WaterTempObsShape a sh:NodeShape ;
 # 프로파일 ② 자기기술형 레코드 · AI-Ready 구성요소: 데이터 모델(L2) / 시맨틱(L1)
 #
 # [해결하는 문제]
-#   원 표준의 ValueUnit은 표시용 코드로만 정의되어 기계가 해석할 수 없다.
-#   (분석카드 A축 '단위 표기 모호성': 코드 0x0B 'm/L'은 본문 표 6-1 단위 목록에 없는 미사용 단위)
-#   측정값 7.2가 pH인지 용존산소(mg/L)인지 기계가 판단할 근거가 없다.
+#   원 표준의 ValueUnit은 코드 값(0x01~0x0E)으로만 정의되어 기계가 단위를 해석할 수 없다.
 #
 # [해결 방식 — 두 경로를 함께 둔다]
 #   1) RDF/그래프 경로 : qudt:unit 으로 QUDT 단위 IRI를 가리킨다 (규범).
 #   2) 비-RDF 경로     : qudt:ucumCode 로 UCUM 코드 문자열을 싣는다.
-#      @context를 해석하지 않는 소비자(센서 게이트웨이·기존 계측 시스템)에게
-#      'unit:MilliGM-PER-L'은 뜻을 알 수 없는 문자열이지만 'mg.L-1'은 그 자체로 국제 표준 코드다.
-#      또한 UCUM은 문법이므로 코드를 파싱하면 차원 계산·단위 변환이 바로 된다(IRI는 조회해야 안다).
-#      QUDT가 qudt:ucumCode 로 두 표기의 공식 다리를 제공한다.
+#   각 단위 개념의 skos:notation 은 원 표준 <표 7-2> ValueUnit의 코드 값이다(바이너리 인코딩용).
 #
-# [출처] 아래 ucumCode 값은 QUDT 공식 vocab(http://qudt.org/vocab/unit/<local>)의
-#        qudt:ucumCode 를 그대로 옮긴 것이다(2026-07 확인). 임의로 만든 값이 없다.
+# [출처] ucumCode 값은 QUDT 공식 vocab(http://qudt.org/vocab/unit/<local>)의 qudt:ucumCode 를 옮긴 것이다.
 #        UCUM은 지수 표기를 쓰므로 'mg/L'이 아니라 "mg.L-1" 이다 — 표 6-1의 표시 문자열과 다르다.
 #
 # [미해결 — 원 표준의 후속 조치 필요]
 #   ① 탁도(NTU)는 UCUM에 정의가 없어 QUDT IRI(unit:NTU)만 둔다. UCUM 코드 없음이 정상이다.
-#   ③ 표 6-1은 센서에 따라 단위를 복수로 허용하고(용존CO2 mg/L·ppm·%, 용존산소 mg/L·%,
-#      염도 g/kg·ppt·ppm, 탁도 NTU·mg/L) 허용 범위가 단위마다 다르다. 이 부속서는 그 단위를
-#      모두 등재하며, (단위, 범위) 짝의 검증은 부속서 B가 sh:or 로 수행한다.
-#   ② ValueUnit 코드값(0x__)과 아래 단위의 대응표는 원 표준의 표 7-2를 재발행해야 확정된다.
-#      현행 표 7-2는 0x0B 'm/L' 오류를 포함하므로 이 부속서에서는 코드번호를 확정하지 않고,
-#      표 6-1이 명시한 센서별 측정 단위를 기준으로 대상 단위만 규정한다.
+#   ② 코드 0x0B 'm/L'은 <표 6-1>의 어느 센서에도 쓰이지 않고 대응하는 QUDT 단위가 없다.
+#      원 표준 표기를 4.7에 그대로 기록하되 이 부속서에는 단위 개념을 두지 않는다(원 표준 확인 필요).
 
 @prefix koai: <https://std.tta.or.kr/ns/koai#> .
 @prefix qudt: <http://qudt.org/schema/qudt/> .
@@ -514,72 +587,72 @@ koai:WaterTempObsShape a sh:NodeShape ;
 
 koai:ValueUnitScheme a skos:ConceptScheme ;
   skos:prefLabel "TTAK.KO-10.1530 센서 측정 단위"@ko ;
-  rdfs:comment "표 6-1 센서별 측정 단위를 QUDT 단위 IRI 및 UCUM 코드에 결합한 목록."@ko .
+  rdfs:comment "원 표준 <표 7-2> ValueUnit 코드와 <표 6-1> 센서별 측정 단위를 QUDT 단위 IRI 및 UCUM 코드에 결합한 목록."@ko .
 
-# 수소이온농도 — pH (무차원)
-koai:unit-pH a skos:Concept ; skos:inScheme koai:ValueUnitScheme ;
-  skos:prefLabel "pH"@ko ; rdfs:comment "표 6-1 표기: pH · 측정범위 0~14"@ko ;
-  qudt:unit unit:PH ; qudt:ucumCode "[pH]"^^qudt:UCUMcs .
-
-# 수온 — 섭씨온도
-koai:unit-degC a skos:Concept ; skos:inScheme koai:ValueUnitScheme ;
-  skos:prefLabel "℃"@ko ; rdfs:comment "표 6-1 표기: ℃ · 수온 측정범위 0~50"@ko ;
-  qudt:unit unit:DEG_C ; qudt:ucumCode "Cel"^^qudt:UCUMcs .
-
-# 유량 — 분당 리터
 koai:unit-LPerMin a skos:Concept ; skos:inScheme koai:ValueUnitScheme ;
-  skos:prefLabel "L/min"@ko ; rdfs:comment "표 6-1 표기: L/min · 유량 측정범위 2~3600"@ko ;
+  skos:notation "0x01" ; skos:prefLabel "L/min"@ko ;
+  rdfs:comment "표 6-1 표기: L/min · 유량 2~3600"@ko ;
   qudt:unit unit:L-PER-MIN ; qudt:ucumCode "L.min-1"^^qudt:UCUMcs .
 
-# 용존CO2 · 용존산소 — 리터당 밀리그램
+koai:unit-pH a skos:Concept ; skos:inScheme koai:ValueUnitScheme ;
+  skos:notation "0x02" ; skos:prefLabel "pH"@ko ;
+  rdfs:comment "표 6-1 표기: pH · 수소 이온 농도 0~14"@ko ;
+  qudt:unit unit:PH ; qudt:ucumCode "[pH]"^^qudt:UCUMcs .
+
+koai:unit-degC a skos:Concept ; skos:inScheme koai:ValueUnitScheme ;
+  skos:notation "0x03" ; skos:prefLabel "℃"@ko ;
+  rdfs:comment "표 6-1 표기: ℃ · 수온 0~50"@ko ;
+  qudt:unit unit:DEG_C ; qudt:ucumCode "Cel"^^qudt:UCUMcs .
+
 koai:unit-mgPerL a skos:Concept ; skos:inScheme koai:ValueUnitScheme ;
-  skos:prefLabel "mg/L"@ko ;
-  rdfs:comment "표 6-1 표기: mg/L · 용존CO2 0~20, 용존산소 0~50"@ko ;
+  skos:notation "0x04" ; skos:prefLabel "mg/L"@ko ;
+  rdfs:comment "표 6-1 표기: mg/L · 용존 이산화탄소 0~20, 용존 산소 0~50, 탁도 0~4500, 부유물 0 mg/L~50 g/L"@ko ;
   qudt:unit unit:MilliGM-PER-L ; qudt:ucumCode "mg.L-1"^^qudt:UCUMcs .
 
-# 염도 — 킬로그램당 그램
-koai:unit-gPerKg a skos:Concept ; skos:inScheme koai:ValueUnitScheme ;
-  skos:prefLabel "g/kg"@ko ; rdfs:comment "표 6-1 표기: g/kg · 염도 측정범위 5~60"@ko ;
-  qudt:unit unit:GM-PER-KiloGM ; qudt:ucumCode "g.kg-1"^^qudt:UCUMcs .
+koai:unit-gPerL a skos:Concept ; skos:inScheme koai:ValueUnitScheme ;
+  skos:notation "0x05" ; skos:prefLabel "g/L"@ko ;
+  rdfs:comment "표 6-1 표기: g/L · 부유물 0 mg/L~50 g/L"@ko ;
+  qudt:unit unit:GM-PER-L ; qudt:ucumCode "g.L-1"^^qudt:UCUMcs .
 
-# 산화환원전위(ORP) — 밀리볼트
-koai:unit-mV a skos:Concept ; skos:inScheme koai:ValueUnitScheme ;
-  skos:prefLabel "mV"@ko ; rdfs:comment "표 6-1 표기: mV · ORP 측정범위 -1000~1400"@ko ;
-  qudt:unit unit:MilliV ; qudt:ucumCode "mV"^^qudt:UCUMcs .
-
-# 전도도 — 센티미터당 마이크로지멘스
-koai:unit-uSPerCm a skos:Concept ; skos:inScheme koai:ValueUnitScheme ;
-  skos:prefLabel "μS/cm"@ko ; rdfs:comment "표 6-1 표기: μS/cm · 전도도 측정범위 0~200"@ko ;
-  qudt:unit unit:MicroS-PER-CentiM ; qudt:ucumCode "uS.cm-1"^^qudt:UCUMcs .
-
-# 탁도 — NTU (UCUM 미정의)
-koai:unit-NTU a skos:Concept ; skos:inScheme koai:ValueUnitScheme ;
-  skos:prefLabel "NTU"@ko ;
-  rdfs:comment "표 6-1 표기: NTU · 탁도 측정범위 0~4000. UCUM에 정의가 없어 QUDT IRI만 사용한다. 표 6-1은 같은 탁도에 mg/L(0~4500)도 허용하므로 부속서 B는 두 단위를 모두 통과시킨다."@ko ;
-  qudt:unit unit:NTU .
-
-# 용존CO2 · 염도 — 백만분율 (표 6-1이 mg/L과 함께 허용)
 koai:unit-ppm a skos:Concept ; skos:inScheme koai:ValueUnitScheme ;
-  skos:prefLabel "ppm"@ko ;
-  rdfs:comment "표 6-1 표기: ppm · 용존CO2 0~20, 염도 0~50000"@ko ;
+  skos:notation "0x06" ; skos:prefLabel "ppm"@ko ;
+  rdfs:comment "표 6-1 표기: ppm · 용존 이산화탄소 0~20, 염도 0~50000"@ko ;
   qudt:unit unit:PPM ; qudt:ucumCode "[ppm]"^^qudt:UCUMcs .
 
-# 용존CO2 · 용존산소 — 백분율(포화도) (표 6-1이 mg/L과 함께 허용)
-koai:unit-percent a skos:Concept ; skos:inScheme koai:ValueUnitScheme ;
-  skos:prefLabel "%"@ko ;
-  rdfs:comment "표 6-1 표기: % · 용존CO2 0~200, 용존산소 0~200"@ko ;
-  qudt:unit unit:PERCENT ; qudt:ucumCode "%"^^qudt:UCUMcs .
-
-# 염도 — 천분율 (표 6-1이 g/kg과 함께 허용)
 koai:unit-ppt a skos:Concept ; skos:inScheme koai:ValueUnitScheme ;
-  skos:prefLabel "ppt"@ko ;
-  rdfs:comment "표 6-1 표기: ppt · 염도 측정범위 0~50"@ko ;
+  skos:notation "0x07" ; skos:prefLabel "ppt"@ko ;
+  rdfs:comment "표 6-1 표기: ppt · 염도 0~50"@ko ;
   qudt:unit unit:PPTH ; qudt:ucumCode "[ppth]"^^qudt:UCUMcs .
 
-# 수위 — 미터
+koai:unit-mV a skos:Concept ; skos:inScheme koai:ValueUnitScheme ;
+  skos:notation "0x08" ; skos:prefLabel "mV"@ko ;
+  rdfs:comment "표 6-1 표기: mV · 산화 환원 전위 -1000~1400"@ko ;
+  qudt:unit unit:MilliV ; qudt:ucumCode "mV"^^qudt:UCUMcs .
+
+koai:unit-uSPerCm a skos:Concept ; skos:inScheme koai:ValueUnitScheme ;
+  skos:notation "0x09" ; skos:prefLabel "μS/cm"@ko ;
+  rdfs:comment "표 6-1 표기: μS/cm · 전도도 0~200"@ko ;
+  qudt:unit unit:MicroS-PER-CentiM ; qudt:ucumCode "uS.cm-1"^^qudt:UCUMcs .
+
+koai:unit-NTU a skos:Concept ; skos:inScheme koai:ValueUnitScheme ;
+  skos:notation "0x0A" ; skos:prefLabel "NTU"@ko ;
+  rdfs:comment "표 6-1 표기: NTU · 탁도 0~4000. UCUM에 정의가 없어 QUDT IRI만 사용한다."@ko ;
+  qudt:unit unit:NTU .
+
 koai:unit-m a skos:Concept ; skos:inScheme koai:ValueUnitScheme ;
-  skos:prefLabel "m"@ko ; rdfs:comment "표 6-1 표기: m · 수위 측정범위 1~20"@ko ;
+  skos:notation "0x0C" ; skos:prefLabel "m"@ko ;
+  rdfs:comment "표 6-1 표기: m · 수위 1~20"@ko ;
   qudt:unit unit:M ; qudt:ucumCode "m"^^qudt:UCUMcs .
+
+koai:unit-percent a skos:Concept ; skos:inScheme koai:ValueUnitScheme ;
+  skos:notation "0x0D" ; skos:prefLabel "%"@ko ;
+  rdfs:comment "표 6-1 표기: % · 용존 이산화탄소 0~200, 용존 산소 0~200"@ko ;
+  qudt:unit unit:PERCENT ; qudt:ucumCode "%"^^qudt:UCUMcs .
+
+koai:unit-gPerKg a skos:Concept ; skos:inScheme koai:ValueUnitScheme ;
+  skos:notation "0x0E" ; skos:prefLabel "g/kg"@ko ;
+  rdfs:comment "표 6-1 표기: g/kg · 염도 5~60"@ko ;
+  qudt:unit unit:GM-PER-KiloGM ; qudt:ucumCode "g.kg-1"^^qudt:UCUMcs .
 ```
 
 ### C.4 제공 파일
@@ -588,7 +661,7 @@ koai:unit-m a skos:Concept ; skos:inScheme koai:ValueUnitScheme ;
 |---|---|
 | 파일 | `부속서/부속서C_TTAK.KO-10.1530_units.ttl` |
 | 형식 | Turtle |
-| 무결성 확인 값 | `sha256:ed36d20b693392e40e751779ace0c3d1f41f44e9e5aa62c515ead3414b7dae22` |
+| 무결성 확인 값 | `sha256:55cceaab8a520bb0cc936377c3b7ce3ac337ff297ce3e008b526012c94150635` |
 | 이용조건 | CC BY 4.0 — 파일 머리말에 표시 |
 | 정본 | 이 부속서의 수록본 |
 
@@ -602,7 +675,7 @@ koai:unit-m a skos:Concept ; skos:inScheme koai:ValueUnitScheme ;
 
 ### D.2 설계
 
-데이터가 누구에 의해 어떤 활동으로 생성·파생됐는지를 PROV-O의 세 축 — 엔티티(데이터·산출물)·활동(생성·처리)·주체(사람·기관) — 과 계보 관계로 형식화한다. 이 부속서는 그 설계를 따른 **예시 인스턴스**이며, 표의 예시 값(기관·데이터세트 이름)은 표준이 특정 대상을 규정하는 것이 아니다. 요소를 참조할 때는 <표 4-2>의 IRI를 쓴다.
+데이터가 누구에 의해 어떤 활동으로 생성·파생됐는지를 PROV-O의 세 축 — 엔티티(데이터·산출물)·활동(생성·처리)·주체(사람·기관) — 과 계보 관계로 형식화한다. 이 부속서는 그 설계를 따른 **예시 인스턴스**이며, 표의 예시 값(기관·데이터세트 이름)은 표준이 특정 대상을 규정하는 것이 아니다. 요소를 참조할 때는 <표 4-3>의 IRI를 쓴다.
 
 | PROV-O 구조 | 이 표준에서의 대응 | 예시 (부속서 D) |
 |---|---|---|
@@ -679,3 +752,28 @@ ex:ph-sensor-01 prov:atLocation ex:tank-01 .
 ## 부록 (자유 작성) 원 표준 대비 교정 사항
 
 원 표준의 현행 진단에서 확인된 정합성 결함(6건 — 데이터 타입 오기 2건(xs:short 비트폭·xs:float 정밀도), 단위 어휘 미결합, 코드 유효값 오류, 절 번호·요소명 불일치 등 6건)을 이 개정에서 본문·부속서로 교정했다. 교정 결과는 자가점검표 2부에 적었다.
+
+요소 정의표를 원 표준 <표 6-1>·<표 7-1>~<표 7-3>과 대조하여 다음을 바로잡았다.
+
+| 구분 | 종전 초안 | 교정 |
+|---|---|---|
+| 요소 범위 | 원 표준 유래 요소 23개(와 신설 `ValueUnitCode`)만 규정하면서 "27개 전체"로 기재. `FishAge`·`WaterTankType`·`Class`·`ModelNum`·`InstallName`이 빠지고, 디바이스·관측의 `SectionID`(소속 수조)와 관측의 `DeviceID`(측정 디바이스)가 없음 | 원 표준 항목 31개를 모두 대응시켜 객체 3개·요소 28개로 규정(신설 `ValueUnitCode` 포함 29개) |
+| 필수 여부 | `FishType`·`FishNum`·`Area`·`Density`·`ReptIntrv`·`ValueType`·`InstallTime`·`LocX`·`LocY`·`InstallStatus`·`DevOperStatus`·`Status`를 선택으로 기재, `FishType` 다중성 0..n | 원 표준 '지원' 열대로 M(1)은 필수·1, O(0-1)은 선택·0..1 |
+| `ReptIntrv` 단위 | 초(s) | 원 표준대로 분 |
+| `LocX`·`LocY` | 문자열, 단위 °, IRI `geo:lat`·`geo:long`(GeoSPARQL에 없는 용어) | 원 표준대로 정수. 자체 정의 `koai:locX`·`koai:locY` |
+| `Type` | 관측 대상 10종을 한글 이름으로 나열(부유물 센서 누락), IRI `sosa:observedProperty`에 문자열 값 | 원 표준 센서 종류 코드 11종(0x01~0x0B). 자체 정의 `koai:sensorType` |
+| `ValueType` | 문자열, 제한 없음 | 원 표준대로 코드 1(integer)·2(float), 기본값 float |
+| 코드 값 | `InstallStatus`의 값 미기재, `DevOperStatus`를 OFF·READY로, `Status`를 한글 이름 9종으로 축약(제조사 정의 에러코드 0x0A~0x15 누락) | 원 표준 코드표 전체를 4.5에 수록하고 코드 값을 데이터 값으로 씀 |
+| `Status` IRI | `sosa:hasResultQuality`(W3C SOSA 권고에 없는 용어) | 자체 정의 `koai:sensorStatus` |
+| <표 6-1> 측정 범위 | 부유물 센서(0 mg/L~50 g/L) 누락, 단위 g/L 누락 | 11종 전부를 4.6에, 단위 13종을 4.7·부속서 C에 수록 |
+| `ValueUnit` 코드 | 코드 값과 단위의 대응을 확정하지 않음 | 원 표준 코드 0x01~0x0E를 QUDT IRI·UCUM에 대응(4.7, 부속서 C `skos:notation`) |
+| 범위 검증 방식 | 원 표준에 없는 관측 하위 클래스(`koai:PHObservation` 등)를 대상으로 하고 단위를 관측에 둠 | 원 표준대로 단위·종류는 디바이스에 두고, 관측값은 측정 디바이스와 대조하여 검증(부속서 B `sh:sparql`) |
+
+원 표준을 그대로 따르되 확인이 필요한 사항 — 원 표준 개정 시 검토한다.
+
+| 항목 | 내용 |
+|---|---|
+| `ValueUnit` 코드 0x0B 'm/L' | <표 6-1>의 어느 센서에도 쓰이지 않고 대응하는 단위가 없다. 4.7에 원 표준 표기대로 기록하고 부속서 C·B에서는 제외했다 |
+| `LocX`·`LocY` 정수형 | 위도·경도를 정수(xs:integer)로 정의하여 소수 이하 좌표를 담을 수 없다 |
+| `FishAge` 단위 | 년·월·일 중 어느 단위로 적었는지 밝히는 방법이 없다 |
+| `ValueUnit` 정의의 참조 | "디바이스 종류별 <표 7-1>에서 정한 단위"는 <표 6-1>을 뜻하는 것으로 보아 4절에 <표 6-1>로 적었다 |

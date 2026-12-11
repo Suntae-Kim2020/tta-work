@@ -5,63 +5,101 @@
 # 이용조건 표시 근거: 운영요령 제19조의3제7항 · 작성지침 6.6
 # ============================================================================
 # SHACL 검증 스키마 — TTAK.KO-10.1510
-# 재생성: 요소 정의표(원천)의 M(필수)/R/O·카디널리티로 minCount/maxCount 구동.
-# 값 제약(층수 하한·좌표 형식)은 원 표준 6.1.12~6.1.14 및 3D 건물 속성 정의에서 옮긴다.
+# 4절 요소 정의표(원천)에서 생성: 객체별 의무(M)/선택(O) → sh:minCount, 최대발생횟수 1 → sh:maxCount,
+# 코드리스트(4.5, 원 표준 부속서 A) → 객체별 sh:in, 좌표 형식(원 표준 6.1.12~6.1.14) → sh:pattern, 28자리(6.1.2) → sh:minLength/maxLength.
 
-@prefix brick: <https://brickschema.org/schema/Brick#> .
-@prefix csvw: <http://www.w3.org/ns/csvw#> .
-@prefix dc: <http://purl.org/dc/elements/1.1/> .
-@prefix dcam: <http://purl.org/dc/dcam/> .
-@prefix dcat: <http://www.w3.org/ns/dcat#> .
-@prefix dcmitype: <http://purl.org/dc/dcmitype/> .
 @prefix dct: <http://purl.org/dc/terms/> .
 @prefix dln: <https://std.tta.or.kr/ns/dln#> .
-@prefix doap: <http://usefulinc.com/ns/doap#> .
-@prefix foaf: <http://xmlns.com/foaf/0.1/> .
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
-@prefix odrl: <http://www.w3.org/ns/odrl/2/> .
-@prefix org: <http://www.w3.org/ns/org#> .
-@prefix owl: <http://www.w3.org/2002/07/owl#> .
-@prefix prof: <http://www.w3.org/ns/dx/prof/> .
-@prefix prov: <http://www.w3.org/ns/prov#> .
-@prefix qb: <http://purl.org/linked-data/cube#> .
-@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
-@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix schema: <https://schema.org/> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
-@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix sosa: <http://www.w3.org/ns/sosa/> .
-@prefix ssn: <http://www.w3.org/ns/ssn/> .
-@prefix time: <http://www.w3.org/2006/time#> .
-@prefix vann: <http://purl.org/vocab/vann/> .
-@prefix void: <http://rdfs.org/ns/void#> .
-@prefix wgs: <https://www.w3.org/2003/01/geo/wgs84_pos#> .
-@prefix xml: <http://www.w3.org/XML/1998/namespace> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # 이 파일(문서) 자체의 이용조건 — 기계가 읽을 수 있도록 트리플로도 둔다.
 <> dct:license <https://creativecommons.org/licenses/by/4.0/> .
 
-dln:BuildingShape a sh:NodeShape ;
+dln:BuildingShape a sh:NodeShape ; ;
   sh:targetClass dln:Building ;
-  sh:property [ sh:path dct:created ; sh:name "생성일자" ; sh:maxCount 1 ; sh:datatype xsd:date ] ;
-  sh:property [ sh:path dct:identifier ; sh:name "cityObjectMemberId" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
-  sh:property [ sh:path dct:modified ; sh:name "갱신일자" ; sh:maxCount 1 ; sh:datatype xsd:date ] ;
-  sh:property [ sh:path dln:gisBuildingId ; sh:name "GIS건물통합 PK" ; sh:maxCount 1 ] ;
-  sh:property [ sh:path dln:storeysAboveGround ; sh:name "지상 층수" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:message "지상 층수는 0 이상" ] ;
-  sh:property [ sh:path dln:storeysBelowGround ; sh:name "지하 층수" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:message "지하 층수는 0 이상" ] ;
-  sh:property [ sh:path dln:ufid ; sh:name "연속수치지형도 PK" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
-  sh:property [ sh:path geo:hasGeometry ; sh:name "기하" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] .
+  sh:property [ sh:path dct:identifier ; sh:name "객체 식별자" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:message "객체 식별자(dct:identifier): 필수 · 최대 1개" ] ;
+  sh:property [ sh:path dln:gisBuildingId ; sh:name "GIS건물통합식별번호" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 28 ; sh:maxLength 28 ; sh:message "GIS건물통합식별번호(dln:gisBuildingId): 최대 1개 · 28자리" ] ;
+  sh:property [ sh:path dln:ufid ; sh:name "UFID" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:message "UFID(dln:ufid): 필수 · 최대 1개" ] ;
+  sh:property [ sh:path dln:jusoBuildingId ; sh:name "건물관리번호" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:message "건물관리번호(dln:jusoBuildingId): 최대 1개" ] ;
+  sh:property [ sh:path dct:source ; sh:name "연계 지도 이름" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:message "연계 지도 이름(dct:source): 필수 · 최대 1개" ] ;
+  sh:property [ sh:path dln:layerCode ; sh:name "연계 지도 레이어명" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:message "연계 지도 레이어명(dln:layerCode): 필수 · 최대 1개" ] ;
+  sh:property [ sh:path dln:featureName ; sh:name "연계 지도 지형지물 이름" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:message "연계 지도 지형지물 이름(dln:featureName): 필수 · 최대 1개" ] ;
+  sh:property [ sh:path dln:storeysAboveGround ; sh:name "지면 위 층 수" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:message "지면 위 층 수(dln:storeysAboveGround): 필수 · 최대 1개 · 0 이상의 정수" ] ;
+  sh:property [ sh:path dln:storeysBelowGround ; sh:name "지면 아래 층 수" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:message "지면 아래 층 수(dln:storeysBelowGround): 필수 · 최대 1개 · 0 이상의 정수" ] ;
+  sh:property [ sh:path dln:geometryType ; sh:name "연계 데이터 기하 유형" ; sh:minCount 1 ; sh:datatype xsd:string ; sh:message "연계 데이터 기하 유형(dln:geometryType): 필수" ] ;
+  sh:property [ sh:path dln:mapScale ; sh:name "연계 지도 축척" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:message "연계 지도 축척(dln:mapScale): 최대 1개" ] ;
+  sh:property [ sh:path dln:mapCreationDate ; sh:name "연계 지도 생성일자" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:date ; sh:message "연계 지도 생성일자(dln:mapCreationDate): 필수 · 최대 1개 · YYYY-MM-DD 날짜" ] ;
+  sh:property [ sh:path dln:mapUpdateDate ; sh:name "연계 지도 최종 갱신일자" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:date ; sh:message "연계 지도 최종 갱신일자(dln:mapUpdateDate): 필수 · 최대 1개 · YYYY-MM-DD 날짜" ] ;
+  sh:property [ sh:path dln:class ; sh:name "분류" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "001" "002" "003" "004" "005" "006" "007" "008" "009" ) ; sh:message "분류(dln:class): 최대 1개 · 원 표준 부속서 A.1 코드값" ] ;
+  sh:property [ sh:path dln:function ; sh:name "기능" ; sh:datatype xsd:string ; sh:in ( "001" "002" "003" "004" "005" "006" "007" "008" "009" "010" "011" "012" "013" "014" "015" "016" "017" "018" "019" "020" "021" "022" "023" "024" "025" "026" "027" ) ; sh:message "기능(dln:function): 원 표준 부속서 A.2 코드값" ] ;
+  sh:property [ sh:path dln:usage ; sh:name "용도" ; sh:datatype xsd:string ; sh:in ( "001" "002" "003" "004" "005" "006" "007" "008" "009" "010" "011" "012" "013" "014" "015" "016" "017" "018" "019" "020" "021" "022" "023" "024" "025" "026" "027" ) ; sh:message "용도(dln:usage): 원 표준 부속서 A.2 코드값" ] ;
+  sh:property [ sh:path geo:hasGeometry ; sh:name "기하" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node dln:GeometryShape ; sh:message "기하(geo:hasGeometry): 필수 · 최대 1개 · Geometry 객체(asWKT 필수)" ] .
 
-dln:GeometryTypeShape a sh:NodeShape ;
-  sh:targetClass dln:Building ;
-  sh:property [ sh:path dln:geometryType ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "점" "선" "면" ) ; sh:message "기하 유형은 점·선·면 중 하나" ] .
+dln:BuildingRoomShape a sh:NodeShape ; ;
+  sh:targetClass dln:BuildingRoom ;
+  sh:property [ sh:path dln:class ; sh:name "분류" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "001" "002" "003" "004" "005" "006" "007" "008" "009" "010" "011" ) ; sh:message "분류(dln:class): 최대 1개 · 원 표준 부속서 A.3 코드값" ] ;
+  sh:property [ sh:path dln:function ; sh:name "기능" ; sh:datatype xsd:string ; sh:in ( "001" "002" "003" "004" "005" "006" "007" "008" "009" "010" "011" "012" "013" "014" "015" "016" "017" "018" "019" "020" "021" "022" "023" "024" "025" "026" "027" "028" "029" "030" "031" "032" "033" "034" "035" "036" "037" "038" "039" "040" "041" "042" "043" "044" "045" "046" "047" "048" "049" "050" "051" "052" "053" "054" "055" ) ; sh:message "기능(dln:function): 원 표준 부속서 A.4 코드값" ] ;
+  sh:property [ sh:path dln:usage ; sh:name "용도" ; sh:datatype xsd:string ; sh:in ( "001" "002" "003" "004" "005" "006" "007" "008" "009" "010" "011" "012" "013" "014" "015" "016" "017" "018" "019" "020" "021" "022" "023" "024" "025" "026" "027" "028" "029" "030" "031" "032" "033" "034" "035" "036" "037" "038" "039" "040" "041" "042" "043" "044" "045" "046" "047" "048" "049" "050" "051" "052" "053" "054" "055" ) ; sh:message "용도(dln:usage): 원 표준 부속서 A.4 코드값" ] ;
+  sh:property [ sh:path geo:hasGeometry ; sh:name "기하" ; sh:maxCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node dln:GeometryShape ; sh:message "기하(geo:hasGeometry): 최대 1개 · Geometry 객체(asWKT 필수)" ] .
 
-dln:OpendataLinkShape a sh:NodeShape ;
-  sh:targetClass dln:OpendataLink ;
-  sh:property [ sh:path dln:opendataId ; sh:name "공공데이터 PK" ; sh:minCount 1 ; sh:maxCount 1 ] ;
-  sh:property [ sh:path dln:storeyName ; sh:name "층 정보" ; sh:minCount 1 ; sh:maxCount 1 ] ;
-  sh:property [ sh:path dln:surfaceId ; sh:name "Surface ID" ; sh:minCount 1 ; sh:maxCount 1 ] ;
-  sh:property [ sh:path dln:xCoordinate ; sh:name "x좌표(GRS80)" ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^[0-9]+\\.[0-9]{6,10}$" ; sh:message "x좌표는 소수점 6~10자리(EPSG:5186 · 원 표준 6.1.12)" ] ;
-  sh:property [ sh:path dln:yCoordinate ; sh:name "y좌표(GRS80)" ; sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^[0-9]+\\.[0-9]{6,10}$" ; sh:message "y좌표는 소수점 6~10자리(EPSG:5186 · 원 표준 6.1.13)" ] ;
-  sh:property [ sh:path dln:zCoordinate ; sh:name "z좌표(GRS80)" ; sh:maxCount 1 ; sh:pattern "^[0-9]+\\.[0-9]{6,10}$" ; sh:message "z좌표는 소수점 6~10자리(EPSG:5186 · 원 표준 6.1.14)" ] .
+dln:BuildingInstallationShape a sh:NodeShape ; ;
+  sh:targetClass dln:BuildingInstallation ;
+  sh:property [ sh:path dln:class ; sh:name "분류" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "001" "002" "003" "004" "005" "006" "007" "008" "009" "010" "011" "012" "013" "014" "015" "016" "017" "018" "019" "020" "021" "022" "023" "024" "025" "026" "027" "028" "029" "030" "031" "032" "033" "034" "035" "036" "037" "038" "039" "040" "041" "042" "043" "044" "045" "046" ) ; sh:message "분류(dln:class): 최대 1개 · 원 표준 부속서 A.8 코드값" ] ;
+  sh:property [ sh:path dln:function ; sh:name "기능" ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path dln:usage ; sh:name "용도" ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path geo:hasGeometry ; sh:name "기하" ; sh:maxCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node dln:GeometryShape ; sh:message "기하(geo:hasGeometry): 최대 1개 · Geometry 객체(asWKT 필수)" ] .
+
+dln:CityFurnitureShape a sh:NodeShape ; ;
+  sh:targetClass dln:CityFurniture ;
+  sh:property [ sh:path dct:identifier ; sh:name "객체 식별자" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:message "객체 식별자(dct:identifier): 필수 · 최대 1개" ] ;
+  sh:property [ sh:path dln:gisBuildingId ; sh:name "GIS건물통합식별번호" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 28 ; sh:maxLength 28 ; sh:message "GIS건물통합식별번호(dln:gisBuildingId): 최대 1개 · 28자리" ] ;
+  sh:property [ sh:path dln:ufid ; sh:name "UFID" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:message "UFID(dln:ufid): 필수 · 최대 1개" ] ;
+  sh:property [ sh:path dln:jusoBuildingId ; sh:name "건물관리번호" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:message "건물관리번호(dln:jusoBuildingId): 최대 1개" ] ;
+  sh:property [ sh:path dct:source ; sh:name "연계 지도 이름" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:message "연계 지도 이름(dct:source): 필수 · 최대 1개" ] ;
+  sh:property [ sh:path dln:layerCode ; sh:name "연계 지도 레이어명" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:message "연계 지도 레이어명(dln:layerCode): 필수 · 최대 1개" ] ;
+  sh:property [ sh:path dln:featureName ; sh:name "연계 지도 지형지물 이름" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:message "연계 지도 지형지물 이름(dln:featureName): 필수 · 최대 1개" ] ;
+  sh:property [ sh:path dln:storeysAboveGround ; sh:name "지면 위 층 수" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:message "지면 위 층 수(dln:storeysAboveGround): 필수 · 최대 1개 · 0 이상의 정수" ] ;
+  sh:property [ sh:path dln:storeysBelowGround ; sh:name "지면 아래 층 수" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:message "지면 아래 층 수(dln:storeysBelowGround): 필수 · 최대 1개 · 0 이상의 정수" ] ;
+  sh:property [ sh:path dln:geometryType ; sh:name "연계 데이터 기하 유형" ; sh:minCount 1 ; sh:datatype xsd:string ; sh:message "연계 데이터 기하 유형(dln:geometryType): 필수" ] ;
+  sh:property [ sh:path dln:mapScale ; sh:name "연계 지도 축척" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:message "연계 지도 축척(dln:mapScale): 최대 1개" ] ;
+  sh:property [ sh:path dln:mapCreationDate ; sh:name "연계 지도 생성일자" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:date ; sh:message "연계 지도 생성일자(dln:mapCreationDate): 필수 · 최대 1개 · YYYY-MM-DD 날짜" ] ;
+  sh:property [ sh:path dln:mapUpdateDate ; sh:name "연계 지도 최종 갱신일자" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:date ; sh:message "연계 지도 최종 갱신일자(dln:mapUpdateDate): 필수 · 최대 1개 · YYYY-MM-DD 날짜" ] ;
+  sh:property [ sh:path dln:class ; sh:name "분류" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:message "분류(dln:class): 최대 1개" ] ;
+  sh:property [ sh:path dln:function ; sh:name "기능" ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path dln:usage ; sh:name "용도" ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path geo:hasGeometry ; sh:name "기하" ; sh:maxCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node dln:GeometryShape ; sh:message "기하(geo:hasGeometry): 최대 1개 · Geometry 객체(asWKT 필수)" ] .
+
+dln:DoorShape a sh:NodeShape ; ;
+  sh:targetClass dln:Door ;
+  sh:property [ sh:path dln:class ; sh:name "분류" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "001" "002" "003" "004" "005" "006" "007" "008" ) ; sh:message "분류(dln:class): 최대 1개 · 원 표준 부속서 A.5 코드값" ] ;
+  sh:property [ sh:path dln:function ; sh:name "기능" ; sh:datatype xsd:string ; sh:in ( "001" "002" "003" "004" "005" ) ; sh:message "기능(dln:function): 원 표준 부속서 A.6 코드값" ] ;
+  sh:property [ sh:path dln:usage ; sh:name "용도" ; sh:datatype xsd:string ; sh:in ( "001" "002" "003" "004" "005" ) ; sh:message "용도(dln:usage): 원 표준 부속서 A.6 코드값" ] ;
+  sh:property [ sh:path geo:hasGeometry ; sh:name "기하" ; sh:maxCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node dln:GeometryShape ; sh:message "기하(geo:hasGeometry): 최대 1개 · Geometry 객체(asWKT 필수)" ] .
+
+dln:WindowShape a sh:NodeShape ; ;
+  sh:targetClass dln:Window ;
+  sh:property [ sh:path dln:class ; sh:name "분류" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "001" "002" "003" ) ; sh:message "분류(dln:class): 최대 1개 · 원 표준 부속서 A.7 코드값" ] ;
+  sh:property [ sh:path dln:function ; sh:name "기능" ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path dln:usage ; sh:name "용도" ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path geo:hasGeometry ; sh:name "기하" ; sh:maxCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node dln:GeometryShape ; sh:message "기하(geo:hasGeometry): 최대 1개 · Geometry 객체(asWKT 필수)" ] .
+
+dln:DynamizerShape a sh:NodeShape ; ;
+  sh:targetClass dln:Dynamizer ;
+  sh:property [ sh:path dln:linkedCityObjectId ; sh:name "객체 식별자" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:message "객체 식별자(dln:linkedCityObjectId): 필수 · 최대 1개" ] ;
+  sh:property [ sh:path dln:opendataId ; sh:name "공공데이터 PK" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:message "공공데이터 PK(dln:opendataId): 필수 · 최대 1개" ] ;
+  sh:property [ sh:path dln:surfaceId ; sh:name "표면 식별자" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:message "표면 식별자(dln:surfaceId): 필수 · 최대 1개" ] ;
+  sh:property [ sh:path dln:visValue ; sh:name "가시화 속성" ; sh:datatype xsd:string ] ;
+  sh:property [ sh:path dln:xCoordinate ; sh:name "x 좌표" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:pattern "^[0-9]+\\.[0-9]{6,10}$" ; sh:message "x 좌표(dln:xCoordinate): 필수 · 최대 1개 · EPSG:5186 소수점 이하 6~10자리" ] ;
+  sh:property [ sh:path dln:yCoordinate ; sh:name "y 좌표" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:pattern "^[0-9]+\\.[0-9]{6,10}$" ; sh:message "y 좌표(dln:yCoordinate): 필수 · 최대 1개 · EPSG:5186 소수점 이하 6~10자리" ] ;
+  sh:property [ sh:path dln:zCoordinate ; sh:name "z 좌표" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:pattern "^-?[0-9]+\\.[0-9]{6,10}$" ; sh:message "z 좌표(dln:zCoordinate): 최대 1개 · EPSG:5186 소수점 이하 6~10자리" ] ;
+  sh:property [ sh:path dln:storeyName ; sh:name "층 정보" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:message "층 정보(dln:storeyName): 필수 · 최대 1개" ] ;
+  sh:property [ sh:path sosa:hasSimpleResult ; sh:name "관측값" ; sh:nodeKind sh:Literal ] ;
+  sh:property [ sh:path sosa:resultTime ; sh:name "관측 시각" ; sh:maxCount 1 ; sh:datatype xsd:dateTime ; sh:message "관측 시각(sosa:resultTime): 최대 1개 · 날짜시간" ] .
+
+dln:GeometryShape a sh:NodeShape ; ;
+  sh:targetClass geo:Geometry ;
+  sh:targetObjectsOf geo:hasGeometry ;
+  sh:property [ sh:path geo:asWKT ; sh:name "기하값(WKT)" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype geo:wktLiteral ; sh:message "기하값(WKT)(geo:asWKT): 필수 · 최대 1개 · WKT 리터럴" ] .

@@ -5,84 +5,319 @@
 # 이용조건 표시 근거: 운영요령 제19조의3제7항 · 작성지침 6.6
 # ============================================================================
 # SHACL 검증 스키마 — TTAK.KO-10.1594
-# 재생성: 요소 정의표(원천)의 M(필수)/R/O·카디널리티로 minCount/maxCount 구동.
-# 구조·열거(sh:in)·데이터타입·값범위 메시지는 보존.
+# 4절 요소 정의표(원천)에서 생성: 객체별 필수 여부 → sh:minCount, 다중성(최대 1) → sh:maxCount,
+# 코드(4.5) → sh:in, 단위(4.6) → sh:pattern, 데이터 유형 → sh:datatype / sh:nodeKind.
+# 하위 객체(TrainingSet·ValidationSet·TestSet, HyperParameter)는 상위 객체의 제약을 상속해 형상에 함께 둔다(4.7).
 
-@prefix brick: <https://brickschema.org/schema/Brick#> .
-@prefix csvw: <http://www.w3.org/ns/csvw#> .
-@prefix dc: <http://purl.org/dc/elements/1.1/> .
-@prefix dcam: <http://purl.org/dc/dcam/> .
 @prefix dcat: <http://www.w3.org/ns/dcat#> .
-@prefix dcmitype: <http://purl.org/dc/dcmitype/> .
 @prefix dct: <http://purl.org/dc/terms/> .
-@prefix doap: <http://usefulinc.com/ns/doap#> .
-@prefix foaf: <http://xmlns.com/foaf/0.1/> .
-@prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix koai: <https://std.tta.or.kr/ns/koai#> .
-@prefix odrl: <http://www.w3.org/ns/odrl/2/> .
-@prefix org: <http://www.w3.org/ns/org#> .
-@prefix owl: <http://www.w3.org/2002/07/owl#> .
-@prefix prof: <http://www.w3.org/ns/dx/prof/> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
-@prefix qb: <http://purl.org/linked-data/cube#> .
 @prefix qudt: <http://qudt.org/schema/qudt/> .
-@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
-@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix schema: <https://schema.org/> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
-@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
-@prefix sosa: <http://www.w3.org/ns/sosa/> .
-@prefix ssn: <http://www.w3.org/ns/ssn/> .
-@prefix time: <http://www.w3.org/2006/time#> .
-@prefix unit: <http://qudt.org/vocab/unit/> .
-@prefix vann: <http://purl.org/vocab/vann/> .
-@prefix void: <http://rdfs.org/ns/void#> .
-@prefix wgs: <https://www.w3.org/2003/01/geo/wgs84_pos#> .
-@prefix xml: <http://www.w3.org/XML/1998/namespace> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 # 이 파일(문서) 자체의 이용조건 — 기계가 읽을 수 있도록 트리플로도 둔다.
 <> dct:license <https://creativecommons.org/licenses/by/4.0/> .
 
-koai:AIModelShape a sh:NodeShape ;
+koai:AIModelShape a sh:NodeShape ; ;
   sh:targetClass koai:AIModel ;
-  sh:property [ sh:path dct:identifier ; sh:name "식별자" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
-  sh:property [ sh:path dct:issued ; sh:name "공개일" ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ;
-  sh:property [ sh:path dct:license ; sh:name "라이선스" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
-  sh:property [ sh:path koai:framework ; sh:name "프레임워크" ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
-  sh:property [ sh:path koai:hasDocument ; sh:name "모델카드" ; sh:nodeKind sh:IRI ] ;
-  sh:property [ sh:path koai:hasTrainingProcess ; sh:name "학습 프로세스" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
-  sh:property [ sh:path koai:modelArchitecture ; sh:name "아키텍처" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
-  sh:property [ sh:path koai:modelName ; sh:name "모델명" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
-  sh:property [ sh:path koai:organization ; sh:name "개발기관" ; sh:maxCount 1 ] ;
-  sh:property [ sh:path schema:softwareVersion ; sh:name "버전" ; sh:maxCount 1 ] .
+  sh:property [ sh:path dct:identifier ; sh:name "식별자" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "식별자(dct:identifier): 필수 · 최대 1개" ] ;
+  sh:property [ sh:path koai:modelName ; sh:name "모델명" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "모델명(koai:modelName): 필수 · 최대 1개" ] ;
+  sh:property [ sh:path dct:description ; sh:name "설명" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "설명(dct:description): 최대 1개" ] ;
+  sh:property [ sh:path koai:modelArchitecture ; sh:name "모델 아키텍처" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "모델 아키텍처(koai:modelArchitecture): 필수 · 최대 1개" ] ;
+  sh:property [ sh:path koai:framework ; sh:name "프레임워크" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "프레임워크(koai:framework): 필수 · 최대 1개" ] ;
+  sh:property [ sh:path schema:softwareVersion ; sh:name "모델 버전" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "모델 버전(schema:softwareVersion): 필수 · 최대 1개" ] ;
+  sh:property [ sh:path dct:issued ; sh:name "공개일" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ; sh:message "공개일(dct:issued): 필수 · 최대 1개 · xsd:dateTime" ] ;
+  sh:property [ sh:path dct:license ; sh:name "라이선스" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:message "라이선스(dct:license): 필수 · 최대 1개 · IRI" ] ;
+  sh:property [ sh:path koai:library ; sh:name "연관 라이브러리" ; sh:nodeKind sh:Literal ] ;
+  sh:property [ sh:path dct:language ; sh:name "언어" ; sh:nodeKind sh:Literal ] ;
+  sh:property [ sh:path koai:organization ; sh:name "개발 기관" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "개발 기관(koai:organization): 필수 · 최대 1개" ] ;
+  sh:property [ sh:path koai:modelSize ; sh:name "모델 크기" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "모델 크기(koai:modelSize): 최대 1개" ] ;
+  sh:property [ sh:path koai:hasTask ; sh:name "수행 태스크" ; sh:nodeKind sh:IRI ; sh:message "수행 태스크(koai:hasTask): IRI" ] ;
+  sh:property [ sh:path koai:hasDocument ; sh:name "문서" ; sh:nodeKind sh:IRI ; sh:message "문서(koai:hasDocument): IRI" ] ;
+  sh:property [ sh:path koai:sourceCode ; sh:name "소스코드" ; sh:nodeKind sh:IRI ; sh:message "소스코드(koai:sourceCode): IRI" ] ;
+  sh:property [ sh:path koai:providedQuants ; sh:name "양자화 버전" ; sh:nodeKind sh:Literal ] ;
+  sh:property [ sh:path koai:adapters ; sh:name "어댑터" ; sh:nodeKind sh:Literal ] ;
+  sh:property [ sh:path koai:finetunes ; sh:name "파인튜닝 모델" ; sh:nodeKind sh:IRI ; sh:message "파인튜닝 모델(koai:finetunes): IRI" ] ;
+  sh:property [ sh:path koai:hasDerivativeRelation ; sh:name "파생 관계" ; sh:nodeKind sh:IRI ; sh:message "파생 관계(koai:hasDerivativeRelation): IRI" ] ;
+  sh:property [ sh:path koai:intendedUse ; sh:name "사용 목적" ; sh:nodeKind sh:Literal ] ;
+  sh:property [ sh:path koai:hasTrainingProcess ; sh:name "학습 프로세스" ; sh:minCount 1 ; sh:nodeKind sh:IRI ; sh:message "학습 프로세스(koai:hasTrainingProcess): 필수 · IRI" ] ;
+  sh:property [ sh:path koai:hasExecutionEnvironment ; sh:name "운영 환경" ; sh:nodeKind sh:IRI ; sh:message "운영 환경(koai:hasExecutionEnvironment): IRI" ] ;
+  sh:property [ sh:path koai:hasRepository ; sh:name "저장소" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:message "저장소(koai:hasRepository): 최대 1개 · IRI" ] ;
+  sh:property [ sh:path koai:workExample ; sh:name "사용 사례" ; sh:nodeKind sh:IRI ; sh:message "사용 사례(koai:workExample): IRI" ] ;
+  sh:property [ sh:path koai:downloadCount ; sh:name "월간 다운로드 수" ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:message "월간 다운로드 수(koai:downloadCount): 최대 1개 · 0 이상의 정수" ] ;
+  sh:property [ sh:path koai:likeCount ; sh:name "좋아요 수" ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:message "좋아요 수(koai:likeCount): 최대 1개 · 0 이상의 정수" ] ;
+  sh:property [ sh:path koai:downloadsAllTime ; sh:name "전체 다운로드 수" ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:message "전체 다운로드 수(koai:downloadsAllTime): 최대 1개 · 0 이상의 정수" ] ;
+  sh:property [ sh:path schema:workExample ; sh:name "작동 예시 URL" ; sh:nodeKind sh:IRI ; sh:message "작동 예시 URL(schema:workExample): IRI" ] ;
+  sh:property [ sh:path koai:hasSpaceDemo ; sh:name "데모 애플리케이션" ; sh:nodeKind sh:IRI ; sh:message "데모 애플리케이션(koai:hasSpaceDemo): IRI" ] ;
+  sh:property [ sh:path schema:additionalProperty ; sh:name "추가 기술 사양" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:message "추가 기술 사양(schema:additionalProperty): IRI 또는 빈 노드" ] ;
+  sh:property [ sh:path koai:modelType ; sh:name "모델 유형" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "모델 유형(koai:modelType): 최대 1개" ] ;
+  sh:property [ sh:path dcat:landingPage ; sh:name "대표 웹페이지" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:message "대표 웹페이지(dcat:landingPage): 최대 1개 · IRI" ] ;
+  sh:property [ sh:path koai:hasSafetensors ; sh:name "safetensors 제공" ; sh:maxCount 1 ; sh:datatype xsd:boolean ; sh:message "safetensors 제공(koai:hasSafetensors): 최대 1개 · true·false" ] ;
+  sh:property [ sh:path koai:hasModelCard ; sh:name "모델 카드" ; sh:nodeKind sh:IRI ; sh:message "모델 카드(koai:hasModelCard): IRI" ] ;
+  sh:property [ sh:path koai:hasFile ; sh:name "모델 파일" ; sh:nodeKind sh:IRI ; sh:message "모델 파일(koai:hasFile): IRI" ] ;
+  sh:property [ sh:path koai:hasConfiguration ; sh:name "모델 구성" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:message "모델 구성(koai:hasConfiguration): 최대 1개 · IRI" ] ;
+  sh:property [ sh:path dcat:accessService ; sh:name "접근 서비스" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:message "접근 서비스(dcat:accessService): 최대 1개 · IRI" ] ;
+  sh:property [ sh:path prov:wasDerivedFrom ; sh:name "파생 기원" ; sh:nodeKind sh:IRI ; sh:message "파생 기원(prov:wasDerivedFrom): IRI" ] .
 
-koai:DatasetShape a sh:NodeShape ;
-  sh:targetClass dcat:Dataset ;
-  sh:property [ sh:path dct:identifier ; sh:minCount 1 ; sh:maxCount 1 ] ;
-  sh:property [ sh:path dct:title ; sh:minCount 1 ; sh:datatype xsd:string ] ;
-  sh:property [ sh:path koai:dataType ; sh:name "데이터 형태" ] .
-
-koai:HyperParameterShape a sh:NodeShape ;
-  sh:targetClass koai:HyperParameter ;
-  sh:property [ sh:path koai:tunable ; sh:name "조정 가능 여부" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:boolean ] ;
-  sh:property [ sh:path koai:usedForPhase ; sh:name "사용 목적" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] .
-
-koai:MetricShape a sh:NodeShape ;
-  sh:targetClass koai:Metric ;
-  sh:property [ sh:path koai:metricName ; sh:minCount 1 ; sh:maxCount 1 ] ;
-  sh:property [ sh:path koai:preferredDirection ; sh:in ( "maximize" "minimize" ) ] ;
-  sh:property [ sh:path qudt:unit ; sh:name "지표 단위(QUDT IRI)" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:in ( <http://qudt.org/vocab/unit/PERCENT> <http://qudt.org/vocab/unit/NUM> <http://qudt.org/vocab/unit/UNITLESS> ) ; sh:message "지표 단위는 QUDT 단위 IRI여야 함(백분율=unit:PERCENT, 점수·개수=unit:NUM, 0~1 비율=unit:UNITLESS)" ] .
-
-koai:ModelDerivationShape a sh:NodeShape ;
+koai:ModelDerivationShape a sh:NodeShape ; ;
   sh:targetClass koai:ModelDerivation ;
-  sh:property [ sh:path koai:derivativeMethod ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "Finetune" "Distill" "Merge" ) ; sh:message "파생 방식은 Finetune·Distill·Merge 중 하나여야 함" ] ;
-  sh:property [ sh:path koai:derivativeModel ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] .
+  sh:property [ sh:path koai:derivativeModel ; sh:name "파생 모델" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:message "파생 모델(koai:derivativeModel): 필수 · 최대 1개 · IRI" ] ;
+  sh:property [ sh:path koai:derivativeMethod ; sh:name "파생 방식" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "Finetune" "Distill" "Merge" ) ; sh:message "파생 방식(koai:derivativeMethod): 필수 · 최대 1개 · 4.5 허용값 중 하나" ] ;
+  sh:property [ sh:path koai:derivativeDate ; sh:name "파생일" ; sh:maxCount 1 ; sh:datatype xsd:dateTime ; sh:message "파생일(koai:derivativeDate): 최대 1개 · xsd:dateTime" ] ;
+  sh:property [ sh:path koai:derivativeNote ; sh:name "파생 비고" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "파생 비고(koai:derivativeNote): 최대 1개" ] .
 
-koai:ParameterShape a sh:NodeShape ;
+koai:DatasetShape a sh:NodeShape ; ;
+  sh:targetClass dcat:Dataset ;
+  sh:property [ sh:path dct:identifier ; sh:name "식별자" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "식별자(dct:identifier): 필수 · 최대 1개" ] ;
+  sh:property [ sh:path dct:license ; sh:name "라이선스" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "라이선스(dct:license): 최대 1개" ] ;
+  sh:property [ sh:path dct:language ; sh:name "언어" ; sh:nodeKind sh:Literal ] ;
+  sh:property [ sh:path dct:title ; sh:name "제목" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "제목(dct:title): 필수 · 최대 1개" ] ;
+  sh:property [ sh:path dct:creator ; sh:name "생성자" ; sh:nodeKind sh:Literal ] ;
+  sh:property [ sh:path dct:created ; sh:name "생성일" ; sh:maxCount 1 ; sh:datatype xsd:dateTime ; sh:message "생성일(dct:created): 최대 1개 · xsd:dateTime" ] ;
+  sh:property [ sh:path dct:modified ; sh:name "수정일" ; sh:maxCount 1 ; sh:datatype xsd:dateTime ; sh:message "수정일(dct:modified): 최대 1개 · xsd:dateTime" ] ;
+  sh:property [ sh:path dcat:keyword ; sh:name "키워드" ; sh:nodeKind sh:Literal ] ;
+  sh:property [ sh:path dcat:theme ; sh:name "주제" ; sh:nodeKind sh:IRIOrLiteral ] ;
+  sh:property [ sh:path dcat:distribution ; sh:name "배포본" ; sh:nodeKind sh:IRI ; sh:message "배포본(dcat:distribution): IRI" ] ;
+  sh:property [ sh:path koai:providedByPlatform ; sh:name "제공 플랫폼" ; sh:nodeKind sh:IRI ; sh:message "제공 플랫폼(koai:providedByPlatform): IRI" ] ;
+  sh:property [ sh:path koai:private ; sh:name "비공개 여부" ; sh:maxCount 1 ; sh:datatype xsd:boolean ; sh:message "비공개 여부(koai:private): 최대 1개 · true·false" ] ;
+  sh:property [ sh:path koai:dataType ; sh:name "데이터 형태" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "데이터 형태(koai:dataType): 최대 1개" ] ;
+  sh:property [ sh:path koai:supportsTask ; sh:name "지원 태스크" ; sh:nodeKind sh:IRI ; sh:message "지원 태스크(koai:supportsTask): IRI" ] ;
+  sh:property [ sh:path koai:relatedAImodel ; sh:name "관련 AI 모델" ; sh:nodeKind sh:IRI ; sh:message "관련 AI 모델(koai:relatedAImodel): IRI" ] ;
+  sh:property [ sh:path koai:datasetVersion ; sh:name "데이터세트 버전" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "데이터세트 버전(koai:datasetVersion): 필수 · 최대 1개" ] ;
+  sh:property [ sh:path koai:rowCount ; sh:name "행 수" ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:message "행 수(koai:rowCount): 최대 1개 · 0 이상의 정수" ] ;
+  sh:property [ sh:path koai:columnCount ; sh:name "컬럼 수" ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:message "컬럼 수(koai:columnCount): 최대 1개 · 0 이상의 정수" ] ;
+  sh:property [ sh:path koai:datasetSize ; sh:name "데이터세트 크기" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "데이터세트 크기(koai:datasetSize): 최대 1개" ] ;
+  sh:property [ sh:path dct:isPartOf ; sh:name "소속 시리즈" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:message "소속 시리즈(dct:isPartOf): 최대 1개 · IRI" ] ;
+  sh:property [ sh:path dcat:previousVersion ; sh:name "이전 버전" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:message "이전 버전(dcat:previousVersion): 최대 1개 · IRI" ] ;
+  sh:property [ sh:path koai:nextVersion ; sh:name "다음 버전" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:message "다음 버전(koai:nextVersion): 최대 1개 · IRI" ] ;
+  sh:property [ sh:path koai:isSplitOf ; sh:name "상위 데이터세트" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:message "상위 데이터세트(koai:isSplitOf): 최대 1개 · IRI" ] ;
+  sh:property [ sh:path dct:accessRights ; sh:name "접근 권리" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "접근 권리(dct:accessRights): 최대 1개" ] .
+
+koai:TrainingSetShape a sh:NodeShape ; ;
+  sh:targetClass koai:TrainingSet ;
+  sh:property [ sh:path dct:identifier ; sh:name "식별자" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "식별자(dct:identifier): 필수 · 최대 1개" ] ;
+  sh:property [ sh:path dct:license ; sh:name "라이선스" ; sh:maxCount 1 ; sh:message "라이선스(dct:license): 최대 1개" ] ;
+  sh:property [ sh:path dct:language ; sh:name "언어" ; sh:nodeKind sh:Literal ] ;
+  sh:property [ sh:path dct:title ; sh:name "제목" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "제목(dct:title): 필수 · 최대 1개" ] ;
+  sh:property [ sh:path dct:creator ; sh:name "생성자" ; sh:nodeKind sh:Literal ] ;
+  sh:property [ sh:path dct:created ; sh:name "생성일" ; sh:maxCount 1 ; sh:datatype xsd:dateTime ; sh:message "생성일(dct:created): 최대 1개 · xsd:dateTime" ] ;
+  sh:property [ sh:path dct:modified ; sh:name "수정일" ; sh:maxCount 1 ; sh:datatype xsd:dateTime ; sh:message "수정일(dct:modified): 최대 1개 · xsd:dateTime" ] ;
+  sh:property [ sh:path dcat:keyword ; sh:name "키워드" ; sh:nodeKind sh:Literal ] ;
+  sh:property [ sh:path dcat:theme ; sh:name "주제" ; sh:nodeKind sh:IRIOrLiteral ] ;
+  sh:property [ sh:path dcat:distribution ; sh:name "배포본" ; sh:nodeKind sh:IRI ; sh:message "배포본(dcat:distribution): IRI" ] ;
+  sh:property [ sh:path koai:providedByPlatform ; sh:name "제공 플랫폼" ; sh:nodeKind sh:IRI ; sh:message "제공 플랫폼(koai:providedByPlatform): IRI" ] ;
+  sh:property [ sh:path koai:private ; sh:name "비공개 여부" ; sh:maxCount 1 ; sh:datatype xsd:boolean ; sh:message "비공개 여부(koai:private): 최대 1개 · true·false" ] ;
+  sh:property [ sh:path koai:dataType ; sh:name "데이터 형태" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "데이터 형태(koai:dataType): 최대 1개" ] ;
+  sh:property [ sh:path koai:supportsTask ; sh:name "지원 태스크" ; sh:nodeKind sh:IRI ; sh:message "지원 태스크(koai:supportsTask): IRI" ] ;
+  sh:property [ sh:path koai:relatedAImodel ; sh:name "관련 AI 모델" ; sh:nodeKind sh:IRI ; sh:message "관련 AI 모델(koai:relatedAImodel): IRI" ] ;
+  sh:property [ sh:path koai:datasetVersion ; sh:name "데이터세트 버전" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "데이터세트 버전(koai:datasetVersion): 필수 · 최대 1개" ] ;
+  sh:property [ sh:path koai:rowCount ; sh:name "행 수" ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:message "행 수(koai:rowCount): 최대 1개 · 0 이상의 정수" ] ;
+  sh:property [ sh:path koai:columnCount ; sh:name "컬럼 수" ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:message "컬럼 수(koai:columnCount): 최대 1개 · 0 이상의 정수" ] ;
+  sh:property [ sh:path koai:datasetSize ; sh:name "데이터세트 크기" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "데이터세트 크기(koai:datasetSize): 최대 1개" ] ;
+  sh:property [ sh:path dct:isPartOf ; sh:name "소속 시리즈" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:message "소속 시리즈(dct:isPartOf): 최대 1개 · IRI" ] ;
+  sh:property [ sh:path dcat:previousVersion ; sh:name "이전 버전" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:message "이전 버전(dcat:previousVersion): 최대 1개 · IRI" ] ;
+  sh:property [ sh:path koai:nextVersion ; sh:name "다음 버전" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:message "다음 버전(koai:nextVersion): 최대 1개 · IRI" ] ;
+  sh:property [ sh:path koai:isSplitOf ; sh:name "상위 데이터세트" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:message "상위 데이터세트(koai:isSplitOf): 최대 1개 · IRI" ] ;
+  sh:property [ sh:path dct:accessRights ; sh:name "접근 권리" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "접근 권리(dct:accessRights): 최대 1개" ] .
+
+koai:ValidationSetShape a sh:NodeShape ; ;
+  sh:targetClass koai:ValidationSet ;
+  sh:property [ sh:path dct:identifier ; sh:name "식별자" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "식별자(dct:identifier): 필수 · 최대 1개" ] ;
+  sh:property [ sh:path dct:license ; sh:name "라이선스" ; sh:maxCount 1 ; sh:message "라이선스(dct:license): 최대 1개" ] ;
+  sh:property [ sh:path dct:language ; sh:name "언어" ; sh:nodeKind sh:Literal ] ;
+  sh:property [ sh:path dct:title ; sh:name "제목" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "제목(dct:title): 필수 · 최대 1개" ] ;
+  sh:property [ sh:path dct:creator ; sh:name "생성자" ; sh:nodeKind sh:Literal ] ;
+  sh:property [ sh:path dct:created ; sh:name "생성일" ; sh:maxCount 1 ; sh:datatype xsd:dateTime ; sh:message "생성일(dct:created): 최대 1개 · xsd:dateTime" ] ;
+  sh:property [ sh:path dct:modified ; sh:name "수정일" ; sh:maxCount 1 ; sh:datatype xsd:dateTime ; sh:message "수정일(dct:modified): 최대 1개 · xsd:dateTime" ] ;
+  sh:property [ sh:path dcat:keyword ; sh:name "키워드" ; sh:nodeKind sh:Literal ] ;
+  sh:property [ sh:path dcat:theme ; sh:name "주제" ; sh:nodeKind sh:IRIOrLiteral ] ;
+  sh:property [ sh:path dcat:distribution ; sh:name "배포본" ; sh:nodeKind sh:IRI ; sh:message "배포본(dcat:distribution): IRI" ] ;
+  sh:property [ sh:path koai:providedByPlatform ; sh:name "제공 플랫폼" ; sh:nodeKind sh:IRI ; sh:message "제공 플랫폼(koai:providedByPlatform): IRI" ] ;
+  sh:property [ sh:path koai:private ; sh:name "비공개 여부" ; sh:maxCount 1 ; sh:datatype xsd:boolean ; sh:message "비공개 여부(koai:private): 최대 1개 · true·false" ] ;
+  sh:property [ sh:path koai:dataType ; sh:name "데이터 형태" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "데이터 형태(koai:dataType): 최대 1개" ] ;
+  sh:property [ sh:path koai:supportsTask ; sh:name "지원 태스크" ; sh:nodeKind sh:IRI ; sh:message "지원 태스크(koai:supportsTask): IRI" ] ;
+  sh:property [ sh:path koai:relatedAImodel ; sh:name "관련 AI 모델" ; sh:nodeKind sh:IRI ; sh:message "관련 AI 모델(koai:relatedAImodel): IRI" ] ;
+  sh:property [ sh:path koai:datasetVersion ; sh:name "데이터세트 버전" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "데이터세트 버전(koai:datasetVersion): 필수 · 최대 1개" ] ;
+  sh:property [ sh:path koai:rowCount ; sh:name "행 수" ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:message "행 수(koai:rowCount): 최대 1개 · 0 이상의 정수" ] ;
+  sh:property [ sh:path koai:columnCount ; sh:name "컬럼 수" ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:message "컬럼 수(koai:columnCount): 최대 1개 · 0 이상의 정수" ] ;
+  sh:property [ sh:path koai:datasetSize ; sh:name "데이터세트 크기" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "데이터세트 크기(koai:datasetSize): 최대 1개" ] ;
+  sh:property [ sh:path dct:isPartOf ; sh:name "소속 시리즈" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:message "소속 시리즈(dct:isPartOf): 최대 1개 · IRI" ] ;
+  sh:property [ sh:path dcat:previousVersion ; sh:name "이전 버전" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:message "이전 버전(dcat:previousVersion): 최대 1개 · IRI" ] ;
+  sh:property [ sh:path koai:nextVersion ; sh:name "다음 버전" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:message "다음 버전(koai:nextVersion): 최대 1개 · IRI" ] ;
+  sh:property [ sh:path koai:isSplitOf ; sh:name "상위 데이터세트" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:message "상위 데이터세트(koai:isSplitOf): 최대 1개 · IRI" ] ;
+  sh:property [ sh:path dct:accessRights ; sh:name "접근 권리" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "접근 권리(dct:accessRights): 최대 1개" ] .
+
+koai:TestSetShape a sh:NodeShape ; ;
+  sh:targetClass koai:TestSet ;
+  sh:property [ sh:path dct:identifier ; sh:name "식별자" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "식별자(dct:identifier): 필수 · 최대 1개" ] ;
+  sh:property [ sh:path dct:license ; sh:name "라이선스" ; sh:maxCount 1 ; sh:message "라이선스(dct:license): 최대 1개" ] ;
+  sh:property [ sh:path dct:language ; sh:name "언어" ; sh:nodeKind sh:Literal ] ;
+  sh:property [ sh:path dct:title ; sh:name "제목" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "제목(dct:title): 필수 · 최대 1개" ] ;
+  sh:property [ sh:path dct:creator ; sh:name "생성자" ; sh:nodeKind sh:Literal ] ;
+  sh:property [ sh:path dct:created ; sh:name "생성일" ; sh:maxCount 1 ; sh:datatype xsd:dateTime ; sh:message "생성일(dct:created): 최대 1개 · xsd:dateTime" ] ;
+  sh:property [ sh:path dct:modified ; sh:name "수정일" ; sh:maxCount 1 ; sh:datatype xsd:dateTime ; sh:message "수정일(dct:modified): 최대 1개 · xsd:dateTime" ] ;
+  sh:property [ sh:path dcat:keyword ; sh:name "키워드" ; sh:nodeKind sh:Literal ] ;
+  sh:property [ sh:path dcat:theme ; sh:name "주제" ; sh:nodeKind sh:IRIOrLiteral ] ;
+  sh:property [ sh:path dcat:distribution ; sh:name "배포본" ; sh:nodeKind sh:IRI ; sh:message "배포본(dcat:distribution): IRI" ] ;
+  sh:property [ sh:path koai:providedByPlatform ; sh:name "제공 플랫폼" ; sh:nodeKind sh:IRI ; sh:message "제공 플랫폼(koai:providedByPlatform): IRI" ] ;
+  sh:property [ sh:path koai:private ; sh:name "비공개 여부" ; sh:maxCount 1 ; sh:datatype xsd:boolean ; sh:message "비공개 여부(koai:private): 최대 1개 · true·false" ] ;
+  sh:property [ sh:path koai:dataType ; sh:name "데이터 형태" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "데이터 형태(koai:dataType): 최대 1개" ] ;
+  sh:property [ sh:path koai:supportsTask ; sh:name "지원 태스크" ; sh:nodeKind sh:IRI ; sh:message "지원 태스크(koai:supportsTask): IRI" ] ;
+  sh:property [ sh:path koai:relatedAImodel ; sh:name "관련 AI 모델" ; sh:nodeKind sh:IRI ; sh:message "관련 AI 모델(koai:relatedAImodel): IRI" ] ;
+  sh:property [ sh:path koai:datasetVersion ; sh:name "데이터세트 버전" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "데이터세트 버전(koai:datasetVersion): 필수 · 최대 1개" ] ;
+  sh:property [ sh:path koai:rowCount ; sh:name "행 수" ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:message "행 수(koai:rowCount): 최대 1개 · 0 이상의 정수" ] ;
+  sh:property [ sh:path koai:columnCount ; sh:name "컬럼 수" ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:message "컬럼 수(koai:columnCount): 최대 1개 · 0 이상의 정수" ] ;
+  sh:property [ sh:path koai:datasetSize ; sh:name "데이터세트 크기" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "데이터세트 크기(koai:datasetSize): 최대 1개" ] ;
+  sh:property [ sh:path dct:isPartOf ; sh:name "소속 시리즈" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:message "소속 시리즈(dct:isPartOf): 최대 1개 · IRI" ] ;
+  sh:property [ sh:path dcat:previousVersion ; sh:name "이전 버전" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:message "이전 버전(dcat:previousVersion): 최대 1개 · IRI" ] ;
+  sh:property [ sh:path koai:nextVersion ; sh:name "다음 버전" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:message "다음 버전(koai:nextVersion): 최대 1개 · IRI" ] ;
+  sh:property [ sh:path koai:isSplitOf ; sh:name "상위 데이터세트" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:message "상위 데이터세트(koai:isSplitOf): 최대 1개 · IRI" ] ;
+  sh:property [ sh:path dct:accessRights ; sh:name "접근 권리" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "접근 권리(dct:accessRights): 최대 1개" ] .
+
+koai:TaskShape a sh:NodeShape ; ;
+  sh:targetClass koai:Task ;
+  sh:property [ sh:path dct:description ; sh:name "설명" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "설명(dct:description): 최대 1개" ] ;
+  sh:property [ sh:path koai:taskIdentifier ; sh:name "태스크 식별자" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "태스크 식별자(koai:taskIdentifier): 필수 · 최대 1개" ] ;
+  sh:property [ sh:path koai:taskName ; sh:name "태스크 이름" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "태스크 이름(koai:taskName): 필수 · 최대 1개" ] ;
+  sh:property [ sh:path koai:taskCategory ; sh:name "태스크 분류" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:message "태스크 분류(koai:taskCategory): 최대 1개 · IRI" ] ;
+  sh:property [ sh:path koai:inputFormat ; sh:name "입력 형식" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "입력 형식(koai:inputFormat): 최대 1개" ] ;
+  sh:property [ sh:path koai:outputFormat ; sh:name "출력 형식" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "출력 형식(koai:outputFormat): 최대 1개" ] ;
+  sh:property [ sh:path koai:hasEvaluationMetric ; sh:name "평가지표" ; sh:nodeKind sh:IRI ; sh:message "평가지표(koai:hasEvaluationMetric): IRI" ] .
+
+koai:ParameterShape a sh:NodeShape ; ;
   sh:targetClass koai:Parameter ;
-  sh:property [ sh:path koai:parameterName ; sh:name "파라미터 이름" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
-  sh:property [ sh:path koai:parameterType ; sh:name "값의 타입" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
-  sh:property [ sh:path koai:parameterValue ; sh:name "파라미터 값" ; sh:minCount 1 ; sh:maxCount 1 ] ;
-  sh:property [ sh:path qudt:ucumCode ; sh:name "파라미터 단위(UCUM 코드)" ; sh:maxCount 1 ; sh:datatype qudt:UCUMcs ] ;
-  sh:property [ sh:path qudt:unit ; sh:name "파라미터 단위(QUDT IRI)" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:in ( <http://qudt.org/vocab/unit/PERCENT> <http://qudt.org/vocab/unit/SEC> <http://qudt.org/vocab/unit/NUM> <http://qudt.org/vocab/unit/UNITLESS> ) ; sh:message "파라미터 단위는 QUDT 단위 IRI여야 함('%'=unit:PERCENT, 'sec'=unit:SEC, 'tokens'=unit:NUM+UCUM 주석 {tokens})" ] .
+  sh:property [ sh:path dct:description ; sh:name "설명" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "설명(dct:description): 최대 1개" ] ;
+  sh:property [ sh:path koai:parameterName ; sh:name "파라미터 이름" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "파라미터 이름(koai:parameterName): 필수 · 최대 1개" ] ;
+  sh:property [ sh:path koai:parameterValue ; sh:name "파라미터 값" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "파라미터 값(koai:parameterValue): 필수 · 최대 1개" ] ;
+  sh:property [ sh:path koai:parameterType ; sh:name "파라미터 값 타입" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "파라미터 값 타입(koai:parameterType): 필수 · 최대 1개" ] ;
+  sh:property [ sh:path qudt:unit ; sh:name "파라미터 단위" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:pattern "^http://qudt\\.org/vocab/unit/" ; sh:message "파라미터 단위(qudt:unit): 최대 1개 · QUDT 단위 IRI" ] ;
+  sh:property [ sh:path qudt:ucumCode ; sh:name "파라미터 단위 코드" ; sh:maxCount 1 ; sh:datatype qudt:UCUMcs ; sh:message "파라미터 단위 코드(qudt:ucumCode): 최대 1개 · UCUM 코드(qudt:UCUMcs)" ] .
+
+koai:HyperParameterShape a sh:NodeShape ; ;
+  sh:targetClass koai:HyperParameter ;
+  sh:property [ sh:path dct:description ; sh:name "설명" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "설명(dct:description): 최대 1개" ] ;
+  sh:property [ sh:path koai:parameterName ; sh:name "파라미터 이름" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "파라미터 이름(koai:parameterName): 필수 · 최대 1개" ] ;
+  sh:property [ sh:path koai:parameterValue ; sh:name "파라미터 값" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "파라미터 값(koai:parameterValue): 필수 · 최대 1개" ] ;
+  sh:property [ sh:path koai:parameterType ; sh:name "파라미터 값 타입" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "파라미터 값 타입(koai:parameterType): 필수 · 최대 1개" ] ;
+  sh:property [ sh:path qudt:unit ; sh:name "파라미터 단위" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:pattern "^http://qudt\\.org/vocab/unit/" ; sh:message "파라미터 단위(qudt:unit): 최대 1개 · QUDT 단위 IRI" ] ;
+  sh:property [ sh:path qudt:ucumCode ; sh:name "파라미터 단위 코드" ; sh:maxCount 1 ; sh:datatype qudt:UCUMcs ; sh:message "파라미터 단위 코드(qudt:ucumCode): 최대 1개 · UCUM 코드(qudt:UCUMcs)" ] ;
+  sh:property [ sh:path koai:usedForPhase ; sh:name "사용 단계" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "사용 단계(koai:usedForPhase): 필수 · 최대 1개" ] ;
+  sh:property [ sh:path koai:tunable ; sh:name "조정 가능 여부" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:boolean ; sh:message "조정 가능 여부(koai:tunable): 필수 · 최대 1개 · true·false" ] ;
+  sh:property [ sh:path koai:defaultValue ; sh:name "프레임워크 기본값" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "프레임워크 기본값(koai:defaultValue): 최대 1개" ] ;
+  sh:property [ sh:path koai:recommendedRange ; sh:name "권장 범위" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "권장 범위(koai:recommendedRange): 최대 1개" ] .
+
+koai:MetricShape a sh:NodeShape ; ;
+  sh:targetClass koai:Metric ;
+  sh:property [ sh:path koai:metricName ; sh:name "지표 이름" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "지표 이름(koai:metricName): 필수 · 최대 1개" ] ;
+  sh:property [ sh:path dct:description ; sh:name "지표 설명" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "지표 설명(dct:description): 최대 1개" ] ;
+  sh:property [ sh:path koai:metricType ; sh:name "지표 유형" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "지표 유형(koai:metricType): 필수 · 최대 1개" ] ;
+  sh:property [ sh:path koai:preferredDirection ; sh:name "선호 방향" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "maximize" "minimize" ) ; sh:message "선호 방향(koai:preferredDirection): 필수 · 최대 1개 · 4.5 허용값 중 하나" ] ;
+  sh:property [ sh:path koai:hasFormula ; sh:name "산식" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "산식(koai:hasFormula): 최대 1개" ] ;
+  sh:property [ sh:path koai:usedInTask ; sh:name "사용 태스크" ; sh:nodeKind sh:IRI ; sh:message "사용 태스크(koai:usedInTask): IRI" ] ;
+  sh:property [ sh:path koai:referenceURL ; sh:name "참조 링크" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:message "참조 링크(koai:referenceURL): 최대 1개 · IRI" ] ;
+  sh:property [ sh:path qudt:unit ; sh:name "지표 단위" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:pattern "^http://qudt\\.org/vocab/unit/" ; sh:message "지표 단위(qudt:unit): 최대 1개 · QUDT 단위 IRI" ] ;
+  sh:property [ sh:path qudt:ucumCode ; sh:name "지표 단위 코드" ; sh:maxCount 1 ; sh:datatype qudt:UCUMcs ; sh:message "지표 단위 코드(qudt:ucumCode): 최대 1개 · UCUM 코드(qudt:UCUMcs)" ] .
+
+koai:DocumentShape a sh:NodeShape ; ;
+  sh:targetClass koai:Document ;
+  sh:property [ sh:path dct:license ; sh:name "라이선스" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "라이선스(dct:license): 필수 · 최대 1개" ] ;
+  sh:property [ sh:path koai:intendedUse ; sh:name "사용 목적" ; sh:nodeKind sh:Literal ] ;
+  sh:property [ sh:path dcat:keyword ; sh:name "키워드" ; sh:nodeKind sh:Literal ] ;
+  sh:property [ sh:path dct:title ; sh:name "문서 제목" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "문서 제목(dct:title): 필수 · 최대 1개" ] ;
+  sh:property [ sh:path dct:abstract ; sh:name "문서 요약" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "문서 요약(dct:abstract): 최대 1개" ] ;
+  sh:property [ sh:path dct:format ; sh:name "문서 형식" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "문서 형식(dct:format): 필수 · 최대 1개" ] ;
+  sh:property [ sh:path dct:language ; sh:name "문서 언어" ; sh:minCount 1 ; sh:nodeKind sh:Literal ; sh:message "문서 언어(dct:language): 필수" ] ;
+  sh:property [ sh:path dcat:version ; sh:name "문서 버전" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "문서 버전(dcat:version): 최대 1개" ] ;
+  sh:property [ sh:path dct:created ; sh:name "문서 생성일" ; sh:maxCount 1 ; sh:datatype xsd:dateTime ; sh:message "문서 생성일(dct:created): 최대 1개 · xsd:dateTime" ] ;
+  sh:property [ sh:path dct:modified ; sh:name "문서 수정일" ; sh:maxCount 1 ; sh:datatype xsd:dateTime ; sh:message "문서 수정일(dct:modified): 최대 1개 · xsd:dateTime" ] ;
+  sh:property [ sh:path dct:contributor ; sh:name "문서 작성자" ; sh:nodeKind sh:Literal ] ;
+  sh:property [ sh:path schema:url ; sh:name "문서 URL" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:message "문서 URL(schema:url): 필수 · 최대 1개 · IRI" ] ;
+  sh:property [ sh:path koai:ethicalNote ; sh:name "윤리 고려 비고" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "윤리 고려 비고(koai:ethicalNote): 최대 1개" ] ;
+  sh:property [ sh:path dct:bibliographicCitation ; sh:name "인용 형식" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "인용 형식(dct:bibliographicCitation): 최대 1개" ] .
+
+koai:EthicalConsiderationShape a sh:NodeShape ; ;
+  sh:targetClass koai:EthicalConsideration ;
+  sh:property [ sh:path koai:riskOfMisuse ; sh:name "오용 위험" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "오용 위험(koai:riskOfMisuse): 필수 · 최대 1개" ] ;
+  sh:property [ sh:path koai:biasAndFairness ; sh:name "편향/공정성" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "편향/공정성(koai:biasAndFairness): 최대 1개" ] ;
+  sh:property [ sh:path koai:intendedUseLimitation ; sh:name "사용 제한 목적" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "사용 제한 목적(koai:intendedUseLimitation): 최대 1개" ] ;
+  sh:property [ sh:path koai:humanInLoopRequired ; sh:name "사람 개입 필요 여부" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:boolean ; sh:message "사람 개입 필요 여부(koai:humanInLoopRequired): 필수 · 최대 1개 · true·false" ] .
+
+koai:UsageShape a sh:NodeShape ; ;
+  sh:targetClass koai:Usage ;
+  sh:property [ sh:path koai:usageExample ; sh:name "사용 예제" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "사용 예제(koai:usageExample): 필수 · 최대 1개" ] ;
+  sh:property [ sh:path koai:applicationDomain ; sh:name "적용 도메인" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "적용 도메인(koai:applicationDomain): 필수 · 최대 1개" ] ;
+  sh:property [ sh:path koai:apiEndpoint ; sh:name "API 주소" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:message "API 주소(koai:apiEndpoint): 최대 1개 · IRI" ] ;
+  sh:property [ sh:path koai:tutorialLink ; sh:name "튜토리얼 링크" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:message "튜토리얼 링크(koai:tutorialLink): 최대 1개 · IRI" ] .
+
+koai:ModelProcessShape a sh:NodeShape ; ;
+  sh:targetClass koai:ModelProcess ;
+  sh:property [ sh:path koai:hasEvaluationMetric ; sh:name "평가지표" ; sh:nodeKind sh:IRI ; sh:message "평가지표(koai:hasEvaluationMetric): IRI" ] ;
+  sh:property [ sh:path koai:trainingData ; sh:name "학습 데이터" ; sh:minCount 1 ; sh:nodeKind sh:IRI ; sh:message "학습 데이터(koai:trainingData): 필수 · IRI" ] ;
+  sh:property [ sh:path koai:validationData ; sh:name "검증 데이터" ; sh:nodeKind sh:IRI ; sh:message "검증 데이터(koai:validationData): IRI" ] ;
+  sh:property [ sh:path koai:evaluationData ; sh:name "평가 데이터" ; sh:nodeKind sh:IRI ; sh:message "평가 데이터(koai:evaluationData): IRI" ] ;
+  sh:property [ sh:path koai:hasHyperParameter ; sh:name "초매개변수" ; sh:minCount 1 ; sh:nodeKind sh:IRI ; sh:message "초매개변수(koai:hasHyperParameter): 필수 · IRI" ] ;
+  sh:property [ sh:path koai:trainedWithComputeResource ; sh:name "컴퓨팅 자원" ; sh:minCount 1 ; sh:nodeKind sh:IRI ; sh:message "컴퓨팅 자원(koai:trainedWithComputeResource): 필수 · IRI" ] ;
+  sh:property [ sh:path koai:usedFramework ; sh:name "사용 프레임워크" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "사용 프레임워크(koai:usedFramework): 필수 · 최대 1개" ] ;
+  sh:property [ sh:path prov:startedAtTime ; sh:name "학습 시작일" ; sh:maxCount 1 ; sh:datatype xsd:dateTime ; sh:message "학습 시작일(prov:startedAtTime): 최대 1개 · xsd:dateTime" ] ;
+  sh:property [ sh:path prov:endedAtTime ; sh:name "학습 종료일" ; sh:maxCount 1 ; sh:datatype xsd:dateTime ; sh:message "학습 종료일(prov:endedAtTime): 최대 1개 · xsd:dateTime" ] ;
+  sh:property [ sh:path dct:description ; sh:name "학습 설명" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "학습 설명(dct:description): 최대 1개" ] .
+
+koai:TrainingProcessShape a sh:NodeShape ; ;
+  sh:targetClass koai:TrainingProcess ;
+  sh:property [ sh:path koai:trainingData ; sh:name "학습 데이터" ; sh:minCount 1 ; sh:nodeKind sh:IRI ; sh:message "학습 데이터(koai:trainingData): 필수 · IRI" ] ;
+  sh:property [ sh:path koai:hasHyperParameter ; sh:name "초매개변수" ; sh:nodeKind sh:IRI ; sh:message "초매개변수(koai:hasHyperParameter): IRI" ] ;
+  sh:property [ sh:path koai:trainedWithComputeResource ; sh:name "컴퓨팅 자원" ; sh:nodeKind sh:IRI ; sh:message "컴퓨팅 자원(koai:trainedWithComputeResource): IRI" ] ;
+  sh:property [ sh:path koai:usedFramework ; sh:name "사용 프레임워크" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "사용 프레임워크(koai:usedFramework): 최대 1개" ] ;
+  sh:property [ sh:path prov:startedAtTime ; sh:name "학습 시작일" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ; sh:message "학습 시작일(prov:startedAtTime): 필수 · 최대 1개 · xsd:dateTime" ] ;
+  sh:property [ sh:path prov:endedAtTime ; sh:name "학습 종료일" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ; sh:message "학습 종료일(prov:endedAtTime): 필수 · 최대 1개 · xsd:dateTime" ] ;
+  sh:property [ sh:path dct:description ; sh:name "학습 설명" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "학습 설명(dct:description): 최대 1개" ] .
+
+koai:ValidationProcessShape a sh:NodeShape ; ;
+  sh:targetClass koai:ValidationProcess ;
+  sh:property [ sh:path koai:validationData ; sh:name "검증 데이터" ; sh:minCount 1 ; sh:nodeKind sh:IRI ; sh:message "검증 데이터(koai:validationData): 필수 · IRI" ] ;
+  sh:property [ sh:path koai:hasHyperParameter ; sh:name "초매개변수" ; sh:nodeKind sh:IRI ; sh:message "초매개변수(koai:hasHyperParameter): IRI" ] ;
+  sh:property [ sh:path prov:startedAtTime ; sh:name "검증 시작일" ; sh:maxCount 1 ; sh:datatype xsd:dateTime ; sh:message "검증 시작일(prov:startedAtTime): 최대 1개 · xsd:dateTime" ] ;
+  sh:property [ sh:path prov:endedAtTime ; sh:name "검증 종료일" ; sh:maxCount 1 ; sh:datatype xsd:dateTime ; sh:message "검증 종료일(prov:endedAtTime): 최대 1개 · xsd:dateTime" ] ;
+  sh:property [ sh:path dct:description ; sh:name "검증 설명" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "검증 설명(dct:description): 최대 1개" ] .
+
+koai:EvaluationProcessShape a sh:NodeShape ; ;
+  sh:targetClass koai:EvaluationProcess ;
+  sh:property [ sh:path koai:hasEvaluationMetric ; sh:name "평가지표" ; sh:minCount 1 ; sh:nodeKind sh:IRI ; sh:message "평가지표(koai:hasEvaluationMetric): 필수 · IRI" ] ;
+  sh:property [ sh:path koai:evaluationData ; sh:name "평가 데이터" ; sh:minCount 1 ; sh:nodeKind sh:IRI ; sh:message "평가 데이터(koai:evaluationData): 필수 · IRI" ] ;
+  sh:property [ sh:path prov:startedAtTime ; sh:name "평가 시작일" ; sh:maxCount 1 ; sh:datatype xsd:dateTime ; sh:message "평가 시작일(prov:startedAtTime): 최대 1개 · xsd:dateTime" ] ;
+  sh:property [ sh:path prov:endedAtTime ; sh:name "평가 종료일" ; sh:maxCount 1 ; sh:datatype xsd:dateTime ; sh:message "평가 종료일(prov:endedAtTime): 최대 1개 · xsd:dateTime" ] ;
+  sh:property [ sh:path dct:description ; sh:name "평가 설명" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "평가 설명(dct:description): 최대 1개" ] .
+
+koai:AccessServiceShape a sh:NodeShape ; ;
+  sh:targetClass koai:AccessService ;
+  sh:property [ sh:path koai:isPrivate ; sh:name "비공개 여부" ; sh:maxCount 1 ; sh:datatype xsd:boolean ; sh:message "비공개 여부(koai:isPrivate): 최대 1개 · true·false" ] ;
+  sh:property [ sh:path koai:isGated ; sh:name "접근 제한 여부" ; sh:maxCount 1 ; sh:datatype xsd:boolean ; sh:message "접근 제한 여부(koai:isGated): 최대 1개 · true·false" ] ;
+  sh:property [ sh:path koai:isDisabled ; sh:name "비활성화 여부" ; sh:maxCount 1 ; sh:datatype xsd:boolean ; sh:message "비활성화 여부(koai:isDisabled): 최대 1개 · true·false" ] .
+
+koai:ModelFileShape a sh:NodeShape ; ;
+  sh:targetClass koai:ModelFile ;
+  sh:property [ sh:path koai:fileName ; sh:name "파일 이름" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:message "파일 이름(koai:fileName): 필수 · 최대 1개 · 문자열" ] ;
+  sh:property [ sh:path koai:fileSize ; sh:name "파일 크기" ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:message "파일 크기(koai:fileSize): 최대 1개 · 0 이상의 정수" ] ;
+  sh:property [ sh:path koai:blobId ; sh:name "블롭 ID" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:message "블롭 ID(koai:blobId): 최대 1개 · 문자열" ] ;
+  sh:property [ sh:path dcat:downloadURL ; sh:name "다운로드 URL" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:message "다운로드 URL(dcat:downloadURL): 최대 1개 · IRI" ] .
+
+koai:ModelCardShape a sh:NodeShape ; ;
+  sh:targetClass koai:ModelCard ;
+  sh:property [ sh:path koai:modelSummary ; sh:name "모델 요약" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "모델 요약(koai:modelSummary): 최대 1개" ] ;
+  sh:property [ sh:path koai:trainingDataDetails ; sh:name "학습 데이터 상세" ; sh:nodeKind sh:IRIOrLiteral ] ;
+  sh:property [ sh:path koai:evaluationResults ; sh:name "평가 결과" ; sh:nodeKind sh:IRI ; sh:message "평가 결과(koai:evaluationResults): IRI" ] ;
+  sh:property [ sh:path koai:ethicalConsiderations ; sh:name "윤리적 고려사항" ; sh:minCount 1 ; sh:nodeKind sh:IRI ; sh:message "윤리적 고려사항(koai:ethicalConsiderations): 필수 · IRI" ] ;
+  sh:property [ sh:path koai:howToUse ; sh:name "사용법" ; sh:maxCount 1 ; sh:nodeKind sh:IRIOrLiteral ; sh:message "사용법(koai:howToUse): 최대 1개" ] .
+
+koai:ConfigurationShape a sh:NodeShape ; ;
+  sh:targetClass koai:Configuration ;
+  sh:property [ sh:path koai:modelType ; sh:name "모델 유형" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "모델 유형(koai:modelType): 필수 · 최대 1개" ] ;
+  sh:property [ sh:path koai:architectures ; sh:name "아키텍처 클래스" ; sh:nodeKind sh:Literal ] ;
+  sh:property [ sh:path koai:vocabSize ; sh:name "어휘 크기" ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:message "어휘 크기(koai:vocabSize): 최대 1개 · 0 이상의 정수" ] ;
+  sh:property [ sh:path koai:hiddenSize ; sh:name "히든 크기" ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:message "히든 크기(koai:hiddenSize): 최대 1개 · 0 이상의 정수" ] ;
+  sh:property [ sh:path koai:numHiddenLayers ; sh:name "레이어 수" ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:message "레이어 수(koai:numHiddenLayers): 최대 1개 · 0 이상의 정수" ] ;
+  sh:property [ sh:path koai:numAttentionHeads ; sh:name "어텐션 헤드 수" ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:message "어텐션 헤드 수(koai:numAttentionHeads): 최대 1개 · 0 이상의 정수" ] ;
+  sh:property [ sh:path koai:tokenizerConfig ; sh:name "토크나이저 설정" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "토크나이저 설정(koai:tokenizerConfig): 최대 1개" ] .

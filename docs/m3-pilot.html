@@ -112,17 +112,17 @@
 <tr><td class="rh">⑤ 운영 시맨틱</td><td><span class="g na">N/A</span></td><td><span class="g na">N/A</span></td><td><span class="g na">N/A</span></td><td><span class="g na">N/A</span></td><td><span class="g up">1 → 2</span></td></tr>
 <tr><td class="rh">⑥ 품질 측도</td><td><span class="g up">1 → 2</span></td><td><span class="g zero">0 → 0</span></td><td><span class="g zero">0 → 0</span></td><td><span class="g zero">0 → 0</span></td><td><span class="g up">1 → 2</span></td></tr>
 <tr><td class="rh">⑦ 접근/사용 제약</td><td><span class="g zero">0 → 0</span></td><td><span class="g up">1 → 2</span></td><td><span class="g zero">0 → 0</span></td><td><span class="g zero">0 → 0</span></td><td><span class="g keep2">2 → 2</span></td></tr>
-<tr><td class="rh">요소 수 (객체 포함)</td><td>21</td><td>26</td><td>29</td><td>27</td><td>50</td></tr>
-<tr><td class="rh">외부 어휘 IRI 매핑 / 자체 정의</td><td>11 / 10</td><td>26 / 0</td><td>8 / 21</td><td>15 / 12</td><td>17 / 34</td></tr>
-<tr><td class="rh">선언한 외부 어휘</td><td>7</td><td>11</td><td>9</td><td>11</td><td>13</td></tr>
-<tr><td class="rh">인용 표준 등재</td><td>9건</td><td>12건</td><td>10건</td><td>12건</td><td>15건</td></tr>
+<tr><td class="rh">요소 수 (객체 포함)</td><td>47</td><td>47</td><td>35</td><td>32</td><td>163</td></tr>
+<tr><td class="rh">외부 어휘 IRI 매핑 / 자체 정의</td><td>19 / 28</td><td>34 / 13</td><td>6 / 29</td><td>9 / 23</td><td>47 / 116</td></tr>
+<tr><td class="rh">선언한 외부 어휘</td><td>7</td><td>11</td><td>9</td><td>9</td><td>13</td></tr>
+<tr><td class="rh">인용 표준 등재</td><td>12건</td><td>13건</td><td>11건</td><td>11건</td><td>16건</td></tr>
 <tr><td class="rh">기계가독 부속서</td><td class="wrap-ok"><strong>3</strong><br>@context · SHACL · DQV</td><td class="wrap-ok"><strong>4</strong><br>@context · SHACL · PROV-O · ODRL</td><td class="wrap-ok"><strong>3</strong><br>@context · SHACL · PROV-O</td><td class="wrap-ok"><strong>4</strong><br>@context · SHACL · 단위 · PROV-O</td><td class="wrap-ok"><strong>7</strong><br>@context · SHACL · 단위 · PROV-O · Croissant · DQV · ODRL</td></tr>
 <tr><td class="rh">부속서 형태</td><td>전부 병행형</td><td>전부 병행형</td><td>전부 병행형</td><td>전부 병행형</td><td class="wrap-ok">병행형 6 + <strong>참조형 1</strong><br>(Croissant)</td></tr>
 <tr><td class="rh">원 표준 정합성 결함 교정</td><td>1건</td><td>2건</td><td>2건</td><td><strong>6건</strong></td><td>4건</td></tr>
 <tr><td class="rh">외부 공개 · 참조구현</td><td>미공개 · 없음</td><td>미공개 · 없음</td><td>미공개 · 없음</td><td>미공개 · 없음</td><td class="wrap-ok">GitHub 공개 ·<br>pySHACL 검증 스크립트(MIT)</td></tr>
 <tr><td class="rh">판정 (수준 / 산출물 요건)</td><td>충족 / 충족</td><td>충족 / 충족</td><td>충족 / 충족</td><td>충족 / 충족</td><td>충족 / 충족</td></tr>
 </tbody></table></div>
-<div class="note"><span class="note-t">자체 정의가 많으면 미달인가</span>아니다. '외부 어휘 IRI 매핑 / 자체 정의'는 표준초안 4.1(객체)과 4.3(어휘 바인딩)의 행을 센 값이다. 자체 정의가 많다는 것은 도메인 고유 개념이 많다는 뜻이며, 자체 정의 요소도 TTA 네임스페이스의 IRI를 받으므로 ① 시맨틱은 2등급이다.</div>
+<div class="note"><span class="note-t">자체 정의가 많으면 미달인가</span>아니다. '요소 수'와 '외부 어휘 IRI 매핑 / 자체 정의'는 표준초안 4.1(객체)과 4.4 &lt;표 4-3&gt;(어휘 바인딩)의 행을 센 값이다. 다섯 표준 모두 원 표준의 요소 항목을 빠짐없이 대응시켰다(각 초안 &lt;표 4-1&gt;의 '원 표준 요소 ID'). 자체 정의가 많다는 것은 도메인 고유 개념이 많다는 뜻이며, 자체 정의 요소도 TTA 네임스페이스의 IRI를 받으므로 ① 시맨틱은 2등급이다.</div>
 
 <h3 id="maturity">성숙도 계산 근거</h3>
 <p><a href="m3-annex.html" class="pop" target="_blank" rel="noopener">별표 10</a> 제3부의 산식을 쓴다.</p>
@@ -146,11 +146,12 @@
 <div class="tablebox"><table class="cmpx">
 <thead><tr><th style="width:42%">기존 표준</th><th>AI-Ready 개정</th></tr></thead>
 <tbody>
-<tr><td class="old">정확성·다양성 지표를 문장과 표로 설명</td><td class="new">구문 정확성·통계 충분성·통계 균일성을 <strong>DQV 품질 측정</strong>으로 형식화(부속서 C), ISO/IEC 5259-2 품질 차원에 정렬</td></tr>
-<tr><td class="old">품질 목표 "99% 이상"이 본문 문장</td><td class="new">SHACL에서 <code>dqv:value ≥ 0.99</code>로 검증</td></tr>
+<tr><td class="old">정확성·다양성 지표를 문장과 표로 설명</td><td class="new">구문적 정확성·오류율·통계적 충분성·균일성을 <strong>DQV 품질 지표·측정</strong>으로 형식화하고 원 표준 부록 Ⅰ의 오류 집계·분포 분석을 그대로 수록(부속서 C), ISO/IEC 5259-2에 closeMatch로 정렬</td></tr>
+<tr><td class="old">품질 목표 "99% 이상"이 본문 문장</td><td class="new">SHACL에서 <code>dqv:value ≥ 0.99</code> 미달을 경고(<code>sh:Warning</code>)로 보고</td></tr>
 <tr><td class="old">어노테이션 타입(Bbox·Seg), 이미지 크기 범위가 본문 표</td><td class="new">SHACL <code>sh:in</code>·범위 제약으로 검증(부속서 B)</td></tr>
 <tr><td class="old">—</td><td class="new">ISO/IEC 5259-2는 차원 이름·번호만 가리키므로 인용 표준에 등재(<a href="m3-drafting.html#s653" class="pop" target="_blank" rel="noopener">6.5.3</a> 단서)</td></tr>
 <tr><td class="old"><code>dqv:Measurement</code>를 값 타입으로 오용</td><td class="new">교정</td></tr>
+<tr><td class="old">JSON 사전규격·오류기준·분석 결과 항목을 본문 표와 부록으로 설명</td><td class="new">객체 9개·요소 38개로 <strong>빠짐없이</strong> 정의하고 14개 컬럼을 모두 작성. 개정부 초안에서 빠졌던 인용 표준 TTAK.KO-10.1339·TTAK.KO-11.0262/R1을 2절에 계승</td></tr>
 </tbody></table></div>
 
 <h3>0976 연구데이터 관리·공유 메타데이터 <span class="tag">① 지식정보 · 42% → 83%</span></h3>
@@ -158,7 +159,7 @@
 <thead><tr><th style="width:42%">기존 표준</th><th>AI-Ready 개정</th></tr></thead>
 <tbody>
 <tr><td class="old">DataCite를 참고 문헌에 둠</td><td class="new"><strong>인용 표준으로 승격</strong></td></tr>
-<tr><td class="old">요소의 뜻을 문장으로 설명</td><td class="new">26개 요소 <strong>전부</strong> 외부 어휘(DCMI·DCAT·DataCite 등) IRI에 매핑 — 자체 정의 0</td></tr>
+<tr><td class="old">요소의 뜻을 문장으로 설명</td><td class="new">원 표준 요소 항목 93개를 객체 5개·요소 42개로 <strong>빠짐없이</strong> 정의하고 IRI에 매핑 — 외부 어휘(DCMI·DCAT·DataCite·SKOS 등) 29개, 대응 어휘가 없는 re3data.org 계열 등 13개는 자체 정의</td></tr>
 <tr><td class="old">출처·이용조건이 부분 충족(④·⑦ 1등급)</td><td class="new">PROV-O 출처 그래프(부속서 C), ODRL·DUO 이용정책(부속서 D)</td></tr>
 <tr><td class="old">요소 명칭 불일치 1건</td><td class="new">교정</td></tr>
 </tbody></table></div>
@@ -169,7 +170,8 @@
 <tbody>
 <tr><td class="old">GeoSPARQL을 참고 문헌에 둠</td><td class="new"><strong>인용 표준으로 승격</strong></td></tr>
 <tr><td class="old">기하·좌표계 규칙을 본문에 서술</td><td class="new">기하(WKT)·좌표계 제약을 SHACL로 검증(부속서 B)</td></tr>
-<tr><td class="old">데이터 모델은 이미 형식화(③ 2등급)</td><td class="new">유지하고 IRI 매핑·@context·PROV-O를 더함</td></tr>
+<tr><td class="old">데이터 모델은 이미 형식화(③ 2등급)</td><td class="new">유지하고 IRI 매핑·@context·PROV-O를 더함. 원 표준 추가 속성(&lt;표 5-4&gt;·&lt;표 5-6&gt;)과 코드리스트 8종을 빠짐없이 객체 8개·요소 27개로 정의하고 14개 컬럼을 모두 작성</td></tr>
+<tr><td class="old">연계 지도 날짜·Dynamizer 연계 ID를 컬럼으로만 정의</td><td class="new">원 표준의 뜻(연계 지도의 날짜, 연계 대상 객체 ID)대로 IRI를 매핑</td></tr>
 <tr><td class="old">좌표계 EPSG 코드 표기 불일치</td><td class="new">교정</td></tr>
 </tbody></table></div>
 
@@ -177,7 +179,8 @@
 <div class="tablebox"><table class="cmpx">
 <thead><tr><th style="width:42%">기존 표준</th><th>AI-Ready 개정</th></tr></thead>
 <tbody>
-<tr><td class="old">측정값 단위를 글자로만 적음(단위 어휘 미결합)</td><td class="new"><strong>QUDT 단위 IRI + UCUM 코드로 이중 결합</strong>(부속서 C), (단위, 범위) 짝을 SHACL로 검증</td></tr>
+<tr><td class="old">측정값 단위를 코드로만 적음(단위 어휘 미결합)</td><td class="new"><strong>원 표준 단위 코드 0x01~0x0E를 QUDT 단위 IRI + UCUM 코드로 이중 결합</strong>(부속서 C). 센서 종류 11종의 (단위, 범위)를 디바이스·관측 대조로 SHACL 검증(부유물 센서 포함)</td></tr>
+<tr><td class="old">요소의 뜻을 문장으로 설명</td><td class="new">원 표준 요소 항목 31개를 객체 3개·요소 29개(신설 ValueUnitCode 포함)로 <strong>빠짐없이</strong> 정의하고 14개 컬럼을 모두 작성. 실재하지 않는 IRI 3개(geo:lat·geo:long·sosa:hasResultQuality)를 교정해 GeoSPARQL·SSN을 선언 어휘에서 뺌</td></tr>
 <tr><td class="old"><code>xs:short</code> 비트폭, <code>xs:float</code> 정밀도 오기</td><td class="new">교정</td></tr>
 <tr><td class="old">코드 유효값 오류, 절 번호·요소명 불일치</td><td class="new">교정 — 다섯 표준 중 결함이 가장 많았음(6건)</td></tr>
 <tr><td class="old">센서 관측의 출처 정보 없음(④ 0등급)</td><td class="new">SOSA/SSN + PROV-O 출처 그래프(부속서 D)</td></tr>
@@ -190,13 +193,14 @@
 <tr><td class="old">규범 @context가 없음(② 신태틱 1등급의 원인)</td><td class="new">부속서 A JSON-LD @context</td></tr>
 <tr><td class="old">학습·검증·시험 분할 선언이 부분 충족(⑤ 1등급)</td><td class="new"><strong>Croissant ML 계층</strong>(부속서 E) — 유일한 <strong>참조형</strong>: 위치·버전·무결성 값·이용조건·보관본 다섯 항목만 부속서에 적고 실물은 외부 저장소(<a href="m3-annex-ref.html" class="pop" target="_blank" rel="noopener">규범적 참조 명세 양식</a>)</td></tr>
 <tr><td class="old">평가지표 단위 미결합, 하이퍼파라미터 열거값 불일치, 표 표제 오기</td><td class="new">교정</td></tr>
+<tr><td class="old">요소의 뜻을 문장으로만 설명, 일부 속성을 실재하지 않는 외부 용어(dct:documentTitle 등 23건)로 표기</td><td class="new">원 표준 속성 162행을 객체 24개·요소 139개로 <strong>빠짐없이</strong> 정의하고 실재 IRI에 매핑, 14개 컬럼을 모두 작성</td></tr>
 <tr><td class="old">—</td><td class="new">GitHub 공개 선언, pySHACL 검증 스크립트를 자유 작성 부록에 기재(표준의 일부 아님)</td></tr>
 <tr><td class="old">—</td><td class="new">일곱 구성요소 모두 2등급 — 다섯 표준 중 유일하게 <a href="m3-annex.html" class="pop" target="_blank" rel="noopener">별표 10</a> 제4부 3번(참조형)·10번(참조구현)까지 실증</td></tr>
 </tbody></table></div>
 
 <div class="note warn"><span class="note-t">읽을 때 유의</span>
 · <strong>등급은 에디터의 자기 평가다.</strong> 제3자 검증을 거치지 않았다. 개정 전 등급은 원 표준의 현행 진단 결과다.
-<br>· <strong>개정부 중심 초안이다.</strong> 요소 정의표의 정의·기본값·예시 컬럼과 예시 데이터 인스턴스는 원 표준을 계승한다고 적고 생략했다. 통합본에서 채운다.
+<br>· <strong>개정부 중심 초안이다.</strong> 요소 정의표 14개 컬럼은 다섯 표준 모두 원 표준과 대조하여 채웠다(정의·예시는 원 표준의 요소 설명·활용 예시를 계승). 예시 데이터 인스턴스(문서 전체 예)는 통합본에서 추가한다.
 <br>· <strong>외부 공개 URL과 참조구현 위치는 예시다</strong>(1594). 저장소에 실물이 없다.
 <br>· 부속서 번호는 A부터 적었다. 원 표준에 부속서가 있으면 그다음 알파벳이 된다.
 </div>

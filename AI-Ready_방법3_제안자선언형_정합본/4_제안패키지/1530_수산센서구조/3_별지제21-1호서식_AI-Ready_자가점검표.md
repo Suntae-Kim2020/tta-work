@@ -12,7 +12,7 @@
 | 표준화과제명 | 유수식 스마트 수산양식 시스템의 센서 데이터 구조 (TTAK.KO-10.1530 AI-Ready 개정) |
 | 기술 대상 프로파일 | ☐ ① 지식정보 ☑ ② 자기기술형 레코드 ☐ ② 중 참조표준·물성 ☐ ③ AI 데이터세트 ☐ ④ 품질 지표 |
 | 선언한 목표 수준 | ☐ 필수만 ☑ 권장까지 — 필수 시맨틱 · 신태틱 · 데이터 모델 · 권장 + 출처 (= L2) |
-| 선언한 외부 어휘 | Semantic Sensor Network (SOSA/SSN) · Semantic Sensor Network (SOSA/SSN) · QUDT Schema · QUDT Units Vocabulary · DCMI Metadata Terms · GeoSPARQL 1.1 · PROV-O: The PROV Ontology · SKOS Simple Knowledge Organization System · Shapes Constraint Language (SHACL) · FOAF Vocabulary · XML Schema Part 2: Datatypes (선언서 2) |
+| 선언한 외부 어휘 | Semantic Sensor Network (SOSA/SSN) · QUDT Schema · QUDT Units Vocabulary · DCMI Metadata Terms · PROV-O: The PROV Ontology · SKOS Simple Knowledge Organization System · Shapes Constraint Language (SHACL) · FOAF Vocabulary · XML Schema Part 2: Datatypes (선언서 2) |
 | 선언한 외부 공개 | 미공개 |
 | 선언한 이용조건 | CC BY 4.0 · 파일 내 표시(주석 · `$comment` · `dcterms:license`) |
 | 참조구현 | ☐ 공개( ) ☑ 미공개 |
@@ -32,7 +32,7 @@
 
 | 구성요소 | 무엇을 보는가 | 목표 (선언) | 현재 등급 | 증빙 (초안의 어디에) | 묶음 |
 |---|---|---|---|---|---|
-| ① 시맨틱 | 요소의 뜻을 전역 어휘(IRI)에 연결했나 | 2 필수 | 2 (개정 전 0) | 4절 <표 4-2> 전역 어휘 식별자 컬럼 | L1 |
+| ① 시맨틱 | 요소의 뜻을 전역 어휘(IRI)에 연결했나 | 2 필수 | 2 (개정 전 0) | 4절 <표 4-1> 정의 · <표 4-3> 전역 어휘 식별자 컬럼 | L1 |
 | ② 신태틱 | 그 매핑을 규범 직렬화로 냈나 | 2 필수 | 2 (개정 전 1) | 부속서 A (JSON-LD @context) | L1 |
 | ③ 데이터 모델 | 값 형식·제약을 기계검증 스키마로 형식화했나 | 2 필수 | 2 (개정 전 1) | 부속서 B (SHACL 형상(값 제약 검증)) · 단위는 부속서 C | L2 |
 | ④ 출처/계보 | 데이터의 생성·가공 내력을 형식화했나 | 2 권장 | 2 (개정 전 0) | 부속서 D (PROV-O 출처 그래프) | L2 |
@@ -57,7 +57,7 @@ AI-Ready 등급과 별개로 문서 자체의 오류를 점검한다. 원 표준
 | 코드·열거값의 유효값·헤더가 정확한가 | ☑ | 개정 초안에서 교정 — 원 표준에서 발견된 결함을 본문·부속서에 반영 |
 | 오탈자·요소명 중복·표 표제 오기가 없는가 | ☑ | 해당 없음 |
 | 약어·절 번호·요소 명칭이 본문과 일치하는가 | ☑ | 개정 초안에서 교정 — 원 표준에서 발견된 결함을 본문·부속서에 반영 |
-| 그 밖의 정합성 결함이 없는가 | ☑ | 해당 없음 |
+| 그 밖의 정합성 결함이 없는가 | ☑ | 개정 초안에서 교정 — 원 표준 요소 중 누락분(5개 요소·참조 3건·부유물 센서 범위)을 모두 반영하고, 실재하지 않는 IRI(`geo:lat`·`geo:long`·`sosa:hasResultQuality`)를 교정(초안 부록 '원 표준 대비 교정 사항') |
 
 ## 3. 선언 일치 확인 ★
 
@@ -65,7 +65,7 @@ AI-Ready 등급과 별개로 문서 자체의 오류를 점검한다. 원 표준
 
 | # | 확인 항목 | 근거 | 별표 # | 판정 | 불일치 시 사유 |
 |---|---|---|---|---|---|
-| 1 | 선언한 외부 어휘가 요소 정의표의 **전역 어휘 식별자(IRI) 컬럼**에 모두 반영되었는가 | 제13조제5항 | **7** | ☑ 일치 ☐ 불일치 | 요소에 대응하는 어휘는 모두 반영. 부속서 전용으로 선언한 어휘(ssn · unit · prov · skos · sh · foaf)는 요소 정의표 대상이 아님 |
+| 1 | 선언한 외부 어휘가 요소 정의표의 **전역 어휘 식별자(IRI) 컬럼**에 모두 반영되었는가 | 제13조제5항 | **7** | ☑ 일치 ☐ 불일치 | 요소에 대응하는 어휘는 모두 반영. 부속서 전용으로 선언한 어휘(prov · skos · sh · foaf)는 요소 정의표 대상이 아님. 자체 정의 23개(클래스 1 · 속성 22)는 선언서 2의 자체 정의 목록과 일치 |
 | 2 | 요소 정의표의 전역 어휘 식별자 컬럼에는 있으나 선언에 없는 어휘가 추가되었는가 (추가된 경우 목록 기재) | 제13조제5항 | 현황 | ☑ 없음 ☐ 있음 | 추가 어휘 없음 |
 | 3 | 선언한 산출물 형식을 모두 제출했는가 | 제13조제5항 | **8** | ☑ 일치 ☐ 불일치 | 부속서 A·B·C·D 전부 제출 |
 | 4 | **각 산출물마다** 선언한 형태(병행형·참조형)대로 작성했는가 | 제19조의3제2항 | — | ☑ 일치 ☐ 불일치 | 전부 병행형 — 선언과 같음 |
@@ -79,11 +79,9 @@ AI-Ready 등급과 별개로 문서 자체의 오류를 점검한다. 원 표준
 | 어휘명 | 네임스페이스 IRI | 선언 | 요소 정의표 반영 | 인용 표준 등재 | 전재 여부 |
 |---|---|---|---|---|---|
 | Semantic Sensor Network (SOSA/SSN) | `http://www.w3.org/ns/sosa/` | ☑ | ☑ | ☑ | ☑ 가리킴만 ☐ 정의문 전재 |
-| Semantic Sensor Network (SOSA/SSN) | `http://www.w3.org/ns/ssn/` | ☑ | — (부속서 전용) | ☑ | ☑ 가리킴만 ☐ 정의문 전재 |
 | QUDT Schema | `http://qudt.org/schema/qudt/` | ☑ | ☑ | ☑ | ☑ 가리킴만 ☐ 정의문 전재 |
-| QUDT Units Vocabulary | `http://qudt.org/vocab/unit/` | ☑ | — (부속서 전용) | ☑ | ☑ 가리킴만 ☐ 정의문 전재 |
+| QUDT Units Vocabulary | `http://qudt.org/vocab/unit/` | ☑ | ☑ (`ValueUnit` 값) | ☑ | ☑ 가리킴만 ☐ 정의문 전재 |
 | DCMI Metadata Terms | `http://purl.org/dc/terms/` | ☑ | ☑ | ☑ | ☑ 가리킴만 ☐ 정의문 전재 |
-| GeoSPARQL 1.1 | `http://www.opengis.net/ont/geosparql#` | ☑ | ☑ | ☑ | ☑ 가리킴만 ☐ 정의문 전재 |
 | PROV-O: The PROV Ontology | `http://www.w3.org/ns/prov#` | ☑ | — (부속서 전용) | ☑ | ☑ 가리킴만 ☐ 정의문 전재 |
 | SKOS Simple Knowledge Organization System | `http://www.w3.org/2004/02/skos/core#` | ☑ | — (부속서 전용) | ☑ | ☑ 가리킴만 ☐ 정의문 전재 |
 | Shapes Constraint Language (SHACL) | `http://www.w3.org/ns/shacl#` | ☑ | — (부속서 전용) | ☑ | ☑ 가리킴만 ☐ 정의문 전재 |
@@ -115,9 +113,9 @@ AI-Ready 등급과 별개로 문서 자체의 오류를 점검한다. 원 표준
 
 | 산출물 | 부속서 수록 | 제공 파일 위치 | 내용 일치 |
 |---|---|---|---|
-| 부속서 A JSON-LD @context | ☑ | `부속서/부속서A_TTAK.KO-10.1530_context.jsonld` | ☑ (sha256 b302f179d31f…) |
-| 부속서 B SHACL 형상(값 제약 검증) | ☑ | `부속서/부속서B_TTAK.KO-10.1530_shapes.ttl` | ☑ (sha256 fbe9d8d2ff09…) |
-| 부속서 C QUDT/UCUM 단위 정의 | ☑ | `부속서/부속서C_TTAK.KO-10.1530_units.ttl` | ☑ (sha256 ed36d20b6933…) |
+| 부속서 A JSON-LD @context | ☑ | `부속서/부속서A_TTAK.KO-10.1530_context.jsonld` | ☑ (sha256 07f7b00ecefc…) |
+| 부속서 B SHACL 형상(값 제약 검증) | ☑ | `부속서/부속서B_TTAK.KO-10.1530_shapes.ttl` | ☑ (sha256 6a3404d56d1f…) |
+| 부속서 C QUDT/UCUM 단위 정의 | ☑ | `부속서/부속서C_TTAK.KO-10.1530_units.ttl` | ☑ (sha256 55cceaab8a52…) |
 | 부속서 D PROV-O 출처 그래프 | ☑ | `부속서/부속서D_TTAK.KO-10.1530_prov.ttl` | ☑ (sha256 d817108776a9…) |
 
 > 부속서 수록본과 제공 파일이 다르면 **수록본이 정본**이다(제19조의3제2항).
@@ -186,6 +184,6 @@ AI-Ready 등급과 별개로 문서 자체의 오류를 점검한다. 원 표준
 
 | 구분 | 내용 |
 |---|---|
-| 확인 의견 (미달 항목 · 보완 계획) | 선언한 필수·권장 목표를 모두 달성. 정의·기본값·예시 컬럼과 예시 데이터 인스턴스는 통합본 작성 시 보완. |
+| 확인 의견 (미달 항목 · 보완 계획) | 선언한 필수·권장 목표를 모두 달성. 요소 정의표 14개 컬럼을 모두 채움(정의는 원 표준 정의/의미를 계승, 예시는 원 표준 코드표·형식과 부속서 D로 작성). 원 표준 확인 필요 사항 4건(초안 부록)은 원 표준 개정 시 검토. 예시 데이터 인스턴스는 통합본 작성 시 보완. |
 
 > **유지보수 시에도 이 서식을 쓴다.** 「정보통신표준화 운영요령」 제26조제6항제1호에 따라 유지보수 검토 시 별표 10 기준의 자가점검 결과를 검토결과서(별지 제23호서식 또는 제24호서식)에 기재하며, 그 근거 자료로 이 점검표를 활용한다.
