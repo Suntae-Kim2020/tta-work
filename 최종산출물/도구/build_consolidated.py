@@ -369,7 +369,7 @@ def build_jichim():
 def write(title, body, out_path):
     first = (f'<hp:p id="3121190098" paraPrIDRef="{P["center"]}" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0">{m2h.SECPR_RUN}'
              f'<hp:run charPrIDRef="1"/><hp:run charPrIDRef="{C["title"]}"><hp:t>{esc(title)}</hp:t></hp:run>'
-             f'<hp:linesegarray><hp:lineseg textpos="0" vertpos="0" vertsize="3114" textheight="3114" baseline="2319" spacing="2024" horzpos="0" horzsize="{WIDTH}" flags="393216"/></hp:linesegarray></hp:p>')
+             f'</hp:p>')
     sec = m2h.SEC_NS + first + "".join(body) + "</hs:sec>"
     ET.fromstring(sec.encode("utf-8"))
     hdr = red_header(); ET.fromstring(hdr.encode("utf-8"))

@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
-"""마크다운(방법3 문서) → HWPX. 기존 결정기준.hwpx의 header.xml(스타일)을 틀로 쓰고 section0.xml만 생성한다."""
+"""마크다운(방법3 문서) → HWPX. 기존 결정기준.hwpx의 header.xml(스타일)을 틀로 쓰고 section0.xml만 생성한다.
+줄 배치 캐시(hp:linesegarray)는 쓰지 않는다. 줄 수가 실제와 다르면 한글이 문단 전체를 한 줄에 겹쳐 그리므로, 열 때 한글이 계산하게 둔다."""
 import re, sys, zipfile, pathlib, html, io
 from xml.etree import ElementTree as ET
 
@@ -53,7 +54,7 @@ def p_xml(run_list, para, charsize=1815, first=None):
     rs = "".join(f'<hp:run charPrIDRef="{c}"><hp:t>{esc(t)}</hp:t></hp:run>' for t, c in run_list if t) or '<hp:run charPrIDRef="1"/>'
     pre = first or ""
     return (f'<hp:p id="0" paraPrIDRef="{para}" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0">{pre}{rs}'
-            f'<hp:linesegarray><hp:lineseg textpos="0" vertpos="0" vertsize="{charsize}" textheight="{charsize}" baseline="{int(charsize*0.745)}" spacing="600" horzpos="0" horzsize="{WIDTH}" flags="393216"/></hp:linesegarray></hp:p>')
+            f'</hp:p>')
 
 def cell_paras(text, header):
     paras = []
@@ -87,7 +88,7 @@ def table_xml(rows):
            f'<hp:pos treatAsChar="0" affectLSpacing="0" flowWithText="1" allowOverlap="0" holdAnchorAndSO="0" vertRelTo="PARA" horzRelTo="COLUMN" vertAlign="TOP" horzAlign="CENTER" vertOffset="0" horzOffset="0"/>'
            f'<hp:outMargin left="0" right="0" top="0" bottom="0"/><hp:inMargin left="540" right="540" top="0" bottom="0"/>{"".join(trs)}</hp:tbl>')
     return (f'<hp:p id="0" paraPrIDRef="{P["tbl"]}" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0"><hp:run charPrIDRef="1">{tbl}</hp:run>'
-            f'<hp:linesegarray><hp:lineseg textpos="0" vertpos="0" vertsize="1815" textheight="1815" baseline="1352" spacing="600" horzpos="0" horzsize="{WIDTH}" flags="393216"/></hp:linesegarray></hp:p>')
+            f'</hp:p>')
 
 def split_row(line):
     cells = [c.strip() for c in line.strip().strip("|").split("|")]
@@ -160,7 +161,7 @@ def convert(md_text, doc_title=None):
     title = doc_title or title or "문서"
     first = (f'<hp:p id="3121190098" paraPrIDRef="{P["center"]}" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0">{SECPR_RUN}'
              f'<hp:run charPrIDRef="1"/><hp:run charPrIDRef="{C["title"]}"><hp:t>{esc(title)}</hp:t></hp:run>'
-             f'<hp:linesegarray><hp:lineseg textpos="0" vertpos="0" vertsize="3114" textheight="3114" baseline="2319" spacing="2024" horzpos="0" horzsize="{WIDTH}" flags="393216"/></hp:linesegarray></hp:p>')
+             f'</hp:p>')
     sec = SEC_NS + first + "".join(body) + "</hs:sec>"
     return sec, title, "\n".join([title] + preview)[:4000]
 

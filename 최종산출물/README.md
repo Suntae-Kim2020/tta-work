@@ -52,3 +52,5 @@ python md2hwpx.py <정본.md> <출력.hwpx> [문서 제목]
 ```
 
 생성 스크립트는 `도구/md2hwpx.py`에 있다. 틀(header.xml 스타일)은 `AI-Ready_방법1_제안자선언형/4_보고서용/스키마와_참조구현_결정기준.hwpx`에서 가져온다.
+
+HWPX에는 줄 배치 캐시(`hp:linesegarray`)를 넣지 않는다. 줄 수가 실제와 다르면 한글에서 문단 전체가 한 줄에 겹쳐 보인다. 캐시가 잘못 들어간 파일은 `python 도구/strip_lineseg.py <파일.hwpx>`로 고친다.
