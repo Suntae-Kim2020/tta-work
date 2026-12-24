@@ -15,7 +15,7 @@ n = 0
 for d in sorted(PKG.iterdir()):
     if not d.is_dir() or d.name == "도구": continue
     for md in sorted(d.glob("*.md")):
-        sec, title, prv = m2h.convert(md.read_text(encoding="utf-8"))
+        sec, title, prv = m2h.convert(md.read_text(encoding="utf-8"), base=md.parent)
         out = md.with_suffix(".hwpx"); m2h.write_hwpx(sec, prv, out); n += 1
         print(f"{d.name}/{out.name}  [{title[:40]}]  {out.stat().st_size // 1024} KB")
 print(f"{n} files")

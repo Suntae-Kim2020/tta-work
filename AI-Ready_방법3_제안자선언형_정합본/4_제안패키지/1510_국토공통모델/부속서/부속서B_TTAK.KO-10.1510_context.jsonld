@@ -1,5 +1,5 @@
 {
-  "$comment": "TTAK.KO-10.1510 부속서 A — JSON-LD @context (본 부속서는 표준 내용의 일부임). 이용조건(라이선스): CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/. 정본은 표준 부속서 수록본이며 이 파일은 기계 처리용 제공본이다(운영요령 제19조의3제2항). 근거: 운영요령 제19조의3제7항, 작성지침 6.6.",
+  "$comment": "TTAK.KO-10.1510 부속서 B — JSON-LD @context (본 부속서는 표준 내용의 일부임). 이용조건(라이선스): CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/. 정본은 표준 부속서 수록본이며 이 파일은 기계 처리용 제공본이다(운영요령 제19조의3제2항). 근거: 운영요령 제19조의3제7항, 작성지침 6.6.",
   "http://purl.org/dc/terms/license": { "@id": "https://creativecommons.org/licenses/by/4.0/" },
   "@context": {
     "@version": 1.1,
@@ -53,6 +53,6 @@
     "standard": "TTAK.KO-10.1510",
     "title": "디지털 국토정보 플랫폼의 데이터 연계를 위한 공통 데이터 모델",
     "profile": "② 자기기술형 레코드(공간객체)",
-    "note": "OGC CityGML 3.0·KS X 6808-1 프로파일의 추가 속성과 코드리스트. 기하는 GeoSPARQL(geo:hasGeometry/geo:asWKT), Dynamizer 시계열 관측값은 SOSA. Dynamizer 안의 cityObjectMemberId는 연계 대상 객체를 가리키므로 형식 범위 @context로 dln:linkedCityObjectId에 매핑. 코드값은 문자열로 적고 부속서 B의 sh:in으로 검증. dln 접두어는 본 표준 확장 네임스페이스."
+    "note": "OGC CityGML 3.0·KS X 6808-1 프로파일의 추가 속성과 코드리스트. 기하는 GeoSPARQL(geo:hasGeometry/geo:asWKT), Dynamizer 시계열 관측값은 SOSA. Dynamizer 안의 cityObjectMemberId는 연계 대상 객체를 가리키므로 형식 범위 @context로 dln:linkedCityObjectId에 매핑. 코드값은 문자열로 적고 부속서 C의 sh:in으로 검증. dln 접두어는 본 표준 확장 네임스페이스."
   }
 }

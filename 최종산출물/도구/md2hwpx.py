@@ -94,15 +94,106 @@ def split_row(line):
     cells = [c.strip() for c in line.strip().strip("|").split("|")]
     return cells
 
-def convert(md_text, doc_title=None):
+# ── 조판 지시어 (지시어를 쓴 문서에서만 작동)
+#   <!-- hwpx:notitle -->              첫 줄 # 제목을 본문에 찍지 않는다(제목은 메타데이터로만)
+#   <!-- hwpx:pagebreak -->            다음 문단을 새 쪽에서 시작
+#   <!-- hwpx:pagenum roman|digit -->  다음 문단이 있는 쪽부터 쪽 번호를 1로 다시 매기고, 아래 가운데에 로마자(i)/아라비아 숫자로 찍는다
+#   <!-- hwpx:hidepagenum -->          다음 문단이 있는 쪽의 쪽 번호를 감춘다
+#   <!-- hwpx:center --> … <!-- hwpx:/center -->  줄마다 가운데 정렬 문단. '!! ' 큰 제목, '! ' 중간 제목, 빈 줄은 빈 문단
+#   <!-- hwpx:paper a4 -->             용지를 A4로(좌우 여백을 줄여 본문 너비는 그대로)
+#   <!-- hwpx:pageimage 경로.png -->   그림 한 장을 그 쪽 용지 전체에 놓는다(원본 쪽을 그대로 싣는 용도). 경로는 md 파일 기준
+#   <!-- hwpx:skip --> … <!-- hwpx:/skip -->  md에는 남기고 hwpx에는 싣지 않는다(그림으로 실은 쪽의 글자 등)
+#   <!-- hwpx:figure 경로.png [dpi] -->  본문 그림: 가운데 정렬 문단에 글자처럼 넣는다. 크기는 원본 해상도(기본 200dpi) 기준, 본문 너비를 넘으면 줄인다
+DIRECTIVE = re.compile(r"^<!--\s*hwpx:(\S+)\s*(.*?)\s*-->$")
+PAGENUM_FMT = {"roman": "ROMAN_SMALL", "digit": "DIGIT"}
+A4 = (59528, 84186)
+_IMAGES = []   # convert()가 채우고 write_hwpx()가 BinData로 넣는다: [(id, 바이트)]
+
+def _png_size(b):
+    import struct
+    return struct.unpack(">II", b[16:24])
+
+def pic_xml(img_id, data, page_w, page_h, inline=False):
+    pw, ph = _png_size(data)
+    w, h = page_w, page_h
+    para, wrap = (P["center"], "TOP_AND_BOTTOM") if inline else (P["body"], "IN_FRONT_OF_TEXT")
+    return (f'<hp:p id="0" paraPrIDRef="{para}" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0"><hp:run charPrIDRef="1">'
+            f'<hp:pic id="{tid()}" zOrder="0" numberingType="PICTURE" textWrap="{wrap}" textFlow="BOTH_SIDES" lock="0" dropcapstyle="None" href="" groupLevel="0" instid="{tid()}" reverse="0">'
+            f'<hp:offset x="0" y="0"/><hp:orgSz width="{w}" height="{h}"/><hp:curSz width="{w}" height="{h}"/>'
+            f'<hp:flip horizontal="0" vertical="0"/><hp:rotationInfo angle="0" centerX="{w // 2}" centerY="{h // 2}" rotateimage="1"/>'
+            f'<hp:renderingInfo><hc:transMatrix e1="1" e2="0" e3="0" e4="0" e5="1" e6="0"/>'
+            f'<hc:scaMatrix e1="1" e2="0" e3="0" e4="0" e5="1" e6="0"/><hc:rotMatrix e1="1" e2="0" e3="0" e4="0" e5="1" e6="0"/></hp:renderingInfo>'
+            f'<hc:img binaryItemIDRef="{img_id}" bright="0" contrast="0" effect="REAL_PIC" alpha="0"/>'
+            f'<hp:imgRect><hc:pt0 x="0" y="0"/><hc:pt1 x="{w}" y="0"/><hc:pt2 x="{w}" y="{h}"/><hc:pt3 x="0" y="{h}"/></hp:imgRect>'
+            f'<hp:imgClip left="0" right="{pw * 75}" top="0" bottom="{ph * 75}"/><hp:inMargin left="0" right="0" top="0" bottom="0"/>'
+            f'<hp:imgDim dimwidth="{pw * 75}" dimheight="{ph * 75}"/><hp:effects/>'
+            f'<hp:sz width="{w}" widthRelTo="ABSOLUTE" height="{h}" heightRelTo="ABSOLUTE" protect="0"/>' +
+            (f'<hp:pos treatAsChar="1" affectLSpacing="0" flowWithText="1" allowOverlap="0" holdAnchorAndSO="0" vertRelTo="PARA" horzRelTo="COLUMN" vertAlign="TOP" horzAlign="LEFT" vertOffset="0" horzOffset="0"/>' if inline else
+             f'<hp:pos treatAsChar="0" affectLSpacing="0" flowWithText="0" allowOverlap="1" holdAnchorAndSO="0" vertRelTo="PAPER" horzRelTo="PAPER" vertAlign="TOP" horzAlign="LEFT" vertOffset="0" horzOffset="0"/>') +
+            f'<hp:outMargin left="0" right="0" top="0" bottom="0"/></hp:pic></hp:run></hp:p>')
+
+def _apply_pending(body, marks):
+    """marks: [(문단 위치, 'break' | ctrl xml)] → 해당 문단에 쪽 나눔 속성·조판 부호를 넣는다."""
+    for idx, what in marks:
+        if idx >= len(body): continue
+        p = body[idx]
+        if what == "break":
+            body[idx] = p.replace('pageBreak="0"', 'pageBreak="1"', 1)
+        else:
+            k = p.index(">") + 1
+            body[idx] = p[:k] + f'<hp:run charPrIDRef="1">{what}</hp:run>' + p[k:]
+
+def convert(md_text, doc_title=None, base=None):
     md_text = rename(md_text)
     lines = md_text.split("\n")
     body = []; preview = []
     title = None
+    notitle = False; marks = []; center = False; skip = False; paper = None
+    _IMAGES.clear()
     i = 0
     while i < len(lines):
         ln = lines[i]
         s = ln.strip()
+        d = DIRECTIVE.match(s)
+        if d and d.group(1) == "/skip": skip = False; i += 1; continue
+        if skip: i += 1; continue
+        if d:
+            cmd, arg = d.group(1), d.group(2)
+            if cmd == "notitle": notitle = True
+            elif cmd == "skip": skip = True
+            elif cmd == "paper":
+                if arg != "a4": raise ValueError(f"지원하지 않는 용지: {arg}")
+                paper = A4
+            elif cmd == "pageimage":
+                data = (pathlib.Path(base or ".") / arg).read_bytes()
+                img_id = f"image{len(_IMAGES) + 1}"; _IMAGES.append((img_id, data))
+                pw, ph = paper or (61200, 79200)
+                body.append(pic_xml(img_id, data, pw, ph))
+            elif cmd == "figure":
+                parts = arg.split()
+                data = (pathlib.Path(base or ".") / parts[0]).read_bytes()
+                dpi = int(parts[1]) if len(parts) > 1 else 200
+                img_id = f"image{len(_IMAGES) + 1}"; _IMAGES.append((img_id, data))
+                pw, ph = _png_size(data)
+                w, h = pw * 7200 // dpi, ph * 7200 // dpi
+                if w > WIDTH: h = h * WIDTH // w; w = WIDTH
+                body.append(pic_xml(img_id, data, w, h, inline=True))
+            elif cmd == "pagebreak": marks.append((len(body), "break"))
+            elif cmd == "pagenum":
+                marks.append((len(body), '<hp:ctrl><hp:newNum num="1" numType="PAGE"/></hp:ctrl>'
+                                         f'<hp:ctrl><hp:pageNum pos="BOTTOM_CENTER" formatType="{PAGENUM_FMT[arg]}" sideChar=""/></hp:ctrl>'))
+            elif cmd == "hidepagenum":
+                marks.append((len(body), '<hp:ctrl><hp:pageHiding hideHeader="0" hideFooter="0" hideMasterPage="0" hideBorder="0" hideFill="0" hidePageNum="1"/></hp:ctrl>'))
+            elif cmd == "center": center = True
+            elif cmd == "/center": center = False
+            else: raise ValueError(f"알 수 없는 지시어: {s}")
+            i += 1; continue
+        if center:
+            if s.startswith("!! "): body.append(p_xml([(s[3:], C["title"])], P["center"]))
+            elif s.startswith("! "): body.append(p_xml([(s[2:], C["h2"])], P["center"]))
+            else: body.append(p_xml(runs(s, C["body"], C["bold"], C["code"]) if s else [], P["center"]))
+            if s: preview.append(s.lstrip("! "))
+            i += 1; continue
         if not s or s == "---":
             i += 1; continue
         # 코드 블록
@@ -158,9 +249,16 @@ def convert(md_text, doc_title=None):
         for seg in re.split(r"<br\s*/?>", " ".join(buf)):
             if seg.strip():
                 body.append(p_xml(runs(seg.strip(), C["body"], C["bold"], C["code"]), P["body"])); preview.append(seg.strip())
+    _apply_pending(body, marks)
     title = doc_title or title or "문서"
-    first = (f'<hp:p id="3121190098" paraPrIDRef="{P["center"]}" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0">{SECPR_RUN}'
-             f'<hp:run charPrIDRef="1"/><hp:run charPrIDRef="{C["title"]}"><hp:t>{esc(title)}</hp:t></hp:run>'
+    shown = "" if notitle else f'<hp:run charPrIDRef="{C["title"]}"><hp:t>{esc(title)}</hp:t></hp:run>'
+    secpr = SECPR_RUN
+    if paper:   # A4: 용지 크기를 바꾸고 좌우 여백으로 본문 너비(WIDTH)를 유지
+        lr = (paper[0] - WIDTH) // 2
+        secpr = re.sub(r'width="61200" height="79200"', f'width="{paper[0]}" height="{paper[1]}"', secpr)
+        secpr = re.sub(r'left="5670" right="5670"', f'left="{lr}" right="{paper[0] - WIDTH - lr}"', secpr)
+    first = (f'<hp:p id="3121190098" paraPrIDRef="{P["center"]}" styleIDRef="0" pageBreak="0" columnBreak="0" merged="0">{secpr}'
+             f'<hp:run charPrIDRef="1"/>{shown}'
              f'</hp:p>')
     sec = SEC_NS + first + "".join(body) + "</hs:sec>"
     return sec, title, "\n".join([title] + preview)[:4000]
@@ -170,8 +268,15 @@ def write_hwpx(sec_xml, prv_text, out_path):
     with zipfile.ZipFile(out_path, "w") as z:
         z.writestr(zipfile.ZipInfo("mimetype"), (REF / "mimetype").read_bytes(), compress_type=zipfile.ZIP_STORED)
         for rel in ["version.xml", "settings.xml", "META-INF/container.xml", "META-INF/container.rdf", "META-INF/manifest.xml",
-                    "Contents/content.hpf", "Contents/header.xml", "Preview/PrvImage.png"]:
+                    "Contents/header.xml", "Preview/PrvImage.png"]:
             z.writestr(rel, (REF / rel).read_bytes(), compress_type=zipfile.ZIP_DEFLATED)
+        hpf = (REF / "Contents/content.hpf").read_text(encoding="utf-8")
+        if _IMAGES:
+            items = "".join(f'<opf:item id="{i}" href="BinData/{i}.png" media-type="image/png" isEmbeded="1"/>' for i, _ in _IMAGES)
+            hpf = hpf.replace("</opf:manifest>", items + "</opf:manifest>")
+            for i, data in _IMAGES:
+                z.writestr(f"BinData/{i}.png", data, compress_type=zipfile.ZIP_STORED)
+        z.writestr("Contents/content.hpf", hpf.encode("utf-8"), compress_type=zipfile.ZIP_DEFLATED)
         z.writestr("Contents/section0.xml", sec_xml.encode("utf-8"), compress_type=zipfile.ZIP_DEFLATED)
         z.writestr("Preview/PrvText.txt", prv_text.encode("utf-8"), compress_type=zipfile.ZIP_DEFLATED)
 

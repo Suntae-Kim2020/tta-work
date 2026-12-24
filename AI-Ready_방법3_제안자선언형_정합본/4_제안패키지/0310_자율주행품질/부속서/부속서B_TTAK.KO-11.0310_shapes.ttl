@@ -5,9 +5,9 @@
 # 이용조건 표시 근거: 운영요령 제19조의3제7항 · 작성지침 6.6
 # ============================================================================
 # SHACL 검증 스키마 — TTAK.KO-11.0310
-# 4절 요소 정의표(원천)에서 생성: 필수 여부 → sh:minCount, 다중성(최대 1) → sh:maxCount, 코드(4.5) → sh:in,
-# 데이터 유형·허용범위 → sh:datatype·sh:minInclusive·sh:maxInclusive, 형상 전체 규칙(4.6) → sh:or·sh:lessThanOrEquals.
-# label·attributes·type의 sh:in과 size(height)·size(width)의 범위는 원 표준 부록 Ⅰ 예시 사전규격의 값이다(4.6).
+# 7절 요소 정의표(원천)에서 생성: 필수 여부 → sh:minCount, 다중성(최대 1) → sh:maxCount, 코드(7.5) → sh:in,
+# 데이터 유형·허용범위 → sh:datatype·sh:minInclusive·sh:maxInclusive, 형상 전체 규칙(7.6) → sh:or·sh:lessThanOrEquals.
+# label·attributes·type의 sh:in과 size(height)·size(width)의 범위는 원 표준 부록 Ⅰ 예시 사전규격의 값이다(7.6).
 # 오류기준 대응: 필수 Key 오류 → sh:minCount · Value 유효값 오류 → sh:in · Value 유효 범위 오류 → sh:min/maxInclusive · Value 타입 오류 → sh:datatype.
 
 @prefix adq: <https://std.tta.or.kr/ns/adq#> .
@@ -47,16 +47,16 @@ adq:LabelDataShape a sh:NodeShape ; ;
 adq:AnnotationShape a sh:NodeShape ; ;
   sh:targetClass oa:Annotation ;
   sh:targetObjectsOf adq:hasAnnotation ;
-  sh:property [ sh:path adq:attributes ; sh:name "속성" ; sh:minCount 1 ; sh:datatype xsd:string ; sh:in ( "버스" "택시" "트럭" "자가용" ) ; sh:message "속성(adq:attributes): 필수 · 문자열 · 4.5 허용값 중 하나 · 예시 사전규격" ] ;
+  sh:property [ sh:path adq:attributes ; sh:name "속성" ; sh:minCount 1 ; sh:datatype xsd:string ; sh:in ( "버스" "택시" "트럭" "자가용" ) ; sh:message "속성(adq:attributes): 필수 · 문자열 · 7.5 허용값 중 하나 · 예시 사전규격" ] ;
   sh:property [ sh:path dct:identifier ; sh:name "어노테이션ID" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:message "어노테이션ID(dct:identifier): 필수 · 최대 1개 · 문자열" ] ;
-  sh:property [ sh:path adq:label ; sh:name "객체 대분류" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "자동차" ) ; sh:message "객체 대분류(adq:label): 필수 · 최대 1개 · 문자열 · 4.5 허용값 중 하나 · 예시 사전규격" ] ;
-  sh:property [ sh:path adq:annotationType ; sh:name "어노테이션 타입" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "Bbox" "Seg" ) ; sh:message "어노테이션 타입(adq:annotationType): 필수 · 최대 1개 · 문자열 · 4.5 허용값 중 하나 · 예시 사전규격" ] ;
+  sh:property [ sh:path adq:label ; sh:name "객체 대분류" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "자동차" ) ; sh:message "객체 대분류(adq:label): 필수 · 최대 1개 · 문자열 · 7.5 허용값 중 하나 · 예시 사전규격" ] ;
+  sh:property [ sh:path adq:annotationType ; sh:name "어노테이션 타입" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "Bbox" "Seg" ) ; sh:message "어노테이션 타입(adq:annotationType): 필수 · 최대 1개 · 문자열 · 7.5 허용값 중 하나 · 예시 사전규격" ] ;
   sh:property [ sh:path adq:sizeHeight ; sh:name "이미지 높이" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 200 ; sh:maxInclusive 400 ; sh:message "이미지 높이(adq:sizeHeight): 필수 · 최대 1개 · 정수 · 200~400 · 예시 사전규격" ] ;
   sh:property [ sh:path adq:sizeWidth ; sh:name "이미지 너비" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 300 ; sh:maxInclusive 600 ; sh:message "이미지 너비(adq:sizeWidth): 필수 · 최대 1개 · 정수 · 300~600 · 예시 사전규격" ] .
 
 adq:QualityMeasurementShape a sh:NodeShape ; ;
   sh:targetClass dqv:QualityMeasurement ;
-  sh:property [ sh:path dqv:isMeasurementOf ; sh:name "측정 지표" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:in ( adq:SyntacticAccuracy adq:ErrorRate adq:SemanticAccuracy adq:StatisticalSufficiency adq:StatisticalUniformity ) ; sh:message "측정 지표(dqv:isMeasurementOf): 필수 · 최대 1개 · IRI · 4.5 허용값 중 하나" ] ;
+  sh:property [ sh:path dqv:isMeasurementOf ; sh:name "측정 지표" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:in ( adq:SyntacticAccuracy adq:ErrorRate adq:SemanticAccuracy adq:StatisticalSufficiency adq:StatisticalUniformity ) ; sh:message "측정 지표(dqv:isMeasurementOf): 필수 · 최대 1개 · IRI · 7.5 허용값 중 하나" ] ;
   sh:property [ sh:path dqv:value ; sh:name "측정값" ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] [ sh:datatype xsd:double ] ) ; sh:message "측정값(dqv:value): 필수 · 최대 1개 · 수" ] ;
   sh:property [ sh:path dqv:computedOn ; sh:name "측정 대상" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:message "측정 대상(dqv:computedOn): 최대 1개 · IRI" ] ;
   sh:property [ sh:path dct:description ; sh:name "측정 설명" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "측정 설명(dct:description): 최대 1개" ] ;
@@ -65,15 +65,15 @@ adq:QualityMeasurementShape a sh:NodeShape ; ;
 
 adq:MetricShape a sh:NodeShape ; ;
   sh:targetClass dqv:Metric ;
-  sh:property [ sh:path dqv:inDimension ; sh:name "품질 차원" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:in ( adq:AccuracyDimension adq:DiversityDimension ) ; sh:message "품질 차원(dqv:inDimension): 필수 · 최대 1개 · IRI · 4.5 허용값 중 하나" ] ;
-  sh:property [ sh:path adq:verificationStep ; sh:name "검증 단계" ; sh:datatype xsd:string ; sh:in ( "JSON 구조 분석" "Data type 분석" "Value 유효범위 검사" "Key, Value 분석" "Value 분류 및 통계" "통계 및 오류 정리" ) ; sh:message "검증 단계(adq:verificationStep): 문자열 · 4.5 허용값 중 하나" ] ;
+  sh:property [ sh:path dqv:inDimension ; sh:name "품질 차원" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:in ( adq:AccuracyDimension adq:DiversityDimension ) ; sh:message "품질 차원(dqv:inDimension): 필수 · 최대 1개 · IRI · 7.5 허용값 중 하나" ] ;
+  sh:property [ sh:path adq:verificationStep ; sh:name "검증 단계" ; sh:datatype xsd:string ; sh:in ( "JSON 구조 분석" "Data type 분석" "Value 유효범위 검사" "Key, Value 분석" "Value 분류 및 통계" "통계 및 오류 정리" ) ; sh:message "검증 단계(adq:verificationStep): 문자열 · 7.5 허용값 중 하나" ] ;
   sh:property [ sh:path adq:qualityTarget ; sh:name "품질목표" ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] [ sh:datatype xsd:double ] ) ; sh:minInclusive 0 ; sh:maxInclusive 1 ; sh:message "품질목표(adq:qualityTarget): 최대 1개 · 수 · 0~1" ] .
 
 adq:ErrorCountShape a sh:NodeShape ; ;
   sh:targetClass adq:ErrorCount ;
   sh:targetObjectsOf adq:hasErrorCount ;
-  sh:property [ sh:path adq:errorCategory ; sh:name "오류 구분" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "파일 오류" "데이터 구조 오류" "데이터 입력값 오류" "데이터 형식 오류" "기타 오류" ) ; sh:message "오류 구분(adq:errorCategory): 필수 · 최대 1개 · 문자열 · 4.5 허용값 중 하나" ] ;
-  sh:property [ sh:path adq:verificationCriterion ; sh:name "검증기준" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "파일 오류" "필수 Key 오류" "Value 유효값 오류" "Value 유효 범위 오류" "Value 타입 오류" "기타 오류" ) ; sh:message "검증기준(adq:verificationCriterion): 필수 · 최대 1개 · 문자열 · 4.5 허용값 중 하나" ] ;
+  sh:property [ sh:path adq:errorCategory ; sh:name "오류 구분" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "파일 오류" "데이터 구조 오류" "데이터 입력값 오류" "데이터 형식 오류" "기타 오류" ) ; sh:message "오류 구분(adq:errorCategory): 필수 · 최대 1개 · 문자열 · 7.5 허용값 중 하나" ] ;
+  sh:property [ sh:path adq:verificationCriterion ; sh:name "검증기준" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "파일 오류" "필수 Key 오류" "Value 유효값 오류" "Value 유효 범위 오류" "Value 타입 오류" "기타 오류" ) ; sh:message "검증기준(adq:verificationCriterion): 필수 · 최대 1개 · 문자열 · 7.5 허용값 중 하나" ] ;
   sh:property [ sh:path adq:errorCount ; sh:name "오류 수" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:message "오류 수(adq:errorCount): 필수 · 최대 1개 · 정수 · 0 이상" ] ;
   sh:property [ sh:path adq:errorRatio ; sh:name "오류 세부항목 비율" ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] [ sh:datatype xsd:double ] ) ; sh:minInclusive 0 ; sh:maxInclusive 100 ; sh:message "오류 세부항목 비율(adq:errorRatio): 필수 · 최대 1개 · 수 · 0~100" ] ;
   sh:or ( [ sh:property [ sh:path adq:verificationCriterion ; sh:hasValue "파일 오류" ] ; sh:property [ sh:path adq:errorCategory ; sh:hasValue "파일 오류" ] ] [ sh:property [ sh:path adq:verificationCriterion ; sh:hasValue "필수 Key 오류" ] ; sh:property [ sh:path adq:errorCategory ; sh:hasValue "데이터 구조 오류" ] ] [ sh:property [ sh:path adq:verificationCriterion ; sh:hasValue "Value 유효값 오류" ] ; sh:property [ sh:path adq:errorCategory ; sh:hasValue "데이터 입력값 오류" ] ] [ sh:property [ sh:path adq:verificationCriterion ; sh:hasValue "Value 유효 범위 오류" ] ; sh:property [ sh:path adq:errorCategory ; sh:hasValue "데이터 입력값 오류" ] ] [ sh:property [ sh:path adq:verificationCriterion ; sh:hasValue "Value 타입 오류" ] ; sh:property [ sh:path adq:errorCategory ; sh:hasValue "데이터 형식 오류" ] ] [ sh:property [ sh:path adq:verificationCriterion ; sh:hasValue "기타 오류" ] ; sh:property [ sh:path adq:errorCategory ; sh:hasValue "기타 오류" ] ] ) .
@@ -89,7 +89,7 @@ adq:ClassDistributionShape a sh:NodeShape ; ;
 adq:ErrorRecordShape a sh:NodeShape ; ;
   sh:targetClass adq:ErrorRecord ;
   sh:targetObjectsOf adq:hasErrorRecord ;
-  sh:property [ sh:path adq:verificationCriterion ; sh:name "검증기준" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "파일 오류" "필수 Key 오류" "Value 유효값 오류" "Value 유효 범위 오류" "Value 타입 오류" "기타 오류" ) ; sh:message "검증기준(adq:verificationCriterion): 필수 · 최대 1개 · 문자열 · 4.5 허용값 중 하나" ] ;
+  sh:property [ sh:path adq:verificationCriterion ; sh:name "검증기준" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "파일 오류" "필수 Key 오류" "Value 유효값 오류" "Value 유효 범위 오류" "Value 타입 오류" "기타 오류" ) ; sh:message "검증기준(adq:verificationCriterion): 필수 · 최대 1개 · 문자열 · 7.5 허용값 중 하나" ] ;
   sh:property [ sh:path adq:fileName ; sh:name "파일명" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:message "파일명(adq:fileName): 필수 · 최대 1개 · 문자열" ] ;
   sh:property [ sh:path adq:errorField ; sh:name "오류 필드" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:message "오류 필드(adq:errorField): 필수 · 최대 1개 · 문자열" ] .
 

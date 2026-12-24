@@ -5,8 +5,8 @@
 # 이용조건 표시 근거: 운영요령 제19조의3제7항 · 작성지침 6.6
 # ============================================================================
 # SHACL 검증 스키마 — TTAK.KO-10.0976
-# 4절 요소 정의표(원천)에서 생성: 객체별 필수 여부 → sh:minCount, 다중성(최대 1) → sh:maxCount,
-# 통제어(4.5) → sh:in / sh:pattern, 데이터 유형 → sh:datatype / sh:nodeKind, 조건부 필수(4.6) → sh:or.
+# 6.2~6.4·7절 요소 정의표(원천)에서 생성: 객체별 필수 여부 → sh:minCount, 다중성(최대 1) → sh:maxCount,
+# 통제어(8.1) → sh:in / sh:pattern, 데이터 유형 → sh:datatype / sh:nodeKind, 조건부 필수(8.2) → sh:or.
 
 @prefix dcat: <http://www.w3.org/ns/dcat#> .
 @prefix dct: <http://purl.org/dc/terms/> .
@@ -26,19 +26,19 @@ rdm:CollectionShape a sh:NodeShape ; ;
   sh:targetClass dctype:Collection ;
   sh:property [ sh:path dct:hasPart ; sh:name "부분 포함" ; sh:nodeKind sh:IRI ; sh:message "부분 포함(dct:hasPart): IRI" ] ;
   sh:property [ sh:path dct:identifier ; sh:name "식별자" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:message "식별자(dct:identifier): 필수 · 최대 1개 · IRI" ] ;
-  sh:property [ sh:path datacite:usesIdentifierScheme ; sh:name "식별자 체계" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "ARK" "arXiv" "bibcode" "DOI" "EAN13" "EISSN" "Handle" "ISBN" "ISSN" "ISTC" "LISSN" "LSID" "PMID" "PURL" "UPC" "URL" "URN" "URI" "UCI" ) ; sh:message "식별자 체계(datacite:usesIdentifierScheme): 필수 · 최대 1개 · 4.5 허용값 중 하나" ] ;
+  sh:property [ sh:path datacite:usesIdentifierScheme ; sh:name "식별자 체계" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "ARK" "arXiv" "bibcode" "DOI" "EAN13" "EISSN" "Handle" "ISBN" "ISSN" "ISTC" "LISSN" "LSID" "PMID" "PURL" "UPC" "URL" "URN" "URI" "UCI" ) ; sh:message "식별자 체계(datacite:usesIdentifierScheme): 필수 · 최대 1개 · 8.1 허용값 중 하나" ] ;
   sh:property [ sh:path dct:title ; sh:name "제목" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "제목(dct:title): 필수 · 최대 1개" ] ;
-  sh:property [ sh:path datacite:hasTitleType ; sh:name "제목 유형" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "AlternativeTitle" "Subtitle" "TranslatedTitle" "other" ) ; sh:message "제목 유형(datacite:hasTitleType): 최대 1개 · 4.5 허용값 중 하나" ] ;
+  sh:property [ sh:path datacite:hasTitleType ; sh:name "제목 유형" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "AlternativeTitle" "Subtitle" "TranslatedTitle" "other" ) ; sh:message "제목 유형(datacite:hasTitleType): 최대 1개 · 8.1 허용값 중 하나" ] ;
   sh:property [ sh:path dct:creator ; sh:name "생성자" ; sh:nodeKind sh:IRI ; sh:message "생성자(dct:creator): IRI" ] ;
   sh:property [ sh:path dct:date ; sh:name "일자" ; sh:datatype xsd:date ; sh:message "일자(dct:date): YYYY-MM-DD 날짜" ] ;
-  sh:property [ sh:path datacite:hasDateType ; sh:name "일자 유형" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "Created" "Updated" "Deleted" ) ; sh:message "일자 유형(datacite:hasDateType): 최대 1개 · 4.5 허용값 중 하나" ] ;
+  sh:property [ sh:path datacite:hasDateType ; sh:name "일자 유형" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "Created" "Updated" "Deleted" ) ; sh:message "일자 유형(datacite:hasDateType): 최대 1개 · 8.1 허용값 중 하나" ] ;
   sh:property [ sh:path dct:description ; sh:name "설명" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "설명(dct:description): 최대 1개" ] ;
   sh:property [ sh:path dct:subject ; sh:name "주제" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node rdm:SubjectConceptShape ; sh:message "주제(dct:subject): SubjectConcept 객체(주제 명칭 필수)" ] ;
   sh:property [ sh:path dcat:contactPoint ; sh:name "연락처" ; sh:datatype xsd:string ] ;
   sh:property [ sh:path dct:rights ; sh:name "권리" ; sh:nodeKind sh:Literal ] ;
   sh:property [ sh:path dcat:keyword ; sh:name "키워드" ; sh:nodeKind sh:Literal ] ;
-  sh:property [ sh:path dct:accessRights ; sh:name "접근 유형" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "open" "embargoed" "restricted" "closed" ) ; sh:message "접근 유형(dct:accessRights): 최대 1개 · 4.5 허용값 중 하나" ] ;
-  sh:property [ sh:path rdm:dataAccessRestriction ; sh:name "접근 제한" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "feeRequired" "registration" "institutional membership" "non-registration" "free" "other" ) ; sh:message "접근 제한(rdm:dataAccessRestriction): 최대 1개 · 4.5 허용값 중 하나" ] ;
+  sh:property [ sh:path dct:accessRights ; sh:name "접근 유형" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "open" "embargoed" "restricted" "closed" ) ; sh:message "접근 유형(dct:accessRights): 최대 1개 · 8.1 허용값 중 하나" ] ;
+  sh:property [ sh:path rdm:dataAccessRestriction ; sh:name "접근 제한" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "feeRequired" "registration" "institutional membership" "non-registration" "free" "other" ) ; sh:message "접근 제한(rdm:dataAccessRestriction): 최대 1개 · 8.1 허용값 중 하나" ] ;
   sh:or ( [ sh:path dct:date ; sh:maxCount 0 ] [ sh:path datacite:hasDateType ; sh:minCount 1 ] ) .
 
 rdm:DatasetShape a sh:NodeShape ; ;
@@ -46,23 +46,23 @@ rdm:DatasetShape a sh:NodeShape ; ;
   sh:property [ sh:path dct:hasPart ; sh:name "부분 포함" ; sh:nodeKind sh:IRI ; sh:message "부분 포함(dct:hasPart): IRI" ] ;
   sh:property [ sh:path dct:isPartOf ; sh:name "상위 소속" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:message "상위 소속(dct:isPartOf): 최대 1개 · IRI" ] ;
   sh:property [ sh:path dct:identifier ; sh:name "식별자" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:message "식별자(dct:identifier): 필수 · 최대 1개 · IRI" ] ;
-  sh:property [ sh:path datacite:usesIdentifierScheme ; sh:name "식별자 체계" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "ARK" "arXiv" "bibcode" "DOI" "EAN13" "EISSN" "Handle" "ISBN" "ISSN" "ISTC" "LISSN" "LSID" "PMID" "PURL" "UPC" "URL" "URN" "URI" "UCI" ) ; sh:message "식별자 체계(datacite:usesIdentifierScheme): 필수 · 최대 1개 · 4.5 허용값 중 하나" ] ;
+  sh:property [ sh:path datacite:usesIdentifierScheme ; sh:name "식별자 체계" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "ARK" "arXiv" "bibcode" "DOI" "EAN13" "EISSN" "Handle" "ISBN" "ISSN" "ISTC" "LISSN" "LSID" "PMID" "PURL" "UPC" "URL" "URN" "URI" "UCI" ) ; sh:message "식별자 체계(datacite:usesIdentifierScheme): 필수 · 최대 1개 · 8.1 허용값 중 하나" ] ;
   sh:property [ sh:path dct:title ; sh:name "제목" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "제목(dct:title): 필수 · 최대 1개" ] ;
-  sh:property [ sh:path datacite:hasTitleType ; sh:name "제목 유형" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "AlternativeTitle" "Subtitle" "TranslatedTitle" "other" ) ; sh:message "제목 유형(datacite:hasTitleType): 최대 1개 · 4.5 허용값 중 하나" ] ;
+  sh:property [ sh:path datacite:hasTitleType ; sh:name "제목 유형" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "AlternativeTitle" "Subtitle" "TranslatedTitle" "other" ) ; sh:message "제목 유형(datacite:hasTitleType): 최대 1개 · 8.1 허용값 중 하나" ] ;
   sh:property [ sh:path dct:creator ; sh:name "생성자" ; sh:minCount 1 ; sh:nodeKind sh:IRI ; sh:message "생성자(dct:creator): 필수 · IRI" ] ;
   sh:property [ sh:path dct:publisher ; sh:name "발행처" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:message "발행처(dct:publisher): 필수 · 최대 1개 · IRI" ] ;
   sh:property [ sh:path dct:issued ; sh:name "발행연도" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:gYear ; sh:message "발행연도(dct:issued): 필수 · 최대 1개 · YYYY 연도" ] ;
   sh:property [ sh:path dct:date ; sh:name "일자" ; sh:datatype xsd:date ; sh:message "일자(dct:date): YYYY-MM-DD 날짜" ] ;
-  sh:property [ sh:path datacite:hasDateType ; sh:name "일자 유형" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "Accepted" "Available" "Copyrighted" "Collected" "Created" "Issued" "Submitted" "Updated" "Valid" ) ; sh:message "일자 유형(datacite:hasDateType): 최대 1개 · 4.5 허용값 중 하나" ] ;
+  sh:property [ sh:path datacite:hasDateType ; sh:name "일자 유형" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "Accepted" "Available" "Copyrighted" "Collected" "Created" "Issued" "Submitted" "Updated" "Valid" ) ; sh:message "일자 유형(datacite:hasDateType): 최대 1개 · 8.1 허용값 중 하나" ] ;
   sh:property [ sh:path dct:description ; sh:name "설명" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "설명(dct:description): 최대 1개" ] ;
   sh:property [ sh:path dct:subject ; sh:name "주제" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node rdm:SubjectConceptShape ; sh:message "주제(dct:subject): SubjectConcept 객체(주제 명칭 필수)" ] ;
   sh:property [ sh:path dct:contributor ; sh:name "기여자" ; sh:nodeKind sh:IRI ; sh:message "기여자(dct:contributor): IRI" ] ;
-  sh:property [ sh:path rdm:contributorType ; sh:name "기여자 유형" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "ContactPerson" "DataCollector" "DataCurator" "DataManager" "Distributor" "Editor" "Funder" "HostingInstitution" "Producer" "ProjectLeader" "ProjectManager" "ProjectMember" "RegistrationAgency" "RegistrationAuthority" "RelatedPerson" "Researcher" "ResearchGroup" "RightsHolder" "Sponsor" "Supervisor" "WorkPackageLeader" "Other" ) ; sh:message "기여자 유형(rdm:contributorType): 최대 1개 · 4.5 허용값 중 하나" ] ;
+  sh:property [ sh:path rdm:contributorType ; sh:name "기여자 유형" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "ContactPerson" "DataCollector" "DataCurator" "DataManager" "Distributor" "Editor" "Funder" "HostingInstitution" "Producer" "ProjectLeader" "ProjectManager" "ProjectMember" "RegistrationAgency" "RegistrationAuthority" "RelatedPerson" "Researcher" "ResearchGroup" "RightsHolder" "Sponsor" "Supervisor" "WorkPackageLeader" "Other" ) ; sh:message "기여자 유형(rdm:contributorType): 최대 1개 · 8.1 허용값 중 하나" ] ;
   sh:property [ sh:path dcat:contactPoint ; sh:name "연락처" ; sh:datatype xsd:string ] ;
   sh:property [ sh:path dct:rights ; sh:name "권리" ; sh:nodeKind sh:Literal ] ;
   sh:property [ sh:path dcat:keyword ; sh:name "키워드" ; sh:nodeKind sh:Literal ] ;
-  sh:property [ sh:path dct:accessRights ; sh:name "접근 유형" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "open" "embargoed" "restricted" "closed" ) ; sh:message "접근 유형(dct:accessRights): 최대 1개 · 4.5 허용값 중 하나" ] ;
-  sh:property [ sh:path rdm:dataAccessRestriction ; sh:name "접근 제한" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "feeRequired" "registration" "institutional membership" "non-registration" "free" "other" ) ; sh:message "접근 제한(rdm:dataAccessRestriction): 최대 1개 · 4.5 허용값 중 하나" ] ;
+  sh:property [ sh:path dct:accessRights ; sh:name "접근 유형" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "open" "embargoed" "restricted" "closed" ) ; sh:message "접근 유형(dct:accessRights): 최대 1개 · 8.1 허용값 중 하나" ] ;
+  sh:property [ sh:path rdm:dataAccessRestriction ; sh:name "접근 제한" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "feeRequired" "registration" "institutional membership" "non-registration" "free" "other" ) ; sh:message "접근 제한(rdm:dataAccessRestriction): 최대 1개 · 8.1 허용값 중 하나" ] ;
   sh:property [ sh:path dct:license ; sh:name "라이선스" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:message "라이선스(dct:license): 최대 1개 · IRI" ] ;
   sh:property [ sh:path prov:wasGeneratedBy ; sh:name "생성 활동" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:message "생성 활동(prov:wasGeneratedBy): 최대 1개 · IRI" ] ;
   sh:or ( [ sh:path dct:date ; sh:maxCount 0 ] [ sh:path datacite:hasDateType ; sh:minCount 1 ] ) ;
@@ -72,29 +72,29 @@ rdm:FileShape a sh:NodeShape ; ;
   sh:targetClass dcat:Distribution ;
   sh:property [ sh:path dct:isPartOf ; sh:name "상위 소속" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:message "상위 소속(dct:isPartOf): 최대 1개 · IRI" ] ;
   sh:property [ sh:path dct:identifier ; sh:name "식별자" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:message "식별자(dct:identifier): 필수 · 최대 1개 · IRI" ] ;
-  sh:property [ sh:path datacite:usesIdentifierScheme ; sh:name "식별자 체계" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "ARK" "arXiv" "bibcode" "DOI" "EAN13" "EISSN" "Handle" "ISBN" "ISSN" "ISTC" "LISSN" "LSID" "PMID" "PURL" "UPC" "URL" "URN" "URI" "UCI" ) ; sh:message "식별자 체계(datacite:usesIdentifierScheme): 필수 · 최대 1개 · 4.5 허용값 중 하나" ] ;
+  sh:property [ sh:path datacite:usesIdentifierScheme ; sh:name "식별자 체계" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "ARK" "arXiv" "bibcode" "DOI" "EAN13" "EISSN" "Handle" "ISBN" "ISSN" "ISTC" "LISSN" "LSID" "PMID" "PURL" "UPC" "URL" "URN" "URI" "UCI" ) ; sh:message "식별자 체계(datacite:usesIdentifierScheme): 필수 · 최대 1개 · 8.1 허용값 중 하나" ] ;
   sh:property [ sh:path dct:title ; sh:name "제목" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "제목(dct:title): 필수 · 최대 1개" ] ;
-  sh:property [ sh:path datacite:hasTitleType ; sh:name "제목 유형" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "AlternativeTitle" "Subtitle" "TranslatedTitle" "other" ) ; sh:message "제목 유형(datacite:hasTitleType): 최대 1개 · 4.5 허용값 중 하나" ] ;
+  sh:property [ sh:path datacite:hasTitleType ; sh:name "제목 유형" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "AlternativeTitle" "Subtitle" "TranslatedTitle" "other" ) ; sh:message "제목 유형(datacite:hasTitleType): 최대 1개 · 8.1 허용값 중 하나" ] ;
   sh:property [ sh:path dct:creator ; sh:name "생성자" ; sh:minCount 1 ; sh:nodeKind sh:IRI ; sh:message "생성자(dct:creator): 필수 · IRI" ] ;
   sh:property [ sh:path dct:publisher ; sh:name "발행처" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:message "발행처(dct:publisher): 필수 · 최대 1개 · IRI" ] ;
   sh:property [ sh:path dct:issued ; sh:name "발행연도" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:gYear ; sh:message "발행연도(dct:issued): 필수 · 최대 1개 · YYYY 연도" ] ;
   sh:property [ sh:path dct:date ; sh:name "일자" ; sh:datatype xsd:date ; sh:message "일자(dct:date): YYYY-MM-DD 날짜" ] ;
-  sh:property [ sh:path datacite:hasDateType ; sh:name "일자 유형" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "Accepted" "Available" "Copyrighted" "Collected" "Created" "Issued" "Submitted" "Updated" "Valid" ) ; sh:message "일자 유형(datacite:hasDateType): 최대 1개 · 4.5 허용값 중 하나" ] ;
+  sh:property [ sh:path datacite:hasDateType ; sh:name "일자 유형" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "Accepted" "Available" "Copyrighted" "Collected" "Created" "Issued" "Submitted" "Updated" "Valid" ) ; sh:message "일자 유형(datacite:hasDateType): 최대 1개 · 8.1 허용값 중 하나" ] ;
   sh:property [ sh:path dct:description ; sh:name "설명" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "설명(dct:description): 최대 1개" ] ;
   sh:property [ sh:path dct:subject ; sh:name "주제" ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node rdm:SubjectConceptShape ; sh:message "주제(dct:subject): SubjectConcept 객체(주제 명칭 필수)" ] ;
   sh:property [ sh:path dct:contributor ; sh:name "기여자" ; sh:nodeKind sh:IRI ; sh:message "기여자(dct:contributor): IRI" ] ;
-  sh:property [ sh:path rdm:contributorType ; sh:name "기여자 유형" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "ContactPerson" "DataCollector" "DataCurator" "DataManager" "Distributor" "Editor" "Funder" "HostingInstitution" "Producer" "ProjectLeader" "ProjectManager" "ProjectMember" "RegistrationAgency" "RegistrationAuthority" "RelatedPerson" "Researcher" "ResearchGroup" "RightsHolder" "Sponsor" "Supervisor" "WorkPackageLeader" "Other" ) ; sh:message "기여자 유형(rdm:contributorType): 최대 1개 · 4.5 허용값 중 하나" ] ;
+  sh:property [ sh:path rdm:contributorType ; sh:name "기여자 유형" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "ContactPerson" "DataCollector" "DataCurator" "DataManager" "Distributor" "Editor" "Funder" "HostingInstitution" "Producer" "ProjectLeader" "ProjectManager" "ProjectMember" "RegistrationAgency" "RegistrationAuthority" "RelatedPerson" "Researcher" "ResearchGroup" "RightsHolder" "Sponsor" "Supervisor" "WorkPackageLeader" "Other" ) ; sh:message "기여자 유형(rdm:contributorType): 최대 1개 · 8.1 허용값 중 하나" ] ;
   sh:property [ sh:path dcat:contactPoint ; sh:name "연락처" ; sh:datatype xsd:string ] ;
   sh:property [ sh:path dct:rights ; sh:name "권리" ; sh:nodeKind sh:Literal ] ;
   sh:property [ sh:path dcat:keyword ; sh:name "키워드" ; sh:nodeKind sh:Literal ] ;
-  sh:property [ sh:path dct:accessRights ; sh:name "접근 유형" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "open" "embargoed" "restricted" "closed" ) ; sh:message "접근 유형(dct:accessRights): 최대 1개 · 4.5 허용값 중 하나" ] ;
-  sh:property [ sh:path rdm:dataAccessRestriction ; sh:name "접근 제한" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "feeRequired" "registration" "institutional membership" "non-registration" "free" "other" ) ; sh:message "접근 제한(rdm:dataAccessRestriction): 최대 1개 · 4.5 허용값 중 하나" ] ;
+  sh:property [ sh:path dct:accessRights ; sh:name "접근 유형" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "open" "embargoed" "restricted" "closed" ) ; sh:message "접근 유형(dct:accessRights): 최대 1개 · 8.1 허용값 중 하나" ] ;
+  sh:property [ sh:path rdm:dataAccessRestriction ; sh:name "접근 제한" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "feeRequired" "registration" "institutional membership" "non-registration" "free" "other" ) ; sh:message "접근 제한(rdm:dataAccessRestriction): 최대 1개 · 8.1 허용값 중 하나" ] ;
   sh:property [ sh:path dct:license ; sh:name "라이선스" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:message "라이선스(dct:license): 최대 1개 · IRI" ] ;
   sh:property [ sh:path dct:coverage ; sh:name "수록 범위" ; sh:nodeKind sh:Literal ] ;
-  sh:property [ sh:path dct:type ; sh:name "유형" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "Event" "Image" "InteractiveResource" "MovingImage" "PhysicalObject" "Service" "Software" "Sound" "StillImage" "Text" "other" ) ; sh:message "유형(dct:type): 최대 1개 · 4.5 허용값 중 하나" ] ;
+  sh:property [ sh:path dct:type ; sh:name "유형" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "Event" "Image" "InteractiveResource" "MovingImage" "PhysicalObject" "Service" "Software" "Sound" "StillImage" "Text" "other" ) ; sh:message "유형(dct:type): 최대 1개 · 8.1 허용값 중 하나" ] ;
   sh:property [ sh:path dct:format ; sh:name "형식" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:message "형식(dct:format): 최대 1개" ] ;
   sh:property [ sh:path dct:extent ; sh:name "크기" ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] ) ; sh:minInclusive 0 ; sh:message "크기(dct:extent): 최대 1개 · 0 이상의 수" ] ;
-  sh:property [ sh:path rdm:sizeUnit ; sh:name "크기 단위" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "Byte" "Mega Byte" "Giga Byte" "Tera Byte" ) ; sh:message "크기 단위(rdm:sizeUnit): 최대 1개 · 4.5 허용값 중 하나" ] ;
+  sh:property [ sh:path rdm:sizeUnit ; sh:name "크기 단위" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "Byte" "Mega Byte" "Giga Byte" "Tera Byte" ) ; sh:message "크기 단위(rdm:sizeUnit): 최대 1개 · 8.1 허용값 중 하나" ] ;
   sh:property [ sh:path prov:wasGeneratedBy ; sh:name "생성 활동" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:message "생성 활동(prov:wasGeneratedBy): 최대 1개 · IRI" ] ;
   sh:or ( [ sh:path dct:date ; sh:maxCount 0 ] [ sh:path datacite:hasDateType ; sh:minCount 1 ] ) ;
   sh:or ( [ sh:path dct:contributor ; sh:maxCount 0 ] [ sh:path rdm:contributorType ; sh:minCount 1 ] ) .
@@ -102,27 +102,27 @@ rdm:FileShape a sh:NodeShape ; ;
 rdm:RepositoryShape a sh:NodeShape ; ;
   sh:targetClass dcat:Catalog ;
   sh:property [ sh:path dct:identifier ; sh:name "식별자" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:message "식별자(dct:identifier): 필수 · 최대 1개 · IRI" ] ;
-  sh:property [ sh:path datacite:usesIdentifierScheme ; sh:name "식별자 체계" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "ARK" "arXiv" "bibcode" "DOI" "EAN13" "EISSN" "Handle" "ISBN" "ISSN" "ISTC" "LISSN" "LSID" "PMID" "PURL" "UPC" "URL" "URN" "URI" "UCI" ) ; sh:message "식별자 체계(datacite:usesIdentifierScheme): 필수 · 최대 1개 · 4.5 허용값 중 하나" ] ;
+  sh:property [ sh:path datacite:usesIdentifierScheme ; sh:name "식별자 체계" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "ARK" "arXiv" "bibcode" "DOI" "EAN13" "EISSN" "Handle" "ISBN" "ISSN" "ISTC" "LISSN" "LSID" "PMID" "PURL" "UPC" "URL" "URN" "URI" "UCI" ) ; sh:message "식별자 체계(datacite:usesIdentifierScheme): 필수 · 최대 1개 · 8.1 허용값 중 하나" ] ;
   sh:property [ sh:path dct:title ; sh:name "제목" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "제목(dct:title): 필수 · 최대 1개" ] ;
-  sh:property [ sh:path datacite:hasTitleType ; sh:name "제목 유형" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "AlternativeTitle" "Subtitle" "TranslatedTitle" "other" ) ; sh:message "제목 유형(datacite:hasTitleType): 최대 1개 · 4.5 허용값 중 하나" ] ;
+  sh:property [ sh:path datacite:hasTitleType ; sh:name "제목 유형" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "AlternativeTitle" "Subtitle" "TranslatedTitle" "other" ) ; sh:message "제목 유형(datacite:hasTitleType): 최대 1개 · 8.1 허용값 중 하나" ] ;
   sh:property [ sh:path dct:description ; sh:name "설명" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "설명(dct:description): 최대 1개" ] ;
   sh:property [ sh:path dct:subject ; sh:name "주제" ; sh:minCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node rdm:SubjectConceptShape ; sh:message "주제(dct:subject): 필수 · SubjectConcept 객체(주제 명칭 필수)" ] ;
   sh:property [ sh:path dcat:contactPoint ; sh:name "연락처" ; sh:datatype xsd:string ] ;
-  sh:property [ sh:path dct:accessRights ; sh:name "접근 유형" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "open" "embargoed" "restricted" "closed" ) ; sh:message "접근 유형(dct:accessRights): 필수 · 최대 1개 · 4.5 허용값 중 하나" ] ;
+  sh:property [ sh:path dct:accessRights ; sh:name "접근 유형" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "open" "embargoed" "restricted" "closed" ) ; sh:message "접근 유형(dct:accessRights): 필수 · 최대 1개 · 8.1 허용값 중 하나" ] ;
   sh:property [ sh:path dct:license ; sh:name "라이선스" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:message "라이선스(dct:license): 필수 · 최대 1개 · IRI" ] ;
   sh:property [ sh:path rdm:dataLicenseName ; sh:name "라이선스 이름" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "라이선스 이름(rdm:dataLicenseName): 필수 · 최대 1개" ] ;
-  sh:property [ sh:path dct:type ; sh:name "유형" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "disciplinary" "governmental" "institutional" "multidisciplinary" "project-related" "other" ) ; sh:message "유형(dct:type): 필수 · 최대 1개 · 4.5 허용값 중 하나" ] ;
+  sh:property [ sh:path dct:type ; sh:name "유형" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "disciplinary" "governmental" "institutional" "multidisciplinary" "project-related" "other" ) ; sh:message "유형(dct:type): 필수 · 최대 1개 · 8.1 허용값 중 하나" ] ;
   sh:property [ sh:path foaf:homepage ; sh:name "리포지터리 웹주소" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:message "리포지터리 웹주소(foaf:homepage): 필수 · 최대 1개 · IRI" ] ;
   sh:property [ sh:path dct:language ; sh:name "리포지터리 언어" ; sh:minCount 1 ; sh:datatype xsd:string ; sh:pattern "^[a-z]{3}$" ; sh:message "리포지터리 언어(dct:language): 필수 · ISO 639-3 세 글자 소문자 코드" ] ;
   sh:property [ sh:path rdm:institutionName ; sh:name "기관 이름" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "기관 이름(rdm:institutionName): 필수 · 최대 1개" ] ;
   sh:property [ sh:path rdm:institutionCountry ; sh:name "기관 국가" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:pattern "^[A-Z]{3}$" ; sh:message "기관 국가(rdm:institutionCountry): 필수 · 최대 1개 · ISO 3166-1 alpha-3 세 글자 대문자 코드" ] ;
-  sh:property [ sh:path rdm:responsibilityType ; sh:name "기관 책임 유형" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "funding" "general" "main" "sponsoring" "technical" "other" ) ; sh:message "기관 책임 유형(rdm:responsibilityType): 최대 1개 · 4.5 허용값 중 하나" ] ;
+  sh:property [ sh:path rdm:responsibilityType ; sh:name "기관 책임 유형" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "funding" "general" "main" "sponsoring" "technical" "other" ) ; sh:message "기관 책임 유형(rdm:responsibilityType): 최대 1개 · 8.1 허용값 중 하나" ] ;
   sh:property [ sh:path rdm:institutionContact ; sh:name "기관 연락처" ; sh:datatype xsd:string ] ;
-  sh:property [ sh:path rdm:databaseAccessType ; sh:name "리포지터리 접근 유형" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "open" "restricted" "closed" ) ; sh:message "리포지터리 접근 유형(rdm:databaseAccessType): 필수 · 최대 1개 · 4.5 허용값 중 하나" ] ;
-  sh:property [ sh:path rdm:dataUpload ; sh:name "데이터 제출 유형" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "open" "restricted" "closed" ) ; sh:message "데이터 제출 유형(rdm:dataUpload): 필수 · 최대 1개 · 4.5 허용값 중 하나" ] ;
-  sh:property [ sh:path rdm:versioning ; sh:name "버전 관리" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "yes" "no" "unknown" ) ; sh:message "버전 관리(rdm:versioning): 필수 · 최대 1개 · 4.5 허용값 중 하나" ] ;
-  sh:property [ sh:path rdm:enhancedPublication ; sh:name "출판물 상호참조" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "yes" "no" "unknown" ) ; sh:message "출판물 상호참조(rdm:enhancedPublication): 필수 · 최대 1개 · 4.5 허용값 중 하나" ] ;
-  sh:property [ sh:path rdm:qualityManagement ; sh:name "품질 관리" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "yes" "no" "unknown" ) ; sh:message "품질 관리(rdm:qualityManagement): 필수 · 최대 1개 · 4.5 허용값 중 하나" ] .
+  sh:property [ sh:path rdm:databaseAccessType ; sh:name "리포지터리 접근 유형" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "open" "restricted" "closed" ) ; sh:message "리포지터리 접근 유형(rdm:databaseAccessType): 필수 · 최대 1개 · 8.1 허용값 중 하나" ] ;
+  sh:property [ sh:path rdm:dataUpload ; sh:name "데이터 제출 유형" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "open" "restricted" "closed" ) ; sh:message "데이터 제출 유형(rdm:dataUpload): 필수 · 최대 1개 · 8.1 허용값 중 하나" ] ;
+  sh:property [ sh:path rdm:versioning ; sh:name "버전 관리" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "yes" "no" "unknown" ) ; sh:message "버전 관리(rdm:versioning): 필수 · 최대 1개 · 8.1 허용값 중 하나" ] ;
+  sh:property [ sh:path rdm:enhancedPublication ; sh:name "출판물 상호참조" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "yes" "no" "unknown" ) ; sh:message "출판물 상호참조(rdm:enhancedPublication): 필수 · 최대 1개 · 8.1 허용값 중 하나" ] ;
+  sh:property [ sh:path rdm:qualityManagement ; sh:name "품질 관리" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "yes" "no" "unknown" ) ; sh:message "품질 관리(rdm:qualityManagement): 필수 · 최대 1개 · 8.1 허용값 중 하나" ] .
 
 rdm:SubjectConceptShape a sh:NodeShape ; ;
   sh:targetClass skos:Concept ;

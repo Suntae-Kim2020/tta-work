@@ -5,9 +5,9 @@
 # 이용조건 표시 근거: 운영요령 제19조의3제7항 · 작성지침 6.6
 # ============================================================================
 # SHACL 검증 스키마 — TTAK.KO-10.1530
-# 4절 요소 정의표(원천)에서 생성: 객체별 필수 여부 → sh:minCount, 다중성 → sh:maxCount,
-# 코드표(4.5) → sh:in, 원 표준 XML Schema 타입 → sh:datatype.
-# 센서 종류별 측정 범위(4.6 = 원 표준 <표 6-1>)는 두 단계로 검증한다.
+# 7절 요소 정의표(원천)에서 생성: 객체별 필수 여부 → sh:minCount, 다중성 → sh:maxCount,
+# 코드표(7.6) → sh:in, 원 표준 XML Schema 타입 → sh:datatype.
+# 센서 종류별 측정 범위(6절 = 원 표준 <표 6-1>)는 두 단계로 검증한다.
 #   ① 디바이스: (센서 종류, 단위, 값 타입) 조합과 (단위, UCUM 코드) 짝 — sh:or
 #   ② 관측: 측정 디바이스(DeviceID)의 종류·단위·값 타입과 대조한 센싱값 범위 — sh:sparql
 #      (관측 검증은 해당 디바이스 정보를 함께 담은 데이터에서 수행한다)
@@ -40,28 +40,28 @@ koai:SectionShape a sh:NodeShape ;
   sh:property [ sh:path koai:fishAge ; sh:name "사육연령" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:message "사육연령(koai:fishAge): 필수 · 최대 1개 · 정수" ] ;
   sh:property [ sh:path koai:rearingArea ; sh:name "사육면적" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ; sh:message "사육면적(koai:rearingArea): 필수 · 최대 1개 · 십진수 · 0 이상" ] ;
   sh:property [ sh:path koai:rearingDensity ; sh:name "사육밀도" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ; sh:message "사육밀도(koai:rearingDensity): 필수 · 최대 1개 · 십진수 · 0 이상" ] ;
-  sh:property [ sh:path koai:waterTankType ; sh:name "수조 형태" ; sh:maxCount 1 ; sh:in ( "0x01" "0x02" "0x03" "0x04" ) ; sh:message "수조 형태(koai:waterTankType): 최대 1개 · 4.5의 코드 값" ] .
+  sh:property [ sh:path koai:waterTankType ; sh:name "수조 형태" ; sh:maxCount 1 ; sh:in ( "0x01" "0x02" "0x03" "0x04" ) ; sh:message "수조 형태(koai:waterTankType): 최대 1개 · 7.6의 코드 값" ] .
 
 koai:DeviceShape a sh:NodeShape ;
   sh:targetClass sosa:Sensor ;
   sh:property [ sh:path koai:sectionRef ; sh:name "수조 식별자" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ; sh:message "수조 식별자(koai:sectionRef): 필수 · 최대 1개 · 문자열" ] ;
   sh:property [ sh:path dct:identifier ; sh:name "디바이스 식별자" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ; sh:message "디바이스 식별자(dct:identifier): 필수 · 최대 1개 · 문자열" ] ;
-  sh:property [ sh:path koai:deviceClass ; sh:name "디바이스 분류" ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "0x01" "0x02" "0x03" ) ; sh:message "디바이스 분류(koai:deviceClass): 필수 · 최대 1개 · 4.5의 코드 값" ] ;
-  sh:property [ sh:path koai:sensorType ; sh:name "센서 종류" ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "1"^^xsd:short "2"^^xsd:short "3"^^xsd:short "4"^^xsd:short "5"^^xsd:short "6"^^xsd:short "7"^^xsd:short "8"^^xsd:short "9"^^xsd:short "10"^^xsd:short "11"^^xsd:short ) ; sh:message "센서 종류(koai:sensorType): 필수 · 최대 1개 · 4.5의 코드 값" ] ;
+  sh:property [ sh:path koai:deviceClass ; sh:name "디바이스 분류" ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "0x01" "0x02" "0x03" ) ; sh:message "디바이스 분류(koai:deviceClass): 필수 · 최대 1개 · 7.6의 코드 값" ] ;
+  sh:property [ sh:path koai:sensorType ; sh:name "센서 종류" ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "1"^^xsd:short "2"^^xsd:short "3"^^xsd:short "4"^^xsd:short "5"^^xsd:short "6"^^xsd:short "7"^^xsd:short "8"^^xsd:short "9"^^xsd:short "10"^^xsd:short "11"^^xsd:short ) ; sh:message "센서 종류(koai:sensorType): 필수 · 최대 1개 · 7.6의 코드 값" ] ;
   sh:property [ sh:path dct:title ; sh:name "디바이스 이름" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:message "디바이스 이름(dct:title): 최대 1개 · 문자열" ] ;
   sh:property [ sh:path koai:modelName ; sh:name "모델명" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:message "모델명(koai:modelName): 최대 1개 · 문자열" ] ;
   sh:property [ sh:path koai:modelNumber ; sh:name "모델 번호" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:message "모델 번호(koai:modelNumber): 최대 1개 · 문자열" ] ;
   sh:property [ sh:path koai:manufacturer ; sh:name "제조사 이름" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:message "제조사 이름(koai:manufacturer): 최대 1개 · 문자열" ] ;
   sh:property [ sh:path koai:reportInterval ; sh:name "센싱 주기" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:short ; sh:minInclusive 1 ; sh:message "센싱 주기(koai:reportInterval): 필수 · 최대 1개 · 정수(short) · 1 이상" ] ;
-  sh:property [ sh:path qudt:unit ; sh:name "센싱값 단위" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:in ( unit:L-PER-MIN unit:PH unit:DEG_C unit:MilliGM-PER-L unit:GM-PER-L unit:PPM unit:PPTH unit:MilliV unit:MicroS-PER-CentiM unit:NTU unit:M unit:PERCENT unit:GM-PER-KiloGM ) ; sh:message "센싱값 단위(qudt:unit): 필수 · 최대 1개 · 4.7의 단위 IRI" ] ;
+  sh:property [ sh:path qudt:unit ; sh:name "센싱값 단위" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:in ( unit:L-PER-MIN unit:PH unit:DEG_C unit:MilliGM-PER-L unit:GM-PER-L unit:PPM unit:PPTH unit:MilliV unit:MicroS-PER-CentiM unit:NTU unit:M unit:PERCENT unit:GM-PER-KiloGM ) ; sh:message "센싱값 단위(qudt:unit): 필수 · 최대 1개 · 7.7의 단위 IRI" ] ;
   sh:property [ sh:path qudt:ucumCode ; sh:name "센싱값 단위 코드(UCUM)" ; sh:maxCount 1 ; sh:datatype qudt:UCUMcs ; sh:message "센싱값 단위 코드(UCUM)(qudt:ucumCode): 최대 1개 · UCUM 코드" ] ;
-  sh:property [ sh:path koai:valueType ; sh:name "센싱값 타입" ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "1"^^xsd:short "2"^^xsd:short ) ; sh:message "센싱값 타입(koai:valueType): 필수 · 최대 1개 · 4.5의 코드 값" ] ;
+  sh:property [ sh:path koai:valueType ; sh:name "센싱값 타입" ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "1"^^xsd:short "2"^^xsd:short ) ; sh:message "센싱값 타입(koai:valueType): 필수 · 최대 1개 · 7.6의 코드 값" ] ;
   sh:property [ sh:path dct:created ; sh:name "설치 일시" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ; sh:message "설치 일시(dct:created): 필수 · 최대 1개 · 날짜시간" ] ;
   sh:property [ sh:path koai:locX ; sh:name "설치 위치 x 좌표(위도)" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:message "설치 위치 x 좌표(위도)(koai:locX): 필수 · 최대 1개 · 정수" ] ;
   sh:property [ sh:path koai:locY ; sh:name "설치 위치 y 좌표(경도)" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:message "설치 위치 y 좌표(경도)(koai:locY): 필수 · 최대 1개 · 정수" ] ;
   sh:property [ sh:path koai:installLocationName ; sh:name "설치 위치 이름" ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:message "설치 위치 이름(koai:installLocationName): 최대 1개 · 문자열" ] ;
-  sh:property [ sh:path koai:installStatus ; sh:name "설치 상태" ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "0x01" "0x02" "0x03" "0x04" ) ; sh:message "설치 상태(koai:installStatus): 필수 · 최대 1개 · 4.5의 코드 값" ] ;
-  sh:property [ sh:path koai:operationStatus ; sh:name "운용 상태" ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "0x01" "0x02" ) ; sh:message "운용 상태(koai:operationStatus): 필수 · 최대 1개 · 4.5의 코드 값" ] ;
+  sh:property [ sh:path koai:installStatus ; sh:name "설치 상태" ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "0x01" "0x02" "0x03" "0x04" ) ; sh:message "설치 상태(koai:installStatus): 필수 · 최대 1개 · 7.6의 코드 값" ] ;
+  sh:property [ sh:path koai:operationStatus ; sh:name "운용 상태" ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "0x01" "0x02" ) ; sh:message "운용 상태(koai:operationStatus): 필수 · 최대 1개 · 7.6의 코드 값" ] ;
   sh:or (
     [ sh:property [ sh:path koai:sensorType ; sh:hasValue "1"^^xsd:short ] ; sh:property [ sh:path qudt:unit ; sh:in ( unit:L-PER-MIN ) ] ; sh:property [ sh:path koai:valueType ; sh:hasValue "1"^^xsd:short ] ]  # 유량 센서
     [ sh:property [ sh:path koai:sensorType ; sh:hasValue "2"^^xsd:short ] ; sh:property [ sh:path qudt:unit ; sh:in ( unit:PH ) ] ; sh:property [ sh:path koai:valueType ; sh:hasValue "2"^^xsd:short ] ]  # 수소 이온 농도 센서
@@ -90,7 +90,7 @@ koai:DeviceShape a sh:NodeShape ;
     [ sh:property [ sh:path qudt:unit ; sh:hasValue unit:PERCENT ] ; sh:property [ sh:path qudt:ucumCode ; sh:minCount 1 ; sh:hasValue "%"^^qudt:UCUMcs ] ]
     [ sh:property [ sh:path qudt:unit ; sh:hasValue unit:GM-PER-KiloGM ] ; sh:property [ sh:path qudt:ucumCode ; sh:minCount 1 ; sh:hasValue "g.kg-1"^^qudt:UCUMcs ] ]
   ) ;
-  sh:message "디바이스: 센서 종류·단위·값 타입 조합은 4.6(<표 6-1>), 단위와 UCUM 코드 짝은 4.7을 따른다" .
+  sh:message "디바이스: 센서 종류·단위·값 타입 조합은 6절(<표 6-1>), 단위와 UCUM 코드 짝은 7.7을 따른다" .
 
 koai:ObservationShape a sh:NodeShape ;
   sh:targetClass sosa:Observation ;
@@ -98,10 +98,10 @@ koai:ObservationShape a sh:NodeShape ;
   sh:property [ sh:path koai:deviceRef ; sh:name "디바이스 식별자" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ; sh:message "디바이스 식별자(koai:deviceRef): 필수 · 최대 1개 · 문자열" ] ;
   sh:property [ sh:path sosa:resultTime ; sh:name "센싱 시각" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ; sh:message "센싱 시각(sosa:resultTime): 필수 · 최대 1개 · 날짜시간" ] ;
   sh:property [ sh:path sosa:hasSimpleResult ; sh:name "센싱값" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "센싱값(sosa:hasSimpleResult): 필수 · 최대 1개" ] ;
-  sh:property [ sh:path koai:validityLevel ; sh:name "센서 값 수준" ; sh:maxCount 1 ; sh:in ( "1"^^xsd:short "2"^^xsd:short "3"^^xsd:short ) ; sh:message "센서 값 수준(koai:validityLevel): 최대 1개 · 4.5의 코드 값" ] ;
-  sh:property [ sh:path koai:sensorStatus ; sh:name "센서 상태" ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "0x01" "0x02" "0x03" "0x04" "0x05" "0x06" "0x07" "0x08" "0x09" "0x0A" "0x0B" "0x0C" "0x0D" "0x0E" "0x0F" "0x10" "0x11" "0x12" "0x13" "0x14" "0x15" ) ; sh:message "센서 상태(koai:sensorStatus): 필수 · 최대 1개 · 4.5의 코드 값" ] ;
+  sh:property [ sh:path koai:validityLevel ; sh:name "센서 값 수준" ; sh:maxCount 1 ; sh:in ( "1"^^xsd:short "2"^^xsd:short "3"^^xsd:short ) ; sh:message "센서 값 수준(koai:validityLevel): 최대 1개 · 7.6의 코드 값" ] ;
+  sh:property [ sh:path koai:sensorStatus ; sh:name "센서 상태" ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "0x01" "0x02" "0x03" "0x04" "0x05" "0x06" "0x07" "0x08" "0x09" "0x0A" "0x0B" "0x0C" "0x0D" "0x0E" "0x0F" "0x10" "0x11" "0x12" "0x13" "0x14" "0x15" ) ; sh:message "센서 상태(koai:sensorStatus): 필수 · 최대 1개 · 7.6의 코드 값" ] ;
   sh:sparql [
-    sh:message "센싱값이 측정 디바이스의 센서 종류·단위별 측정 범위(4.6, <표 6-1>) 또는 값 타입(ValueType)에 맞지 않는다" ;
+    sh:message "센싱값이 측정 디바이스의 센서 종류·단위별 측정 범위(6절, <표 6-1>) 또는 값 타입(ValueType)에 맞지 않는다" ;
     sh:prefixes koai:Prefixes ;
     sh:select """
     SELECT $this ?v WHERE {

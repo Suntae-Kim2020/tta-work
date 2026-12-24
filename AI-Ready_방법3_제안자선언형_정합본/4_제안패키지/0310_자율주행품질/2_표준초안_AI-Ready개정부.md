@@ -1,21 +1,162 @@
 # TTAK.KO-11.0310 AI-Ready 개정 표준초안(개정부) — JSON 형태의 자율주행 학습용 데이터 품질 검증 지침 — 정확성 및 다양성
-정보통신단체표준(국문표준) · TTAK.KO-11.0310 · 제정 2022.12.07 · AI-Ready 개정 제안 · 소관 PG604 (소프트웨어 품질평가) · 에디터 에스에스엘㈜
 
-> 이 초안은 **AI-Ready 개정부 중심**으로 작성되었다. 원 표준의 도메인 본문(적용범위·용어·요소 상세)은 원 표준을 계승·참조하고, AI-Ready 개정으로 새로 추가·강화되는 부분 — 인용 표준 보강(2절), 요소 정의표의 정의·전역 어휘 식별자(4절), 기계가독 부속서(5절·부속서), 참조구현 안내(부록) — 을 실제로 채웠다. 절 번호와 양식은 「정보통신단체표준 작성지침(TTAR-09.0040)」과 그 AI-Ready 개정안(6.5.3·6.5.7·6.6·6.7)을 따른다.
+<!-- hwpx:paper a4 -->
+<!-- hwpx:notitle -->
+<!-- hwpx:pageimage 원표준_쪽그림/원표준_1쪽.png -->
+<!-- hwpx:skip -->
+**[원 표준 표지]** 정보통신단체표준(국문표준) · TTAK.KO-11.0310 · 제정일: 2022년 12월 07일
 
-> **작성 주체.** 요소 정의표의 전역 어휘 식별자(IRI) 매핑과 모든 부속서는 **에디터**가 제안 단계의 「기계가독 산출물 선언서」(별지 제11-1호서식)에 따라 작성했다(운영요령 제19조의3제1항, 작성지침 6.5.7). 별도의 공동 에디터(어휘 전문가)를 두지 아니한다. 선언과의 일치는 상정 시 자가점검표(별지 제21-1호서식) 3부에서 확인한다.
+JSON 형태의 자율주행 학습용 데이터 품질 검증 지침 – 정확성 및 다양성
 
+Guidelines for Quality Verification of Training Data of Autonomous Driving in JSON Format – Accuracy and Diversity
+<!-- hwpx:/skip -->
+
+<!-- hwpx:pagebreak -->
+<!-- hwpx:pageimage 원표준_쪽그림/원표준_2쪽.png -->
+<!-- hwpx:skip -->
+**표준초안 검토 위원회** 소프트웨어 품질평가 프로젝트그룹(PG604)
+
+**표준안 심의 위원회** 소프트웨어/콘텐츠 기술위원회(TC6)
+
+|  | 성명 | 소 속 | 직위 | 위원회 및 직위 |
+|---|---|---|---|---|
+| 표준(과제) 제안 | 박찬림 | ㈜에스에스엘 | 대표 |  |
+|  | 김성규 | ㈜에스에스엘 | 차장 |  |
+|  | 조용현 | ㈜비오피 | 부대표 |  |
+|  | 고정욱 | TTA | 전임연구원 |  |
+| 표준 초안 에디터 | 박찬림 | ㈜에스에스엘 | 대표 | PG 604 위원 |
+|  | 김성규 | ㈜에스에스엘 | 차장 | PG 604 위원 |
+|  | 고정욱 | TTA | 전임연구원 | PG 604 위원 |
+| 사무국 담당 | 김찬영 | TTA | 선임연구원 |  |
+
+본 문서에 대한 저작권은 TTA에 있으며, TTA와 사전 협의 없이 이 문서의 전체 또는 일부를 상업적 목적으로 복제 또는 배포해서는 안 됩니다.
+
+본 표준 발간 이전에 접수된 지식재산권 확약서 정보는 본 표준의 ‘부록(지식재산권 확약서 정보)’에 명시하고 있으며, 이후 접수된 지식재산권 확약서는 TTA 웹사이트에서 확인할 수 있습니다. 준용표준인 경우 해당 표준화기구 또는 단체의 웹사이트에서 이를 확인해야 합니다.
+
+본 표준과 관련하여 접수된 확약서 외의 지식재산권이 존재할 수 있습니다.
+
+발행인 : 한국정보통신기술협회 회장<br>발행처 : 한국정보통신기술협회<br>13591, 경기도 성남시 분당구 분당로 47<br>Tel : 031-724-0114, Fax : 031-724-0109<br>발행일 : 2022. 12. 07.
+<!-- hwpx:/skip -->
+
+<!-- hwpx:pagebreak -->
+<!-- hwpx:pagenum roman -->
 ## 서문
+
+### 1 표준의 목적
+
+이 표준의 목적은 자율주행 학습용 데이터를 활용하는 인공지능 소프트웨어의 신뢰성 확보를 위한 자율주행 인공지능 학습용 데이터의 품질평가·검증·관리를 위하여 공통적으로 갖추어야할 구조 정확성 및 다양성을 반영한 스키마 구조를 제시하는 데 있다.
+
+### 2 주요 내용 요약
+
+4차 산업혁명 기술의 핵심기술 중 하나인 자율주행은 단순 이동 수단 개념을 넘어서 접근성, 안전성, 편리성 측면에서 혁신적인 변화를 가져오면서 자동차 산업 전반의 패러다임을 이끌어내고 있다. 이러한 패러다임 전환에서 자동차 산업을 넘어 모빌리티 산업을 선도하기 위해서는 자율주행의 기술적·안전성 측면의 신뢰성 확보가 무엇보다 중요하다.
+
+자율주행 신뢰성 확보를 위해 자율주행 핵심 기술 중 가장 중요한 기술 요소인 인공지능 소프트웨어의 고도화가 필수적이다. 인공지능 소프트웨어는 자동차의 브레인 역할로 각종 센서를 통해 수집된 주행환경 데이터를 토대로 주행환경, 위치 인식 및 맵핑, 인지, 판단, 제어를 통해 주변 교통환경 정보를 파악하여 자율주행을 가능하게 한다.
+
+인공지능 소프트웨어 고도화는 대규모로 수집된 데이터를 학습함으로써 진전되며, 고도화 과정은 학습 데이터의 품질에 따라 인공지능 소프트웨어의 성능이 좌우된다. 학습용 데이터를 사용하는 자율주행 인공지능 소프트웨어의 경우, 데이터를 활용하기 전에 데이터에 대한 품질평가·검증을 고려해야 한다.
+
+최근 정부에서 천문학적인 비용을 들여 구축한 ‘데이터 댐’의 자율주행 데이터는 표준 지침이 마련되지 않아 구축 기관마다 데이터의 구조가 제각각이어서 활용 측면에서 어려움이 존재한다. 또한 일부 편향된 데이터로 인해 인공지능 성능 문제를 넘어서 윤리적·사회적 문제를 발생시킬 수 있다.
+
+따라서 본 표준에서는 구축된 자율주행 학습용 데이터 활용을 위해 ‘구문적 정확성’과 ‘통계적 충분성·균일성’으로 두 가지 범주의 정량적 품질지표를 제시하며, 인공지능 소프트웨어가 자율주행 학습용 데이터를 활용하기 위해 공통적으로 갖추어야할 구조 정확성 및 다양성을 반영한 스키마 구조를 제시하는데 목적이 있다.
+
+### 3 인용 표준과의 비교
+
+해당 사항 없음
+
+**[개정 추가] AI-Ready 개정의 목적**
 
 이 표준은 「JSON 형태의 자율주행 학습용 데이터 품질 검증 지침 — 정확성 및 다양성」의 개정판이다. 원 표준(제정 2022.12.07)의 적용범위와 데이터 구조를 계승하되, 데이터를 사람과 기계가 함께 읽을 수 있도록 각 데이터 요소의 의미를 전역 어휘 식별자(IRI)에 매핑하고, 그 매핑을 JSON-LD @context로 배포하며, 값 제약·출처·품질·이용조건을 기계가독 부속서로 제공한다. 이로써 이 표준을 따르는 데이터는 별도 해석 없이 상호운용·검증·재이용이 가능해진다.
 
 **AI-Ready 목표 수준** — 기술 대상 프로파일 ④ 품질 지표 · 필수 시맨틱 · 신태틱 (= L1) · 권장 + 품질 (DQV). (근거: 첨부 「기계가독 산출물 선언서」 및 「AI-Ready 자가점검표」)
 
-## 1. 적용범위
+<!-- hwpx:pagebreak -->
+## Preface
 
-이 표준은 「JSON 형태의 자율주행 학습용 데이터 품질 검증 지침 — 정확성 및 다양성」이 규정하는 데이터의 요소·구조·값 형식을 계승하며(원 표준 1절 참조), 그 데이터 요소를 전역 어휘에 매핑하여 기계가독 형식으로 배포하기 위한 요소 정의·인용 표준·부속서 구성을 규정한다. 원 표준의 도메인 규정은 변경 없이 유지되고, 이 개정은 그 위에 기계가독 계층을 더한다.
+### 1 Purpose
 
-## 2. 인용 표준
+The standard is to suggest a schema structure that reflects the structural accuracy and diversity that must be in common for quality evaluation, verification, and management of training data for autonomous driving to secure the reliability of artificial intelligence software that utilizes autonomous driving data.
+
+### 2 Summary
+
+Autonomous driving, one of the core technologies of the 4th industrial revolution technology, is leading the paradigm of the entire automobile industry by bringing innovative changes in accessibility, safety, and convenience beyond the concept of a simple means of transportation. In order to lead the mobility industry beyond the automobile industry in this paradigm shift, securing reliability in terms of technology and safety of autonomous driving is of utmost importance.
+
+In order to secure the reliability of autonomous driving, the advancement of artificial intelligence software, which is the most important technology element among core autonomous driving technologies, is essential. The artificial intelligence software serves as the brain of the car and enables autonomous driving by grasping the surrounding traffic environment information through driving environment, location recognition and mapping, recognition, judgment, and control based on driving environment data collected through various sensors.
+
+The advancement of artificial intelligence software progresses by training data collected on a large scale, and the performance of artificial intelligence software depends on the quality of the training data in the advancement process. In the case of autonomous driving artificial intelligence software that uses data for training, quality evaluation and verification of data should be considered before using data.
+
+The autonomous driving data of the ‘Data Dam’, which the government recently built at an astronomical cost, does not have standard guidelines, so the data structure is different for each building institution, so there are difficulties in using it. In addition, some biased data can cause ethical and social issues beyond AI performance issues.
+
+Therefore, in this standard, two categories of quantitative quality indicators are presented as 'syntactic accuracy' and 'statistical sufficiency·uniformity’ to utilize the constructed training data for autonomous driving. It aims to present a schema structure that reflects the structural accuracy and diversity that must be in common for this purpose.
+
+### 3 Relationship to Reference Standards
+
+None.
+
+<!-- hwpx:pagebreak -->
+## 목   차
+
+| 절 | 쪽 |
+|---|---|
+| 1 적용 범위 | 1 |
+| 2 인용 표준 | 1 |
+| 3 용어 정의 | 3 |
+| 4 약어 | 4 |
+| 5 자율주행 학습용 데이터에 대한 검증 방법 | 5 |
+| 　5.1 검증대상 및 범위 | 5 |
+| 　5.2 검증방법 | 6 |
+| 　5.3 검증지표 | 8 |
+| 6 자율주행 학습용 데이터에 대한 정확성 및 다양성 평가 방법 | 8 |
+| 　6.1 자율주행 학습용 데이터 정확성에 대한 정의 및 평가지표 | 8 |
+| 　6.2 자율주행 학습용 데이터 다양성 대한 정의 및 평가지표 | 9 |
+| 　6.3 자율주행 학습용 데이터 평가용 데이터 세트 준비 – 스키마 구조 | 10 |
+| 　6.4 자율주행 학습용 데이터 정확성 및 다양성 분석 | 12 |
+| 7 데이터 요소 정의 (요소 정의표) | 13 |
+| 　7.1 객체(클래스) | 14 |
+| 　7.2 요소 — 정의 <표 7-1> | 16 |
+| 　7.3 요소 — 값의 형식 <표 7-2> | 21 |
+| 　7.4 요소 — 어휘 바인딩 <표 7-3> | 26 |
+| 　7.5 코드·열거값 | 29 |
+| 　7.6 형상 전체에 걸리는 값 제약 | 31 |
+| 8 기계가독 산출물 및 부속서 | 32 |
+| 　8.1 산출물의 이용조건 | 33 |
+| 　8.2 부속서 번호 | 33 |
+| 부속서 A JSON-LD @context | 34 |
+| 부속서 B SHACL 형상(값 제약 검증) | 38 |
+| 부속서 C DQV 품질 측도 | 45 |
+| 부록 Ⅰ 자율주행 학습용 데이터 품질 평가 예시 | 51 |
+| 부록 Ⅱ 자율주행 학습용 데이터 품질 고도화 프로세스 | 56 |
+| 부록 Ⅲ 참조구현 안내 | 58 |
+| 부록 Ⅳ 원 표준 대비 교정 사항 | 59 |
+| 부록 Ⅴ-1 지식재산권 확약서 정보 | 61 |
+| 부록 Ⅴ-2 시험인증 관련 사항 | 62 |
+| 부록 Ⅴ-3 본 표준의 연계(family) 표준 | 63 |
+| 부록 Ⅴ-4 참고 문헌 | 64 |
+| 부록 Ⅴ-5 영문표준 해설서 | 65 |
+| 부록 Ⅴ-6 표준의 이력 | 66 |
+
+> 이 초안은 원 표준(제1판, 2022.12.07)의 본문을 **절 번호 그대로** 옮기고, 그 위에 AI-Ready 개정 내용을 더한 개정판 초안이다. 원 표준 본문은 글자 그대로 옮겼으며(원문의 표기 포함), AI-Ready 개정으로 새로 넣는 부분에는 **[개정 추가]**, 원 표준의 내용을 바꾸는 부분에는 **[개정 대체]** 표시를 붙였다. 원 표준에는 요소 정의표가 없으므로(요소는 부록 Ⅰ <표 Ⅰ.1-1>의 예시 사전규격에만 나온다) 요소 정의표는 새 7절에 두고, 기계가독 산출물은 8절과 부속서 A~C에 둔다. 원 표준 1~6절과 부록 Ⅰ·Ⅱ의 번호는 바뀌지 않는다. 표지와 그다음 쪽(위원회·발행 정보)은 원 표준 제1판의 쪽을 그대로 실었다. 절 번호와 양식은 「정보통신단체표준 작성지침(TTAR-09.0040)」과 그 AI-Ready 개정안(6.5.3·6.5.7·6.6·6.7)을 따른다.
+
+> **작성 주체.** 요소 정의표의 전역 어휘 식별자(IRI) 매핑과 모든 부속서는 **에디터**가 제안 단계의 「기계가독 산출물 선언서」(별지 제11-1호서식)에 따라 작성했다(운영요령 제19조의3제1항, 작성지침 6.5.7). 별도의 공동 에디터(어휘 전문가)를 두지 아니한다. 선언과의 일치는 상정 시 자가점검표(별지 제21-1호서식) 3부에서 확인한다.
+
+<!-- hwpx:pagebreak -->
+<!-- hwpx:pagenum digit -->
+<!-- hwpx:center -->
+!! JSON 형태의 자율주행 학습용 데이터 품질 검증 지침 – 정확성 및 다양성
+! (Guidelines for Quality Verification of Training Data of Autonomous Driving in JSON Format – Accuracy and Diversity)
+<!-- hwpx:/center -->
+
+## 1 적용 범위
+
+본 표준은 자율주행 인공지능 학습용 데이터(이하 자율주행 데이터)를 활용하는 인공지능 소프트웨어의 성능과 신뢰성 제고를 위하여, 품질을 고려하여 JSON 형태의 라벨 데이터를 활용하는 기계학습 모델 개발 시 자율주행 데이터가 갖추어야 할 정확성 및 다양성 품질지표에 대한 검증 지침을 제공한다. 자율주행은 단순 이동 수단 개념을 넘어 접근성, 안정성, 편리성 측면에서 혁신적인 변화를 가져오면서 자동차 산업 전반의 패러다임을 이끌어내고 있다. 이러한 패러다임 전환에서 자율주행은 자동차 산업을 넘어 드론, 플라잉카, 승차 공유 서비스 등 광범위한 서비스와 이동 수단과 관련된 모빌리티 산업 전반에서 활용할 수 있다. 따라서 본 표준은 자율주행 데이터를 학습하는 지도학습 기반 인공지능 소프트웨어를 활용하는 모빌리티 산업 전반에 적용할 수 있다.
+
+> **[개정 추가]** 이 표준은 「JSON 형태의 자율주행 학습용 데이터 품질 검증 지침 — 정확성 및 다양성」이 규정하는 데이터의 요소·구조·값 형식을 계승하며(이 절 앞의 원 표준 본문), 그 데이터 요소를 전역 어휘에 매핑하여 기계가독 형식으로 배포하기 위한 요소 정의·인용 표준·부속서 구성을 규정한다. 원 표준의 도메인 규정은 변경 없이 유지되고, 이 개정은 그 위에 기계가독 계층을 더한다.
+
+## 2 인용 표준
+
+TTAK.KO-10.1339, 지도학습을 위한 데이터 품질 관리 요구사항, 2021.12
+
+TTAK.KO-11.0262/R1, 자율주행 인지 소프트웨어 평가를 위한 객체 속성 정의, 2020.12.10.
+
+**[개정 대체]** 원 표준의 인용 표준 목록을 다음 표로 대체한다. 원 표준의 두 표준은 표의 첫 두 행으로 계승한다.
 
 다음 표준·어휘는 이 표준의 적용에 필수적이며, 본문에서 인용되는 범위에서 이 표준의 일부를 구성한다. 선언서 2에서 선언한 외부 어휘를 **모두** 등재한다(작성지침 6.5.3 · 운영요령 제19조제1항제9호). 종전에 참고 문헌에 두었던 어휘도 요소 의미가 규범적으로 의존하므로 인용 표준으로 올린다.
 
@@ -36,33 +177,220 @@
 
 > JSON-LD 1.1과 RDF 1.1 Turtle은 기계가독 부속서를 기록하는 직렬화 규격이고, SHACL은 부속서 B의 형상을 해석하는 검증 언어 규격이다. 부속서가 그 규칙대로 읽혀야 성립하므로 규범적으로 의존하며(작성지침 6.5.3 셋째 문단), 규격의 본문은 옮겨 적지 아니한다.
 >
-> 모든 외부 어휘는 그 표준이 정의한 용어·클래스·속성·데이터 타입을 **IRI로 가리키기만** 하고 정의문을 옮겨 적지 아니한다. 따라서 작성지침 6.5.3 단서에 따라 직접 인용에 해당하지 아니하며, ISO/IEC 표준도 같은 방식으로 등재한다. 각 요소의 정의는 4절에서 **이 표준의 말로** 쓴다.
+> 모든 외부 어휘는 그 표준이 정의한 용어·클래스·속성·데이터 타입을 **IRI로 가리키기만** 하고 정의문을 옮겨 적지 아니한다. 따라서 작성지침 6.5.3 단서에 따라 직접 인용에 해당하지 아니하며, ISO/IEC 표준도 같은 방식으로 등재한다. 각 요소의 정의는 7절에서 **이 표준의 말로** 쓴다.
 
-## 3. 용어, 정의 및 약어
+## 3 용어 정의
 
-원 표준의 용어·정의를 계승한다(원 표준 3절 참조). AI-Ready 개정으로 다음 용어를 추가한다.
+**3.1 라벨 데이터(Labeled Data)**
 
-| 용어 | 정의 |
-|---|---|
-| 전역 어휘 식별자(IRI) | 요소의 의미를 전 세계적으로 유일하게 가리키는 식별자. 이 표준은 각 요소를 하나의 IRI에 매핑한다. |
-| @context | JSON 키를 IRI에 연결하는 JSON-LD 규범 매핑 파일. 부속서 A로 배포한다. |
-| 프로파일 | 데이터의 성격에 따른 AI-Ready 적용 유형(① 지식정보 / ② 자기기술형 레코드 / ③ AI 데이터세트 / ④ 품질 지표). |
-| 기계가독 산출물 | 데이터의 구조·의미를 정의하여 기계가 직접 처리할 수 있는 형식으로 제공하는 표준의 규범 내용(운영요령 제2조제1항제8호). 이 표준에서는 부속서로 제공한다. |
-| 병행형 · 참조형 | 기계가독 산출물을 부속서에 전문 수록하고 파일로도 제공하는 형태(병행형)와, 부속서에 규범적 참조 명세를 두고 실물을 외부 저장소에 두는 형태(참조형). 작성지침 6.6. |
+원천데이터에 라벨이 부착된 데이터로 참값, 파일형식, 해상도 등의 속성과 설명 및 주석 등의 스키마 정보를 포함하는 반정형 데이터를 의미한다.
 
-## 4. 데이터 요소 정의 (요소 정의표)
+[출처] TTA 정보통신용어사전
 
-이 절이 AI-Ready 개정의 핵심이며, 모든 기계가독 부속서가 파생되는 원천이다. 원 표준은 요소를 번호로 나열하지 않고 세 곳에서 내용을 규정한다 — ① 부록 Ⅰ <표 Ⅰ.1-1>의 JSON 스키마 사전규격 예시(7행: annotations · attributes(자동차) · id · label · type · size(height) · size(width)), ② 5·6절의 품질지표(지표 4 · 차원 2 · 오류율 산식 · 품질목표 99% · 검증 단계 6 · 오류 구분 5 · 검증기준 6), ③ 부록 Ⅰ.2·Ⅰ.3의 분석 결과 항목 16개(데이터명 · 제공된 파일 수 · 오류 파일 수 · 총 분류체계, <표 Ⅰ.2-1> 5열, <표 Ⅰ.2-2> 3열, <표 Ⅰ.3> 4열). 이 표준은 이를 빠짐없이 **객체 9개와 요소 38개**, 그리고 4.5의 품질 지표 5개 · 품질 차원 2개 · 코드 목록으로 규정한다(<표 4-1>의 '원 표준 근거'). 원 표준에 없던 요소는 `datasetId`·`created`·`distribution`·`shape` 넷이며 AI-Ready 개정으로 신설했다.
+**3.2 구문적 정확성(Syntax Accuracy)**
 
-컬럼이 14개로 많으므로 <표 6-5>의 허용에 따라 표를 셋으로 나누었다 — <표 4-1>은 요소의 의미(요소 이름·표시명·정의·기본값·예시), <표 4-2>는 값의 형식(데이터 유형·값 영역·다중성·필수 여부·단위), <표 4-3>은 어휘 바인딩(출처·버전·전역 어휘 식별자·비고)이다. 세 표는 요소 이름으로 이어진다. <표 4-3>의 버전 컬럼은 이 개정이 채택될 때 부여되는 판(R1)을 적는다. 이 개정에서 모든 요소에 전역 어휘 식별자·값 형식 컬럼이 새로 붙으므로, 원 표준에 있던 요소도 마지막으로 바뀐 판은 R1이다.
+라벨 데이터의 구조, 속성 및 값이 사전에 정의한 구문 규칙에 따라 누락 없이 정확하게 입력되어 있는지 확인하여 정확성을 확보하는 것을 의미한다.
 
-> **작성 원칙.** 정의는 원 표준의 용어 정의(3절)·지표 정의(<표 6-1>·<표 6-2>)·사전규격의 설명을 이 표준의 말로 계승하고, 외부 어휘의 정의문은 옮겨 적지 않는다(작성지침 6.5.3). 예시는 원 표준 부록 Ⅰ에서 가져왔다. 어노테이션 요소의 필수 여부는 <표 Ⅰ.1-1>의 필수값 여부(Y)를 따르며, 같은 표의 Null 불가(N)는 4.6에 규정한다. 요소 이름은 원 표준 JSON의 Key를 그대로 쓴다(예: `size(height)`). 다중성은 한 객체에 올 수 있는 **최대 개수**이고, 최소 개수는 필수 여부를 따른다(필수이면 1개 이상).
+**3.3 통계적 충분성·균일성(Statistical sufficiency·uniformity)**
 
-> **예시 사전규격의 지위.** 원 표준 6.3.4에 따라 JSON 스키마 사전규격은 데이터 획득 단계에서 활용 목적에 맞게 데이터별로 정한다. 원 표준은 부록 Ⅰ에 그 예시를 보였다. 이 표준은 그 예시를 어노테이션 요소의 기준으로 규정하고, 유효값·허용범위(label · attributes · type · size)는 '예시 사전규격'으로 표시한다. 데이터별 사전규격을 정하면 그 값으로 바꾸어 적용한다(4.6).
+데이터의 편향성을 방지하기 위하여 클래스 분포도, 인스턴스 분포도 등을 측정하여 지도학습에 활용하기에 유의미한 수량과 적정 비율을 확보하는 것을 의미한다.
+
+[출처] TTAK.KO-10.1339, 지도학습을 위한 데이터 품질 관리 요구사항, 2021.12
+
+**[개정 추가]** AI-Ready 개정으로 다음 용어를 추가한다(3.4~3.8).
+
+**3.4 전역 어휘 식별자(IRI)**
+
+요소의 의미를 전 세계적으로 유일하게 가리키는 식별자. 이 표준은 각 요소를 하나의 IRI에 매핑한다.
+
+**3.5 @context**
+
+JSON 키를 IRI에 연결하는 JSON-LD 규범 매핑 파일. 부속서 A로 배포한다.
+
+**3.6 프로파일**
+
+데이터의 성격에 따른 AI-Ready 적용 유형(① 지식정보 / ② 자기기술형 레코드 / ③ AI 데이터세트 / ④ 품질 지표).
+
+**3.7 기계가독 산출물**
+
+데이터의 구조·의미를 정의하여 기계가 직접 처리할 수 있는 형식으로 제공하는 표준의 규범 내용(운영요령 제2조제1항제8호). 이 표준에서는 부속서로 제공한다.
+
+**3.8 병행형 · 참조형**
+
+기계가독 산출물을 부속서에 전문 수록하고 파일로도 제공하는 형태(병행형)와, 부속서에 규범적 참조 명세를 두고 실물을 외부 저장소에 두는 형태(참조형). 작성지침 6.6.
+
+## 4 약어
+
+해당 사항 없음
+
+## 5 자율주행 학습용 데이터에 대한 검증 방법
+
+### 5.1 검증대상 및 범위
+
+본 표준의 검증 대상은 자율주행 데이터를 대상으로 한다. 자율주행은 객체 인지, 상황 판단, 차량 제어의 3단계의 프로세스를 거친다. 각 프로세스별로 요구하는 자율주행 데이터 분류 및 구분은 데이터 속성, 인공지능 소프트웨어 활용 목적 등에 따라 다양하며 상이할 수 있다.
+
+자율주행 데이터를 인공지능 소프트웨어에 학습하기 위한 과정으로는 (그림 5-1)과 같이 데이터 구축, 데이터 검증, 데이터 활용으로 구분할 수 있다. 데이터 구축은 인공지능 학습용 데이터의 품질 지표를 고려하여 자율주행 데이터를 구축하는 전 과정을 의미한다. 데이터 구축 전 과정에서 고려해야할 품질 지표에 대한 정보는 TTAK.KO-10.1339를 참조한다. 데이터 검증은 품질을 고려하여 구축이 완료된 자율주행 데이터*를 인공지능 소프트웨어에 기계학습하기 위해 자율주행 데이터를 검증하는 활동을 의미한다. 데이터 활용은 데이터 검증에서 검증이 완료된 자율주행 데이터를 인공지능 소프트웨어에 기계학습으로 활용하는 것을 의미한다.
+
+​* 본 표준의 자율주행 데이터는 NIA「인공지능 학습용 데이터 품질관리 가이드라인v2.0」에 제시된 품질지표를 고려하여 구축한 라벨 데이터를 의미함
+
+자율주행 데이터는 외부환경으로부터 인지·판단·제어를 위해 차량에 부착된 카메라, 라이다, 레이더 등 다수의 센서로부터 데이터가 동시에 수집된 멀티모달의 특성을 지닌다. 또한, 사용자의 생명과 직결되어 있기 때문에 안전성 확보가 요구된다. 이러한 자율주행 데이터를 활용하는 인공지능 소프트웨어의 신뢰성 제고를 위해 자율주행 데이터의 품질이 무엇보다 중요하다. 따라서 본 표준의 범위는 (그림 5-1)에서 음영색으로 표시한 데이터 검증에 초점을 맞추어, 품질을 고려하여 구축이 완료된 JSON 형태의 자율주행 데이터를 인공지능 소프트웨어에 활용할 때 신뢰성을 제고하기 위한 ‘구문 정확성’과 ‘통계적 충분성·균일성’에 대한 품질 검증 지침을 제시한다.
+
+<!-- hwpx:skip -->
+![(그림 5-1) 자율주행 데이터 활용 과정](원표준_쪽그림/그림_5-1.png)
+<!-- hwpx:/skip -->
+<!-- hwpx:figure 원표준_쪽그림/그림_5-1.png -->
+
+**(그림 5-1) 자율주행 데이터 활용 과정**
+
+### 5.2 검증방법
+
+자율주행 데이터를 입력 데이터로 학습하여 고도화하는 인공지능 소프트웨어는 학습용 데이터의 품질이 중요하다. 따라서 고품질의 자율주행 데이터를 선별하여 활용하기 위하여 ‘구문적 정확성’과 ‘통계적 충분성·균일성’이라는 두 가지 범주의 품질지표에 대해서 검증하여, 인공지능 소프트웨어가 품질기준을 만족하는 자율주행 데이터에 한에서만 입력 데이터로 활용할 수 있도록 하는 프로세스가 필요하다. 이를 위한 자율주행 데이터의 품질 검증 프로세스는 (그림 5-2)와 같다.
+
+<!-- hwpx:skip -->
+![(그림 5-2) JSON 형식의 자율주행 학습용 데이터 품질 검증 프로세스](원표준_쪽그림/그림_5-2.png)
+<!-- hwpx:/skip -->
+<!-- hwpx:figure 원표준_쪽그림/그림_5-2.png -->
+
+**(그림 5-2) JSON 형식의 자율주행 학습용 데이터 품질 검증 프로세스**
+
+(그림 5-2)의 ‘구문적 정확성 검증’과 ‘통계적 충분성·균일성 검증’에 대한 각 세부 프로세스에 대한 내용은 <표 5-1>과 같다.
+
+**<표 5-1> 자율주행 데이터 품질 검증 프로세스 각 단계 설명**
+
+| 구 분 | 프로세스 | 설 명 |
+|---|---|---|
+| 구문적 정확성 | JSON 구조 분석 | 라벨 데이터가 Key, Value 형식의 정형화된 JSON 포맷 구조로 정확하게 작성되어 있는지 확인하는 지표 |
+|  | Data type 분석 | Key, Value 쌍으로 구성된 데이터 타입* 유형에 맞게 정확하게 작성되었는지 확인하는 지표<br>* 데이터 타입: 숫자(number), 문자열(string), 불리언(boolean), 객체(object), 배열(array), NULL 등 |
+|  | Value 유효범위 검사 | 사전에 정의한 Value 유효범위 값 내에 작성 되었는지 확인하는 지표 |
+| 통계적 충분성·균일성 | Key, Value 분석 | Key에 따른 각 Value의 개수 및 비율을 산출하는 지표 |
+|  | Value 분류 및 통계 | Value의 True 값과 False 값의 분포 비율을 산출하는 지표 |
+|  | 통계 및 오류 정리 | Key, Value 분포 통계 분석을 통해 편향도를 도출하는 지표 |
+
+※ Key는 클래스 값, Value는 인스턴스 값을 의미함
+
+### 5.3 검증지표
+
+자율주행 데이터를 활용하는 인공지능 소프트웨어의 신뢰성을 높이기 위한 방안으로 데이터 품질 제고가 필요하며, 이를 위해 정확성 및 다양성을 품질 검증 지표로 정의한다.
+
+세부 내용은 6.1, 6.2에서 설명한다.
+
+## 6 자율주행 학습용 데이터에 대한 정확성 및 다양성 평가 방법
+
+### 6.1 자율주행 학습용 데이터 정확성에 대한 정의 및 평가지표
+
+자율주행 데이터의 정확성은 ‘의미적 정확성’과 ‘구문적 정확성’으로 구분할 수 있으며 <표 6-1>과 같이 정의한다. 다만, 본 표준에서는 ‘의미적 정확성’을 고려하여 구축이 완료된 자율주행 데이터에 대해서 정확성을 검증하므로 ‘구문적 정확성’에 대해서만 검증 지침을 제시한다.
+
+**<표 6-1> 정확성 지표 정의**
+
+| 구 분 | 지 표 | 설 명 |
+|---|---|---|
+| 데이터 정확성 | 의미적 정확성 | 데이터 구축 단계에서 확인하는 지표, 즉 수집·정제된 데이터에 라벨링이 잘 수행되었는지 ‘정확도’, ‘정밀도’, ‘재현율’ 등을 측정하여 데이터의 True값을 확인하는 지표 |
+|  | 구문적 정확성 | 라벨 데이터가 인공지능 소프트웨어에 학습하기 위한 적법한 형식의 데이터 인지 확인하기 위해 라벨 데이터가 사전에 정의한 스키마(데이터 형식, 입력 범위, 값)와의 일치성을 확인하는 지표 |
+
+※ 의미적 정확성은 데이터 구축 시 고려하는 지표임
+
+### 6.2 자율주행 학습용 데이터 다양성 대한 정의 및 평가지표
+
+자율주행 데이터의 다양성은 ‘통계적 충분성·균일성’을 의미하며, <표 6-2>와 같이 정의한다.
+
+**<표 6-2> 다양성 지표 정의**
+
+| 구 분 | 지 표 | 설 명 |
+|---|---|---|
+| 데이터 다양성 | 통계적 충분성 | 라벨에 명시되는 클래스*와 인스턴스*​* 등 특성 정보를 지도학습에 활용하기에 유의미한 수량으로 확보하기 위한 지표 |
+|  | 통계적 균일성 | ‘클래스* 분포도’, ‘인스턴스*​* 분포도’를 측정하여, 클래스별 인스턴스 수량의 적정 비율을 확보하여 데이터의 편향성을 방지하는 지표 |
+
+​* 클래스는 분류/탐지하고자 하는 대상을 카테고리화 한 것으로 분류체계를 의미함
+
+​*​* 인스턴스는 클래스에 해당하는 개별 개체를 의미함
+
+예) 클래스 : 주차시설물
+
+인스턴스 : 주차차단기 몸통, 과속방지턱, 주차이용 안내표지판, 주차기둥, 충전 및 정산설비, 주차차단기바, 바리게이트/볼라드, 주차금지 표지판, 주차블럭.스토퍼, 라바콘
+
+### 6.3 자율주행 학습용 데이터 평가용 데이터 세트 준비 – 스키마 구조
+
+#### 6.3.1 구문적 정확성 기반의 스키마 구조 평가 기준
+
+자율주행 데이터의 스키마 구조는 ‘JSON 구조분석’, ‘Data type 분석’, ‘Value 유효범위 검사’를 통해 구문적 정확성을 검증할 수 있도록 제시되어야 하며, 오류율을 도출하여 99% 이상의 품질목표를 달성할 수 있어야 한다. 구문적 정확성 기반의 스키마 구조가 갖추어야 할 세부 내용은 <표 6-3>과 같다.
+
+**<표 6-3> 구문 정확성 평가 기준**
+
+| 품질지표 | 품질목표 | 구분 | 평가 기준 |
+|---|---|---|---|
+| 구문적 정확성 | 99% 이상 | JSON 구조 분석 | 라벨 데이터 구조를 준수하는지 확인 |
+|  |  | Data type 분석 | 라벨 데이터를 구성하는 데이터가 형식을 준수하는지 확인 |
+|  |  | Value 유효범위 검사 | 라벨 데이터를 구성하는 속성의 값이 입력 유효값 내에 존재하는지 확인 |
+| 계산식 |  |  | 오류율 = 오류건수(데이터 수) ÷ 검사총건수(데이터 수) × 100% |
+
+#### 6.3.2 구문적 정확성 오류 내역 기준
+
+6.3.1에서 정의한 자율주행 데이터의 구문적 정확성 기반 스키마 구조 평가 기준에 따라 오류 데이터를 도출하기 위해서 <표 6-4>와 같이 오류 데이터 도출 검증 기준을 제시한다.
+
+5개 품질목표(파일오류, 데이터 구조 오류, 데이터 입력값 오류, 데이터 형식 오류, 기타 오류)에 대해서 6개의 검증기준(파일오류, 필수 Key 오류, Value 유효값 오류, Value 유효 범위 오류, Value 타입 오류, 기타오류)을 통해 오류 데이터를 도출한다.
+
+**<표 6-4> 구문적 정확성 오류 데이터 검증 기준**
+
+| 품질목표 | 검증기준 | 오류내용 |
+|---|---|---|
+| 파일 오류 | 파일 오류 | 비정상적인 JSON 파일로, 파일이 열리지 않는 경우 |
+| 데이터 구조 오류 | 필수 Key 오류 | 필수 Key가 없는 경유 |
+| 데이터 입력값 오류 | Value 유효값 오류 | Value 값이 설정한 유효값이 아닌 경우 |
+|  | Value 유효 범위 오류(숫자계열) | Value 값이 설정한 유효 범위를 벗어난 경우 |
+| 데이터 형식 오류 | Value 타입 오류 | Value 값의 타입이 틀린 경우 |
+| 기타 오류 | 기타 오류 | 정의된 오류들 이외의 오류가 발생한 경우 |
+
+#### 6.3.3 통계적 충분성·균일성 기반의 스키마 구조 평가 기준
+
+자율주행 데이터의 스키마 구조는 ‘Key Value 분석’, ‘Value 분류 및 통계’, ‘통계 및 오류 정리’를 통해 통계적 충분성·균일성을 검증할 수 있도록 정의되어야 한다. 통계적 충분성·균일성 기반의 스키마 구조가 갖추어야 할 세부 내용은 <표 6-5>와 같다.
+
+**<표 6-5> 통계적 충분성·균일성 평가 기준**
+
+| 품질지표 | 품질목표 | 구분 | 평가 기준 |
+|---|---|---|---|
+| 통계적 충분성·균일성 | 적정 기준 선정* | Key, Value 분석 | 학습에 유용한 분류체계(카테고리)별 수량의 균일성 및 비율이 고려되었는지 검사 |
+|  |  | Value 분류 및 통계 | 학습에 유용한 분류체계(카테고리)별 인스턴스(분류체계별 특성을 가지고 있는 데이터) 수량의 균일성 및 비율이 고려되었는지 확인 |
+|  |  | 통계 및 오류 정리 | Key Value 분석, Value 분류 및 통계를 통해 도출된 결과를 바탕으로 통계 및 오류 정리 |
+
+*클래스 및 인스턴스 분포 및 계산방법에 대해서는 자율주행 전문가 자문을 통해 데이터별로 적정한 기준 선정 필요
+
+#### 6.3.4 구문적 정확성 및 통계적 충분성·균일성 기반의 스키마 구조
+
+자율주행 데이터의 구문적 정확성 및 통계적 충분성·균일성 기반의 품질평가·검증·관리를 위하여, 라벨 데이터가 6.3.1과 6.3.3에서 제시한 평가기준을 만족하기 위한 JSON 스키마 사전 규격을 설정한다. JSON 스키마 규격은 데이터 획득 단계에서 자율주행 데이터 활용 목적에 따라 사전에 설정하는 활동이다. 즉, 자율주행 차량의 주행 중 발생할 수 있는 다양한 시나리오에서 인지할 수 있는 객체의 분류 및 속성 정보를 사전에 정의하는 활동이다. 객체 분류 및 속정 정보는 TTAK.KO-11.0262/R1를 참조한다.
+
+JSON 스키마 사전 규격에 대한 예시는 부록1-1을 참조한다.
+
+> **[개정 추가]** JSON 스키마 사전규격이 담는 요소의 정의·값의 형식·전역 어휘 식별자(IRI)는 7절의 요소 정의표로 규정한다. 부록 Ⅰ <표 Ⅰ.1-1>의 예시 사전규격은 7절에서 어노테이션 요소의 기준('예시 사전규격')으로 쓰며, 데이터별 사전규격을 정하면 그 값으로 바꾸어 적용한다(7.6).
+
+### 6.4 자율주행 학습용 데이터 정확성 및 다양성 분석
+
+#### 6.4.1 자율주행 학습용 데이터 정확성 분석
+
+자율주행 데이터의 구문적 정확성은 라벨링이 완료된 데이터에 대한 전수검사를 통하여 6.3.1, 6.3.2에서 제시한 품질지표 및 6개 오류기준(파일오류, 필수 Key 오류, Value 유효값 오류, Value 유효 범위 오류, Value 타입 오류, 기타오류)에 따라 구문적 정확성을 분석하여 99% 이상 품질을 보장하는 자율주행 데이터를 확보한다.
+
+자율주행 데이터의 구문적 정확성에 대한 분석 결과 예시는 부록1-1을 참조한다.
+
+#### 6.4.2 자율주행 학습용 데이터 다양성 분석
+
+자율주행 데이터의 통계적 충분성·균일성은 구축된 데이터에 대하여 전수검사를 통하여 데이터 분포 형태 및 분포 비율을 도출하여 데이터 편향성 여부를 분석한다.
+
+자율주행 데이터의 통계적 충분성·균일성에 대한 분석 결과 예시는 부록1-1을 참조한다.
+
+> **[개정 추가]** 정확성·다양성 분석 결과는 7절의 품질 측정(`QualityMeasurement`)·오류 집계(`ErrorCount`)·오류 내역(`ErrorRecord`)·분포 분석(`ClassDistribution`) 요소로 기계가독 형식으로 보고할 수 있다. 원 표준 부록 Ⅰ.2·Ⅰ.3의 분석 예시를 이 요소로 옮긴 예시 인스턴스는 부속서 C에 있다.
+
+## 7 데이터 요소 정의 (요소 정의표) [개정 추가]
+
+이 절이 AI-Ready 개정의 핵심이며, 모든 기계가독 부속서가 파생되는 원천이다. 원 표준은 요소를 번호로 나열하지 않고 세 곳에서 내용을 규정한다 — ① 부록 Ⅰ <표 Ⅰ.1-1>의 JSON 스키마 사전규격 예시(7행: annotations · attributes(자동차) · id · label · type · size(height) · size(width)), ② 5·6절의 품질지표(지표 4 · 차원 2 · 오류율 산식 · 품질목표 99% · 검증 단계 6 · 오류 구분 5 · 검증기준 6), ③ 부록 Ⅰ.2·Ⅰ.3의 분석 결과 항목 16개(데이터명 · 제공된 파일 수 · 오류 파일 수 · 총 분류체계, <표 Ⅰ.2-1> 5열, <표 Ⅰ.2-2> 3열, <표 Ⅰ.3> 4열). 이 표준은 이를 빠짐없이 **객체 9개와 요소 38개**, 그리고 7.5의 품질 지표 5개 · 품질 차원 2개 · 코드 목록으로 규정한다(<표 7-1>의 '원 표준 근거'). 원 표준에 없던 요소는 `datasetId`·`created`·`distribution`·`shape` 넷이며 AI-Ready 개정으로 신설했다.
+
+컬럼이 14개로 많으므로 작성지침 <표 6-5>의 허용에 따라 표를 셋으로 나누었다 — <표 7-1>은 요소의 의미(요소 이름·표시명·정의·기본값·예시), <표 7-2>는 값의 형식(데이터 유형·값 영역·다중성·필수 여부·단위), <표 7-3>은 어휘 바인딩(출처·버전·전역 어휘 식별자·비고)이다. 세 표는 요소 이름으로 이어진다. <표 7-3>의 버전 컬럼은 이 개정이 채택될 때 부여되는 판(R1)을 적는다. 이 개정에서 모든 요소에 전역 어휘 식별자·값 형식 컬럼이 새로 붙으므로, 원 표준에 있던 요소도 마지막으로 바뀐 판은 R1이다.
+
+> **작성 원칙.** 정의는 원 표준의 용어 정의(3절)·지표 정의(<표 6-1>·<표 6-2>)·사전규격의 설명을 이 표준의 말로 계승하고, 외부 어휘의 정의문은 옮겨 적지 않는다(작성지침 6.5.3). 예시는 원 표준 부록 Ⅰ에서 가져왔다. 어노테이션 요소의 필수 여부는 <표 Ⅰ.1-1>의 필수값 여부(Y)를 따르며, 같은 표의 Null 불가(N)는 7.6에 규정한다. 요소 이름은 원 표준 JSON의 Key를 그대로 쓴다(예: `size(height)`). 다중성은 한 객체에 올 수 있는 **최대 개수**이고, 최소 개수는 필수 여부를 따른다(필수이면 1개 이상).
+
+> **예시 사전규격의 지위.** 원 표준 6.3.4에 따라 JSON 스키마 사전규격은 데이터 획득 단계에서 활용 목적에 맞게 데이터별로 정한다. 원 표준은 부록 Ⅰ에 그 예시를 보였다. 이 표준은 그 예시를 어노테이션 요소의 기준으로 규정하고, 유효값·허용범위(label · attributes · type · size)는 '예시 사전규격'으로 표시한다. 데이터별 사전규격을 정하면 그 값으로 바꾸어 적용한다(7.6).
 
 > **개정부 초안의 범위.** 14개 컬럼을 모두 채웠다. 예시 데이터 인스턴스는 부속서 C에 원 표준 부록 Ⅰ의 분석 예시로 수록했다.
 
-### 4.1 객체(클래스)
+### 7.1 객체(클래스)
 
 요소가 소속되는 객체다. 객체는 값을 갖지 않으므로 다중성·필수 여부는 해당 없음이다.
 
@@ -72,15 +400,17 @@
 | `LabelData` | 라벨 데이터 | 원천데이터에 라벨이 부착된 데이터로, 참값·파일형식·해상도 등의 속성과 설명·주석 등의 스키마 정보를 포함하는 반정형 데이터. 이 표준에서는 JSON 파일 1건이다. | 3.1 라벨 데이터 · 부록 <표 Ⅰ.1-2> | 이 표준 | 자체 정의 (`https://std.tta.or.kr/ns/adq#LabelData`) |
 | `Annotation` | 어노테이션 | 라벨 데이터의 `annotations` 배열을 이루는 항목 하나. 인지 대상 객체 하나에 대한 분류·속성·어노테이션 타입·크기를 담는다. | 부록 <표 Ⅰ.1-1> 레벨1 annotations(object) | Web Annotation Data Model | `http://www.w3.org/ns/oa#Annotation` |
 | `QualityMeasurement` | 품질 측정 | 품질 지표 하나를 데이터세트에 적용해 얻은 측정 결과 하나. | 6.4 정확성·다양성 분석 결과 | Data Quality Vocabulary (DQV) | `http://www.w3.org/ns/dqv#QualityMeasurement` |
-| `Metric` | 품질 지표 | 데이터 품질을 정량적으로 검증하는 지표. 이 표준이 정한 지표는 4.5의 품질 지표 목록과 같다. | 5.3 검증지표 · <표 6-1> · <표 6-2> | Data Quality Vocabulary (DQV) | `http://www.w3.org/ns/dqv#Metric` |
-| `Dimension` | 품질 차원 | 품질 지표를 묶는 품질 특성. 이 표준은 데이터 정확성과 데이터 다양성 두 차원을 둔다(4.5). | <표 6-1> 데이터 정확성 · <표 6-2> 데이터 다양성 | Data Quality Vocabulary (DQV) | `http://www.w3.org/ns/dqv#Dimension` |
+| `Metric` | 품질 지표 | 데이터 품질을 정량적으로 검증하는 지표. 이 표준이 정한 지표는 7.5의 품질 지표 목록과 같다. | 5.3 검증지표 · <표 6-1> · <표 6-2> | Data Quality Vocabulary (DQV) | `http://www.w3.org/ns/dqv#Metric` |
+| `Dimension` | 품질 차원 | 품질 지표를 묶는 품질 특성. 이 표준은 데이터 정확성과 데이터 다양성 두 차원을 둔다(7.5). | <표 6-1> 데이터 정확성 · <표 6-2> 데이터 다양성 | Data Quality Vocabulary (DQV) | `http://www.w3.org/ns/dqv#Dimension` |
 | `ErrorCount` | 오류 집계 | 구문적 정확성 검증 결과를 검증기준별로 집계한 한 행. 오류 구분·검증기준·오류 수·오류 세부항목 비율로 이루어진다. | 6.3.2 <표 6-4> · 부록 <표 Ⅰ.2-1> | 이 표준 | 자체 정의 (`https://std.tta.or.kr/ns/adq#ErrorCount`) |
 | `ErrorRecord` | 오류 내역 | 구문적 정확성 검증에서 발견된 오류 하나의 내역. 파일명·오류 필드·검증기준으로 이루어진다. | 부록 <표 Ⅰ.2-2> 주요 오류 내역 | 이 표준 | 자체 정의 (`https://std.tta.or.kr/ns/adq#ErrorRecord`) |
 | `ClassDistribution` | 분포 분석 | 통계적 충분성·균일성 검증을 위해 클래스(Key)의 분류체계(Value)별 데이터 수와 비율을 산출한 한 행. | 6.4.2 · 부록 <표 Ⅰ.3-1>·<표 Ⅰ.3-2> | 이 표준 | 자체 정의 (`https://std.tta.or.kr/ns/adq#ClassDistribution`) |
 
-### 4.2 요소 — 정의 <표 4-1>
+### 7.2 요소 — 정의 <표 7-1>
 
-각 요소의 의미를 **이 표준의 말로** 적는다(작성지침 6.5.7 <표 6-5> '정의'). 코드 값과 품질 지표·차원은 4.5에 수록했다.
+각 요소의 의미를 **이 표준의 말로** 적는다(작성지침 6.5.7 <표 6-5> '정의'). 코드 값과 품질 지표·차원은 7.5에 수록했다.
+
+**<표 7-1> 요소 정의표 — 정의**
 
 | 요소 이름 | 표시명 | 정의 | 기본값 | 예시 | 원 표준 근거 |
 |---|---|---|---|---|---|
@@ -106,7 +436,7 @@
 | `size(height)` | 이미지 높이 | 이미지의 높이. | 해당 없음 | 200 | 부록 <표 Ⅰ.1-1> size(height)(int, 필수, Null 불가) |
 | `size(width)` | 이미지 너비 | 이미지의 너비. | 해당 없음 | 300 | 부록 <표 Ⅰ.1-1> size(width)(int, 필수, Null 불가) |
 | `isMeasurementOf` | 측정 지표 | 측정이 적용한 품질 지표. | 해당 없음 | `adq:SyntacticAccuracy` | 5.3 · <표 6-1> · <표 6-2> |
-| `value` | 측정값 | 품질 지표를 적용해 얻은 값. 값의 범위와 단위는 지표에 따른다(4.6). | 해당 없음 | 0.95 (구문적 정확성) · 5.0 (오류율) | 6.3.1 계산식 · 부록 <표 Ⅰ.2-1> |
+| `value` | 측정값 | 품질 지표를 적용해 얻은 값. 값의 범위와 단위는 지표에 따른다(7.6). | 해당 없음 | 0.95 (구문적 정확성) · 5.0 (오류율) | 6.3.1 계산식 · 부록 <표 Ⅰ.2-1> |
 | `computedOn` | 측정 대상 | 측정을 수행한 데이터세트. | 해당 없음 | `ex:autonomous-dataset` | 6.4 (전수검사 대상) |
 | `description` | 측정 설명 | 측정 결과에 대한 설명. | 해당 없음 | 제공 10,000건 중 오류 500건 | 부록 Ⅰ.2 |
 | `hasDimension` | 품질 차원 | 품질 지표가 속하는 품질 차원. | 해당 없음 | `adq:AccuracyDimension` | <표 6-1> · <표 6-2> 구분 |
@@ -123,7 +453,9 @@
 | `dataCount` | 데이터 수 | 분류체계에 해당하는 데이터의 수. | 해당 없음 | 6500 | <표 Ⅰ.3-1>·<표 Ⅰ.3-2> 데이터 수(건) |
 | `ratio` | 비율 | 클래스 Key 전체 데이터 가운데 분류체계의 데이터가 차지하는 비율. | 해당 없음 | 65.0 | <표 Ⅰ.3-1>·<표 Ⅰ.3-2> 비율 |
 
-### 4.3 요소 — 값의 형식 <표 4-2>
+### 7.3 요소 — 값의 형식 <표 7-2>
+
+**<표 7-2> 요소 정의표 — 값의 형식**
 
 | 요소 이름 | 표시명 | 데이터 유형 | 값 영역 | 다중성 | 필수 여부 (객체별) | 단위 |
 |---|---|---|---|---|---|---|
@@ -148,11 +480,11 @@
 | `type` | 어노테이션 타입 | 코드 | Bbox · Seg (예시 사전규격) | 최대 1 | 어노테이션 필수 | 해당 없음 |
 | `size(height)` | 이미지 높이 | 정수 | 200~400 (예시 사전규격) | 최대 1 | 어노테이션 필수 | 원 표준에 명시 없음 |
 | `size(width)` | 이미지 너비 | 정수 | 300~600 (예시 사전규격) | 최대 1 | 어노테이션 필수 | 원 표준에 명시 없음 |
-| `isMeasurementOf` | 측정 지표 | 코드(IRI) | 4.5 목록 | 최대 1 | 품질 측정 필수 | 해당 없음 |
-| `value` | 측정값 | 수 | 지표에 따름(4.6) | 최대 1 | 품질 측정 필수 | 지표에 따름 — 구문적 정확성은 비율(0~1), 오류율은 %(0~100) |
+| `isMeasurementOf` | 측정 지표 | 코드(IRI) | 7.5 목록 | 최대 1 | 품질 측정 필수 | 해당 없음 |
+| `value` | 측정값 | 수 | 지표에 따름(7.6) | 최대 1 | 품질 측정 필수 | 지표에 따름 — 구문적 정확성은 비율(0~1), 오류율은 %(0~100) |
 | `computedOn` | 측정 대상 | 식별자(IRI) | 제한 없음 | 최대 1 | 품질 측정 선택(권장) | 해당 없음 |
 | `description` | 측정 설명 | 문자열 | 제한 없음 | 최대 1 | 품질 측정 선택 | 해당 없음 |
-| `hasDimension` | 품질 차원 | 코드(IRI) | 4.5 목록 | 최대 1 | 품질 지표 필수 | 해당 없음 |
+| `hasDimension` | 품질 차원 | 코드(IRI) | 7.5 목록 | 최대 1 | 품질 지표 필수 | 해당 없음 |
 | `verificationStep` | 검증 단계 | 코드 | JSON 구조 분석 · Data type 분석 · Value 유효범위 검사 · Key, Value 분석 · Value 분류 및 통계 · 통계 및 오류 정리 | 여러 개 | 품질 지표 선택(권장) | 해당 없음 |
 | `qualityTarget` | 품질목표 | 수 | 0~1 | 최대 1 | 품질 지표 선택 | 비율(0~1) |
 | `errorCategory` | 오류 구분 | 코드 | 파일 오류 · 데이터 구조 오류 · 데이터 입력값 오류 · 데이터 형식 오류 · 기타 오류 | 최대 1 | 오류 집계 필수 | 해당 없음 |
@@ -166,9 +498,11 @@
 | `dataCount` | 데이터 수 | 정수 | 0 이상 | 최대 1 | 분포 분석 필수 | 건 |
 | `ratio` | 비율 | 수 | 0~100 | 최대 1 | 분포 분석 필수 | % |
 
-### 4.4 요소 — 어휘 바인딩 <표 4-3>
+### 7.4 요소 — 어휘 바인딩 <표 7-3>
 
 전역 어휘 식별자(IRI) 컬럼은 에디터가 선언서 2의 어휘 범위 안에서 작성했다. 기존 어휘에 대응 용어가 없는 요소는 '자체 정의'로 적고 비고에 이 표준의 네임스페이스(`https://std.tta.or.kr/ns/adq#`)의 IRI를 밝힌다. 직렬화 키(@context의 키)는 요소 이름과 같다.
+
+**<표 7-3> 요소 정의표 — 어휘 바인딩**
 
 | 요소 이름 | 출처 | 버전 | 전역 어휘 식별자(IRI) | 비고 |
 |---|---|---|---|---|
@@ -193,15 +527,15 @@
 | `type` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/adq#annotationType` |
 | `size(height)` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/adq#sizeHeight`. 허용범위 200~400(예시 사전규격) |
 | `size(width)` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/adq#sizeWidth`. 허용범위 300~600(예시 사전규격) |
-| `isMeasurementOf` | Data Quality Vocabulary (DQV) | R1 | `http://www.w3.org/ns/dqv#isMeasurementOf` | 값은 4.5 품질 지표 목록의 IRI |
+| `isMeasurementOf` | Data Quality Vocabulary (DQV) | R1 | `http://www.w3.org/ns/dqv#isMeasurementOf` | 값은 7.5 품질 지표 목록의 IRI |
 | `value` | Data Quality Vocabulary (DQV) | R1 | `http://www.w3.org/ns/dqv#value` | 해당 없음 |
 | `computedOn` | Data Quality Vocabulary (DQV) | R1 | `http://www.w3.org/ns/dqv#computedOn` | 해당 없음 |
 | `description` | DCMI Metadata Terms | R1 | `http://purl.org/dc/terms/description` | 해당 없음 |
-| `hasDimension` | Data Quality Vocabulary (DQV) | R1 | `http://www.w3.org/ns/dqv#inDimension` | 값은 4.5 품질 차원 목록의 IRI |
+| `hasDimension` | Data Quality Vocabulary (DQV) | R1 | `http://www.w3.org/ns/dqv#inDimension` | 값은 7.5 품질 차원 목록의 IRI |
 | `verificationStep` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/adq#verificationStep` |
 | `qualityTarget` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/adq#qualityTarget` |
 | `errorCategory` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/adq#errorCategory` |
-| `criterion` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/adq#verificationCriterion`. 오류 구분과의 대응은 4.6 |
+| `criterion` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/adq#verificationCriterion`. 오류 구분과의 대응은 7.6 |
 | `errorCount` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/adq#errorCount` |
 | `errorRatio` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/adq#errorRatio` |
 | `fileName` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/adq#fileName` |
@@ -211,7 +545,7 @@
 | `dataCount` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/adq#dataCount` |
 | `ratio` | 이 표준 | R1 | 자체 정의 | 네임스페이스 `https://std.tta.or.kr/ns/adq#ratio` |
 
-### 4.5 코드·열거값
+### 7.5 코드·열거값
 
 코드 유형 요소의 허용값이다. 부속서 B의 SHACL 형상에서 `sh:in`으로 검증한다. 품질 지표와 품질 차원은 IRI로 적으며, 그 정의는 부속서 C에 기계가독 형식으로도 수록했다.
 
@@ -241,7 +575,7 @@
 | `adq:AccuracyDimension` | 데이터 정확성 | 데이터가 학습에 쓰기에 정확한지를 보는 품질 차원. 의미적 정확성과 구문적 정확성으로 나뉜다. |
 | `adq:DiversityDimension` | 데이터 다양성 | 데이터가 편향 없이 다양한지를 보는 품질 차원. 통계적 충분성·균일성을 뜻한다. |
 
-### 4.6 형상 전체에 걸리는 값 제약
+### 7.6 형상 전체에 걸리는 값 제약
 
 요소 하나에 대응하지 않는 규칙은 요소 정의표가 아니라 여기에 적고, SHACL 형상에서 `sh:or`·`sh:lessThanOrEquals` 등으로 표현한다.
 
@@ -255,9 +589,9 @@
 | 오류율 산식 | 오류율(%) = 오류 파일 수(`errorFileCount`) ÷ 제공된 파일 수(`fileCount`) × 100, 구문적 정확성 = 1 − 오류율/100. `errorFileCount`는 `fileCount`를 넘을 수 없다(sh:lessThanOrEquals) |
 | 통계적 충분성·균일성 | 수치 기준을 이 표준이 정하지 않는다. 클래스·인스턴스 분포와 계산 방법의 적정 기준은 자율주행 전문가 자문으로 데이터별로 정한다(원 표준 <표 6-5> 주). 분포는 `ClassDistribution`으로 보고한다 |
 
-## 5. 기계가독 산출물 및 부속서
+## 8 기계가독 산출물 및 부속서 [개정 추가]
 
-이 표준을 따르는 데이터의 기계가독 표현은 다음 부속서로 제공한다(운영요령 제19조의3, 작성지침 6.6). 요소 정의표는 4절 본문이며 부속서가 아니다. 별표(★)는 이 표준의 기술 대상 프로파일에서 필수 산출물이다.
+이 표준을 따르는 데이터의 기계가독 표현은 다음 부속서로 제공한다(운영요령 제19조의3, 작성지침 6.6). 요소 정의표는 7절 본문이며 부속서가 아니다. 별표(★)는 이 표준의 기술 대상 프로파일에서 필수 산출물이다.
 
 | 부속서 | 산출물 | 구성요소 | 형태 | 제공 파일 | 필수/권장 |
 |---|---|---|---|---|---|
@@ -265,16 +599,17 @@
 | 부속서 B | SHACL 형상(값 제약 검증) | ③ 데이터 모델 | 병행형(작성지침 6.6 a) | `부속서/부속서B_TTAK.KO-11.0310_shapes.ttl` | 권장 |
 | 부속서 C | DQV 품질 측도 | ⑥ 품질 측도 | 병행형(작성지침 6.6 a) | `부속서/부속서C_TTAK.KO-11.0310_quality.ttl` | 권장 |
 
-**형태.** 병행형 부속서는 부속서에 전문을 수록하고 같은 내용을 파일로도 제공한다. **수록본이 정본**이며 파일은 기계가 직접 처리하기 위한 것이다. 어느 형태이든 파일 자체에 이용조건을 표시했다(5.1).
+**형태.** 병행형 부속서는 부속서에 전문을 수록하고 같은 내용을 파일로도 제공한다. **수록본이 정본**이며 파일은 기계가 직접 처리하기 위한 것이다. 어느 형태이든 파일 자체에 이용조건을 표시했다(8.1).
 
-### 5.1 산출물의 이용조건
+### 8.1 산출물의 이용조건
 
 이 표준이 제공하는 모든 기계가독 산출물의 이용조건은 **CC BY 4.0**(https://creativecommons.org/licenses/by/4.0/)이다. Turtle 파일은 머리말 주석과 `<> dcterms:license` 트리플로, JSON-LD 파일은 최상위 `$comment` 키와 `http://purl.org/dc/terms/license` 키로 파일 안에 표시했다. 이는 **산출물 자체**의 이용조건이며, 이 표준을 따라 쌓이는 데이터의 이용조건(원 표준의 권리 요소)과는 별개다.
 
-### 5.2 부속서 번호
+### 8.2 부속서 번호
 
 부속서 번호는 작성지침 6.6의 A, B, C 순 부여 원칙에 따른다. 원 표준에 부속서가 있으면 그다음 알파벳부터 부여하며, 이 개정부 초안은 작성 편의상 A부터 적었다. 기계가독 산출물이라 하여 특정 알파벳을 고정하지 아니한다.
 
+<!-- hwpx:pagebreak -->
 ## 부속서 A JSON-LD @context
 
 **(본 부속서는 표준 내용의 일부임)**
@@ -285,7 +620,7 @@
 
 ### A.2 설계
 
-4절 요소 정의표의 요소 이름을 키로, 전역 어휘 식별자(IRI)를 값으로 하는 JSON-LD 1.1 @context다. <표 4-3>과 1:1로 대응하며, 자체 정의 요소는 이 표준의 네임스페이스로 전개된다. 네임스페이스 접두어는 다음과 같다.
+7절 요소 정의표의 요소 이름을 키로, 전역 어휘 식별자(IRI)를 값으로 하는 JSON-LD 1.1 @context다. <표 7-3>과 1:1로 대응하며, 자체 정의 요소는 이 표준의 네임스페이스로 전개된다. 네임스페이스 접두어는 다음과 같다.
 
 | 접두어 | 네임스페이스 IRI |
 |---|---|
@@ -385,6 +720,7 @@
 | 이용조건 | CC BY 4.0 — 파일 머리말에 표시 |
 | 정본 | 이 부속서의 수록본 |
 
+<!-- hwpx:pagebreak -->
 ## 부속서 B SHACL 형상(값 제약 검증)
 
 **(본 부속서는 표준 내용의 일부임)**
@@ -395,7 +731,7 @@
 
 ### B.2 설계
 
-4절 요소 정의표의 필수 여부·다중성·값 영역을 SHACL 형상으로 옮긴 것이다. 필수 여부와 다중성은 `sh:minCount`·`sh:maxCount`로, 값 범위는 `sh:minInclusive`·`sh:maxInclusive`로, 허용값(코드)은 `sh:in`으로, 길이·형식은 `sh:pattern`·`sh:minLength`·`sh:maxLength`로, 단위는 `sh:hasValue` 또는 `sh:in`으로 대응한다. 형상 전체에 걸리는 규칙(4.6)은 `sh:or`·`sh:lessThanOrEquals`로 표현한다. 원 표준 <표 6-4>의 검증기준은 필수 Key 오류 → `sh:minCount`, Value 유효값 오류 → `sh:in`, Value 유효 범위 오류 → `sh:minInclusive`·`sh:maxInclusive`, Value 타입 오류 → `sh:datatype`으로 대응하며, 파일 오류(열리지 않는 JSON)는 JSON-LD 파싱 단계에서 검출된다. 구문적 정확성의 품질목표(0.99) 미달은 데이터의 오류가 아니라 품질 판정이므로 `sh:severity sh:Warning`으로 보고한다. `label`·`attributes`·`type`·`size`의 허용값은 원 표준 부록 Ⅰ의 예시 사전규격이며 데이터별 사전규격으로 바꾸어 쓴다(4.6). 요소 정의표를 고치면 이 형상을 다시 생성한다.
+7절 요소 정의표의 필수 여부·다중성·값 영역을 SHACL 형상으로 옮긴 것이다. 필수 여부와 다중성은 `sh:minCount`·`sh:maxCount`로, 값 범위는 `sh:minInclusive`·`sh:maxInclusive`로, 허용값(코드)은 `sh:in`으로, 길이·형식은 `sh:pattern`·`sh:minLength`·`sh:maxLength`로, 단위는 `sh:hasValue` 또는 `sh:in`으로 대응한다. 형상 전체에 걸리는 규칙(7.6)은 `sh:or`·`sh:lessThanOrEquals`로 표현한다. 원 표준 <표 6-4>의 검증기준은 필수 Key 오류 → `sh:minCount`, Value 유효값 오류 → `sh:in`, Value 유효 범위 오류 → `sh:minInclusive`·`sh:maxInclusive`, Value 타입 오류 → `sh:datatype`으로 대응하며, 파일 오류(열리지 않는 JSON)는 JSON-LD 파싱 단계에서 검출된다. 구문적 정확성의 품질목표(0.99) 미달은 데이터의 오류가 아니라 품질 판정이므로 `sh:severity sh:Warning`으로 보고한다. `label`·`attributes`·`type`·`size`의 허용값은 원 표준 부록 Ⅰ의 예시 사전규격이며 데이터별 사전규격으로 바꾸어 쓴다(7.6). 요소 정의표를 고치면 이 형상을 다시 생성한다.
 
 ### B.3 수록본 (병행형 · 정본)
 
@@ -409,9 +745,9 @@
 # 이용조건 표시 근거: 운영요령 제19조의3제7항 · 작성지침 6.6
 # ============================================================================
 # SHACL 검증 스키마 — TTAK.KO-11.0310
-# 4절 요소 정의표(원천)에서 생성: 필수 여부 → sh:minCount, 다중성(최대 1) → sh:maxCount, 코드(4.5) → sh:in,
-# 데이터 유형·허용범위 → sh:datatype·sh:minInclusive·sh:maxInclusive, 형상 전체 규칙(4.6) → sh:or·sh:lessThanOrEquals.
-# label·attributes·type의 sh:in과 size(height)·size(width)의 범위는 원 표준 부록 Ⅰ 예시 사전규격의 값이다(4.6).
+# 7절 요소 정의표(원천)에서 생성: 필수 여부 → sh:minCount, 다중성(최대 1) → sh:maxCount, 코드(7.5) → sh:in,
+# 데이터 유형·허용범위 → sh:datatype·sh:minInclusive·sh:maxInclusive, 형상 전체 규칙(7.6) → sh:or·sh:lessThanOrEquals.
+# label·attributes·type의 sh:in과 size(height)·size(width)의 범위는 원 표준 부록 Ⅰ 예시 사전규격의 값이다(7.6).
 # 오류기준 대응: 필수 Key 오류 → sh:minCount · Value 유효값 오류 → sh:in · Value 유효 범위 오류 → sh:min/maxInclusive · Value 타입 오류 → sh:datatype.
 
 @prefix adq: <https://std.tta.or.kr/ns/adq#> .
@@ -451,16 +787,16 @@ adq:LabelDataShape a sh:NodeShape ; ;
 adq:AnnotationShape a sh:NodeShape ; ;
   sh:targetClass oa:Annotation ;
   sh:targetObjectsOf adq:hasAnnotation ;
-  sh:property [ sh:path adq:attributes ; sh:name "속성" ; sh:minCount 1 ; sh:datatype xsd:string ; sh:in ( "버스" "택시" "트럭" "자가용" ) ; sh:message "속성(adq:attributes): 필수 · 문자열 · 4.5 허용값 중 하나 · 예시 사전규격" ] ;
+  sh:property [ sh:path adq:attributes ; sh:name "속성" ; sh:minCount 1 ; sh:datatype xsd:string ; sh:in ( "버스" "택시" "트럭" "자가용" ) ; sh:message "속성(adq:attributes): 필수 · 문자열 · 7.5 허용값 중 하나 · 예시 사전규격" ] ;
   sh:property [ sh:path dct:identifier ; sh:name "어노테이션ID" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:message "어노테이션ID(dct:identifier): 필수 · 최대 1개 · 문자열" ] ;
-  sh:property [ sh:path adq:label ; sh:name "객체 대분류" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "자동차" ) ; sh:message "객체 대분류(adq:label): 필수 · 최대 1개 · 문자열 · 4.5 허용값 중 하나 · 예시 사전규격" ] ;
-  sh:property [ sh:path adq:annotationType ; sh:name "어노테이션 타입" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "Bbox" "Seg" ) ; sh:message "어노테이션 타입(adq:annotationType): 필수 · 최대 1개 · 문자열 · 4.5 허용값 중 하나 · 예시 사전규격" ] ;
+  sh:property [ sh:path adq:label ; sh:name "객체 대분류" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "자동차" ) ; sh:message "객체 대분류(adq:label): 필수 · 최대 1개 · 문자열 · 7.5 허용값 중 하나 · 예시 사전규격" ] ;
+  sh:property [ sh:path adq:annotationType ; sh:name "어노테이션 타입" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "Bbox" "Seg" ) ; sh:message "어노테이션 타입(adq:annotationType): 필수 · 최대 1개 · 문자열 · 7.5 허용값 중 하나 · 예시 사전규격" ] ;
   sh:property [ sh:path adq:sizeHeight ; sh:name "이미지 높이" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 200 ; sh:maxInclusive 400 ; sh:message "이미지 높이(adq:sizeHeight): 필수 · 최대 1개 · 정수 · 200~400 · 예시 사전규격" ] ;
   sh:property [ sh:path adq:sizeWidth ; sh:name "이미지 너비" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 300 ; sh:maxInclusive 600 ; sh:message "이미지 너비(adq:sizeWidth): 필수 · 최대 1개 · 정수 · 300~600 · 예시 사전규격" ] .
 
 adq:QualityMeasurementShape a sh:NodeShape ; ;
   sh:targetClass dqv:QualityMeasurement ;
-  sh:property [ sh:path dqv:isMeasurementOf ; sh:name "측정 지표" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:in ( adq:SyntacticAccuracy adq:ErrorRate adq:SemanticAccuracy adq:StatisticalSufficiency adq:StatisticalUniformity ) ; sh:message "측정 지표(dqv:isMeasurementOf): 필수 · 최대 1개 · IRI · 4.5 허용값 중 하나" ] ;
+  sh:property [ sh:path dqv:isMeasurementOf ; sh:name "측정 지표" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:in ( adq:SyntacticAccuracy adq:ErrorRate adq:SemanticAccuracy adq:StatisticalSufficiency adq:StatisticalUniformity ) ; sh:message "측정 지표(dqv:isMeasurementOf): 필수 · 최대 1개 · IRI · 7.5 허용값 중 하나" ] ;
   sh:property [ sh:path dqv:value ; sh:name "측정값" ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] [ sh:datatype xsd:double ] ) ; sh:message "측정값(dqv:value): 필수 · 최대 1개 · 수" ] ;
   sh:property [ sh:path dqv:computedOn ; sh:name "측정 대상" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:message "측정 대상(dqv:computedOn): 최대 1개 · IRI" ] ;
   sh:property [ sh:path dct:description ; sh:name "측정 설명" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "측정 설명(dct:description): 최대 1개" ] ;
@@ -469,15 +805,15 @@ adq:QualityMeasurementShape a sh:NodeShape ; ;
 
 adq:MetricShape a sh:NodeShape ; ;
   sh:targetClass dqv:Metric ;
-  sh:property [ sh:path dqv:inDimension ; sh:name "품질 차원" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:in ( adq:AccuracyDimension adq:DiversityDimension ) ; sh:message "품질 차원(dqv:inDimension): 필수 · 최대 1개 · IRI · 4.5 허용값 중 하나" ] ;
-  sh:property [ sh:path adq:verificationStep ; sh:name "검증 단계" ; sh:datatype xsd:string ; sh:in ( "JSON 구조 분석" "Data type 분석" "Value 유효범위 검사" "Key, Value 분석" "Value 분류 및 통계" "통계 및 오류 정리" ) ; sh:message "검증 단계(adq:verificationStep): 문자열 · 4.5 허용값 중 하나" ] ;
+  sh:property [ sh:path dqv:inDimension ; sh:name "품질 차원" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:in ( adq:AccuracyDimension adq:DiversityDimension ) ; sh:message "품질 차원(dqv:inDimension): 필수 · 최대 1개 · IRI · 7.5 허용값 중 하나" ] ;
+  sh:property [ sh:path adq:verificationStep ; sh:name "검증 단계" ; sh:datatype xsd:string ; sh:in ( "JSON 구조 분석" "Data type 분석" "Value 유효범위 검사" "Key, Value 분석" "Value 분류 및 통계" "통계 및 오류 정리" ) ; sh:message "검증 단계(adq:verificationStep): 문자열 · 7.5 허용값 중 하나" ] ;
   sh:property [ sh:path adq:qualityTarget ; sh:name "품질목표" ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] [ sh:datatype xsd:double ] ) ; sh:minInclusive 0 ; sh:maxInclusive 1 ; sh:message "품질목표(adq:qualityTarget): 최대 1개 · 수 · 0~1" ] .
 
 adq:ErrorCountShape a sh:NodeShape ; ;
   sh:targetClass adq:ErrorCount ;
   sh:targetObjectsOf adq:hasErrorCount ;
-  sh:property [ sh:path adq:errorCategory ; sh:name "오류 구분" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "파일 오류" "데이터 구조 오류" "데이터 입력값 오류" "데이터 형식 오류" "기타 오류" ) ; sh:message "오류 구분(adq:errorCategory): 필수 · 최대 1개 · 문자열 · 4.5 허용값 중 하나" ] ;
-  sh:property [ sh:path adq:verificationCriterion ; sh:name "검증기준" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "파일 오류" "필수 Key 오류" "Value 유효값 오류" "Value 유효 범위 오류" "Value 타입 오류" "기타 오류" ) ; sh:message "검증기준(adq:verificationCriterion): 필수 · 최대 1개 · 문자열 · 4.5 허용값 중 하나" ] ;
+  sh:property [ sh:path adq:errorCategory ; sh:name "오류 구분" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "파일 오류" "데이터 구조 오류" "데이터 입력값 오류" "데이터 형식 오류" "기타 오류" ) ; sh:message "오류 구분(adq:errorCategory): 필수 · 최대 1개 · 문자열 · 7.5 허용값 중 하나" ] ;
+  sh:property [ sh:path adq:verificationCriterion ; sh:name "검증기준" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "파일 오류" "필수 Key 오류" "Value 유효값 오류" "Value 유효 범위 오류" "Value 타입 오류" "기타 오류" ) ; sh:message "검증기준(adq:verificationCriterion): 필수 · 최대 1개 · 문자열 · 7.5 허용값 중 하나" ] ;
   sh:property [ sh:path adq:errorCount ; sh:name "오류 수" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:message "오류 수(adq:errorCount): 필수 · 최대 1개 · 정수 · 0 이상" ] ;
   sh:property [ sh:path adq:errorRatio ; sh:name "오류 세부항목 비율" ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] [ sh:datatype xsd:double ] ) ; sh:minInclusive 0 ; sh:maxInclusive 100 ; sh:message "오류 세부항목 비율(adq:errorRatio): 필수 · 최대 1개 · 수 · 0~100" ] ;
   sh:or ( [ sh:property [ sh:path adq:verificationCriterion ; sh:hasValue "파일 오류" ] ; sh:property [ sh:path adq:errorCategory ; sh:hasValue "파일 오류" ] ] [ sh:property [ sh:path adq:verificationCriterion ; sh:hasValue "필수 Key 오류" ] ; sh:property [ sh:path adq:errorCategory ; sh:hasValue "데이터 구조 오류" ] ] [ sh:property [ sh:path adq:verificationCriterion ; sh:hasValue "Value 유효값 오류" ] ; sh:property [ sh:path adq:errorCategory ; sh:hasValue "데이터 입력값 오류" ] ] [ sh:property [ sh:path adq:verificationCriterion ; sh:hasValue "Value 유효 범위 오류" ] ; sh:property [ sh:path adq:errorCategory ; sh:hasValue "데이터 입력값 오류" ] ] [ sh:property [ sh:path adq:verificationCriterion ; sh:hasValue "Value 타입 오류" ] ; sh:property [ sh:path adq:errorCategory ; sh:hasValue "데이터 형식 오류" ] ] [ sh:property [ sh:path adq:verificationCriterion ; sh:hasValue "기타 오류" ] ; sh:property [ sh:path adq:errorCategory ; sh:hasValue "기타 오류" ] ] ) .
@@ -493,7 +829,7 @@ adq:ClassDistributionShape a sh:NodeShape ; ;
 adq:ErrorRecordShape a sh:NodeShape ; ;
   sh:targetClass adq:ErrorRecord ;
   sh:targetObjectsOf adq:hasErrorRecord ;
-  sh:property [ sh:path adq:verificationCriterion ; sh:name "검증기준" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "파일 오류" "필수 Key 오류" "Value 유효값 오류" "Value 유효 범위 오류" "Value 타입 오류" "기타 오류" ) ; sh:message "검증기준(adq:verificationCriterion): 필수 · 최대 1개 · 문자열 · 4.5 허용값 중 하나" ] ;
+  sh:property [ sh:path adq:verificationCriterion ; sh:name "검증기준" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "파일 오류" "필수 Key 오류" "Value 유효값 오류" "Value 유효 범위 오류" "Value 타입 오류" "기타 오류" ) ; sh:message "검증기준(adq:verificationCriterion): 필수 · 최대 1개 · 문자열 · 7.5 허용값 중 하나" ] ;
   sh:property [ sh:path adq:fileName ; sh:name "파일명" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:message "파일명(adq:fileName): 필수 · 최대 1개 · 문자열" ] ;
   sh:property [ sh:path adq:errorField ; sh:name "오류 필드" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:message "오류 필드(adq:errorField): 필수 · 최대 1개 · 문자열" ] .
 
@@ -511,10 +847,11 @@ adq:SyntacticAccuracyTargetShape a sh:NodeShape ;
 |---|---|
 | 파일 | `부속서/부속서B_TTAK.KO-11.0310_shapes.ttl` |
 | 형식 | Turtle |
-| 무결성 확인 값 | `sha256:d51be834126d53cb7777d3fd295249eed118e10f5716378999b3d5b739a470e0` |
+| 무결성 확인 값 | `sha256:0bd76b0934d306d61e400c14fb524a1408849f74ad205894cb139fdf4b11724b` |
 | 이용조건 | CC BY 4.0 — 파일 머리말에 표시 |
 | 정본 | 이 부속서의 수록본 |
 
+<!-- hwpx:pagebreak -->
 ## 부속서 C DQV 품질 측도
 
 **(본 부속서는 표준 내용의 일부임)**
@@ -525,7 +862,7 @@ adq:SyntacticAccuracyTargetShape a sh:NodeShape ;
 
 ### C.2 설계
 
-두 부분으로 이루어진다. **C.1 품질 차원·지표 정의(규범)**는 4.5의 품질 차원 2개와 품질 지표 5개를 `dqv:Dimension`·`dqv:Metric`으로 형식화한 것으로, 각 지표의 차원·검증 단계·품질목표를 기계가 읽게 한다. ISO/IEC 5259-2 정렬은 `skos:closeMatch`로 가리키기만 하고 정의문을 옮겨 적지 아니한다. **C.2 분석 예시**는 원 표준 부록 Ⅰ.2·Ⅰ.3의 분석 결과를 4절 요소로 옮긴 **예시 인스턴스**이며, 표준이 특정 수치를 규정하는 것이 아니다.
+두 부분으로 이루어진다. **C.1 품질 차원·지표 정의(규범)**는 7.5의 품질 차원 2개와 품질 지표 5개를 `dqv:Dimension`·`dqv:Metric`으로 형식화한 것으로, 각 지표의 차원·검증 단계·품질목표를 기계가 읽게 한다. ISO/IEC 5259-2 정렬은 `skos:closeMatch`로 가리키기만 하고 정의문을 옮겨 적지 아니한다. **C.2 분석 예시**는 원 표준 부록 Ⅰ.2·Ⅰ.3의 분석 결과를 7절 요소로 옮긴 **예시 인스턴스**이며, 표준이 특정 수치를 규정하는 것이 아니다.
 
 | 구분 | 예시 값 (원 표준 부록 Ⅰ) | 대응 요소 |
 |---|---|---|
@@ -654,11 +991,150 @@ ex:dist-9 a adq:ClassDistribution ; adq:classKey "description.violation_type" ; 
 | 이용조건 | CC BY 4.0 — 파일 머리말에 표시 |
 | 정본 | 이 부속서의 수록본 |
 
-## 부록 (자유 작성) 참조구현 안내
+<!-- hwpx:pagebreak -->
+## 부록 Ⅰ 자율주행 학습용 데이터 품질 평가 예시
+
+(본 부록은 표준을 보충하기 위한 내용으로 표준의 일부는 아님)
+
+### Ⅰ.1 구문적 정확성 및 통계적 다양성 기반의 JSON 스키마 구조 예시
+
+자율주행 데이터의 ‘구문적 정확성’ 및 ‘통계적 충분성·균일성’ 기반의 품질평가·검증·관리를 위하여 JSON 스키마 사전규격을 설정한다.
+
+**<표 Ⅰ.1-1> (예시) JSON 스키마 사전규격 설정**
+
+| 레벨1 | 레벨2 | 레벨3 | 타입 | 필수값 여부 | 설명 | 유효값/허용범위/예시 | Null |
+|---|---|---|---|---|---|---|---|
+| annotations | attributes | 자동차 | object<br>string | Y | 객체 소분류<br>(또는 속성값) | (유효값) “버스”, “택시”,<br>“트럭”, “자가용” | N |
+|  | id | - | string | Y | 어노테이션ID | (예시) TTA-001 | N |
+|  | label | - | string | Y | 객체 대분류 | (유효값) 자동차 | N |
+|  | type | - | string | Y | 어노테이션 타입 | (유효값) “Bbox”, “Seg” | N |
+|  | size<br>(height) | - | int | Y | 이미지 높이 | (허용범위) 200~400 | N |
+|  | size<br>(width) | - | int | Y | 이미지 너비 | (허용범위) 300~600 | N |
+
+<표 Ⅰ.1-1>은 <표 Ⅰ.1-2>의 JSON 구조에 적합하게 JSON 사전규격을 작성한 예시이며, <표Ⅰ.1-3>은 JSON 사전규격에 부적합한 JSON 구조의 예시이다.
+
+**<표 Ⅰ.1-2> (예시) 사전규격에 적합한 JSON 구조**
+
+| 사전규격에 적합한 JSON 구조 예시 |
+|---|
+| "annotations": [<br>{<br>"attributes": {<br>“자동차＂: ＂버스“<br>},<br>"id": “TTA-001",<br>“label”: “자동차”,<br>“type”: “Bbox",<br>“size(height)”: 200,<br>“size(width)”: 300<br>}, |
+
+**<표 Ⅰ.1-3> (예시) 사전규격에 부적합한 JSON 구조**
+
+| 입력값 범위 오류 | 데이터 구조 오류(필드값 없음) | 데이터 형식 오류 |
+|---|---|---|
+| "annotations": [<br>{<br>"attributes": {<br>“자동차＂: ＂버스“<br>},<br>"id": “TTA-001",<br>“label”: “자동차”,<br>“type”: “Bbox”,<br>“size(height)”: 500,<br>“size(width)”: 300<br>}, | "annotations": [<br>{<br>"attributes": {<br>“자동차＂: ＂버스“<br>},<br>"id": “TTA-001",<br>“label”: “자동차”,<br><br>“size(height)”: 200,<br>“size(width)”: 300<br>}, | "annotations": [<br>{<br>"attributes": {<br>“자동차＂: ＂버스“<br>},<br>"id": “TTA-001",<br>“label”: “자동차”,<br>“type”: “Bbox”,<br>“size(height)”: 200,<br>“size(width)”: “300”<br>}, |
+
+### Ⅰ.2 자율주행 학습용 데이터 구문적 정확석 분석 예시
+
+<표 Ⅰ.2-1>, <표 Ⅰ.2-2>, (그림Ⅰ.2-1)은 자율주행 데이터에 대한 구문적 정확성 분석 결과 예시다.
+
+예) 데이터명 : 자율자동차 안전 위험 시설물 데이터<br>제공된 파일 수 : 10,000개<br>오류 파일 수 : 500개
+
+**<표 Ⅰ.2-1> (예시) 자율자동차 안전 위험 시설물 데이터 구문적 정확성 분석 결과**
+
+| 오류 구분 | 검증기준 | 오류 수(개) | 오류 세부항목 비율 | 오류 파일 비율 |
+|---|---|---|---|---|
+| 파일 오류 | 파일 오류 | 0 | 0.0% | 5.00% |
+| 데이터 구조 오류 | 필수 Key 오류 | 0 | 0.0% |  |
+| 데이터 입력값 오류 | Value 유효값 오류 | 10 | 2.0% |  |
+|  | Value 유효 범위 오류 | 350 | 70.0% |  |
+| 데이터 형식 오류 | Value 타입 오류 | 140 | 28.0% |  |
+| 기타 오류 | 기타 오류 | 0 | 0.0% |  |
+
+**<표 Ⅰ.2-2> (예시) 자율자동차 안전 위험 시설물 데이터 구문적 정확성 주요 오류 내역**
+
+| 구분 | 파 일 명 | 오류 필드 | 오류 구분 |
+|---|---|---|---|
+| 1 | 20211222_151357_맑음_오후_1774.json | annotation.bbox | Value 유효범위 오류 |
+| 2 | 20220111_144320225_맑음_오후_506.json | images.collect_time | Value 타입 오류 |
+
+<!-- hwpx:skip -->
+![(그림 Ⅰ.2-1) (예시) 이륜자동차 안전 위험 시설물 영상 데이터 구문적 정확성 분석 결과](원표준_쪽그림/그림_Ⅰ.2-1.png)
+<!-- hwpx:/skip -->
+<!-- hwpx:figure 원표준_쪽그림/그림_Ⅰ.2-1.png -->
+
+**(그림 Ⅰ.2-1) (예시) 이륜자동차 안전 위험 시설물 영상 데이터 구문적 정확성 분석 결과**
+
+### Ⅰ.3 자율주행 학습용 데이터 통계적 충분성·균일성 분석 예시
+
+<표 Ⅰ.3-1>, <표 Ⅰ.3-2>, (그림Ⅰ.3-1), (그림Ⅰ.3-2)의 예시와 같이 구축한 자율주행 데이터의 클래스 및 인스턴스별 분포도와 분포비율을 도출하여 데이터의 편향성 여부를 검토한다.
+
+예) 데이터명 : 자율자동차 안전 위험 시설물 데이터<br>제공된 파일 수 : 10,000개<br>총 분류체계 : 7종
+
+**<표 Ⅰ.3-1> (예시) 자율자동차 안전 위험 시설물 데이터 분포 분석 결과**
+
+| ID | 분류체계 | 데이터 수(건) | 비율 |
+|---|---|---|---|
+| info.is_scripted | 실증영상 | 6,500 | 65.0% |
+|  | 연출영상 | 3,500 | 35.0% |
+
+<!-- hwpx:skip -->
+![(그림 Ⅰ.3-1) (예시) 자율자동차 안전 위험 시설물 통계적 충분성·균일성 분석 결과①](원표준_쪽그림/그림_Ⅰ.3-1.png)
+<!-- hwpx:/skip -->
+<!-- hwpx:figure 원표준_쪽그림/그림_Ⅰ.3-1.png -->
+
+**(그림 Ⅰ.3-1) (예시) 자율자동차 안전 위험 시설물 통계적 충분성·균일성 분석 결과①**
+
+**<표 Ⅰ.3-2> (예시) 자율자동차 안전 위험 시설물 데이터 분포 분석 결과②**
+
+| ID | 분류체계 | 데이터 수(건) | 비율 |
+|---|---|---|---|
+| description.violation_type | 보행자도로 통행위반 | 1500 | 15.0% |
+|  | 동승자 탑승 위반 | 1750 | 17.5% |
+|  | 안전모 미착용 위반 | 1000 | 10.0% |
+|  | 무단횡단 위반 | 1650 | 16.5% |
+|  | 횡단보도 주행 위반 | 1250 | 12.5% |
+|  | 신호 위반 | 1350 | 13.5% |
+|  | 정지선 위반 | 1500 | 15.0% |
+
+<!-- hwpx:skip -->
+![(그림 Ⅰ.3-2) (예시) 개인형 이동장치 안전 데이터 통계적 충분성·균일성 분석 결과②](원표준_쪽그림/그림_Ⅰ.3-2.png)
+<!-- hwpx:/skip -->
+<!-- hwpx:figure 원표준_쪽그림/그림_Ⅰ.3-2.png -->
+
+**(그림 Ⅰ.3-2) (예시) 개인형 이동장치 안전 데이터 통계적 충분성·균일성 분석 결과②**
+
+<!-- hwpx:pagebreak -->
+## 부록 Ⅱ 자율주행 학습용 데이터 품질 고도화 프로세스
+
+(본 부록은 표준을 보충하기 위한 내용으로 표준의 일부는 아님)
+
+### Ⅱ.1 구문적 정확성 및 통계적 충분성·균일성 기반의 자율주행 데이터 품질 고도화 방안
+
+자율주행 데이터의 종류는 데이터 속성 또는 인공지능 활용 목적에 따라 다양하며 상이할 수 있다. 실례로 한국자동차연구원에서는 자율주행 데이터 분류를 자율주행 실차운행 정보 및 속성 값을 ‘센서 Raw 데이터’, ‘인지 데이터’, ‘판단정보 데이터’, ‘제어정보 데이터’로 구분한 바 있다. 이처럼 데이터 속성 또는 목적에 따라 구분이 상이할 수 있지만 모든 자율주행 데이터는 비정형 또는 반정형, 정형 데이터로 나눌 수 있다. 비정형 또는 반정형 데이터는 인공지능 소프트웨어 기계학습을 위해 라벨링 과정을 통해 정형 데이터로 변환해야 한다. 그리고 이러한 라벨링이 완료된 정형 데이터는 인공지능 소프트웨어의 입력 데이터로 활용하기 위해서 두 가지(구문적 정확성과 통계적 충분성·균일성)품질 지표를 만족해야 한다.
+
+**<표 Ⅱ.1-1> 자율주행 데이터 구분 및 종류 예시**
+
+| 구 분 | 종 류 | 데이터 종류 |
+|---|---|---|
+| 센서 Raw 데이터 | 정방 SCC 데이터 정보, LiDAR 센서 데이터, GPS 센서 데이터, 전방 카메라 데이터, 측전후방 카메라 데이터 | 비정형 데이터 |
+| 인지 데이터 | 측위, 차로인지, 차선인지 | 정형 데이터 |
+| 판단정보 데이터 | 주행 판단, 주행 상태, 주행 경로, 신호등 정보 | 정형 데이터 |
+| 제어정보 데이터 | 제어 모드, 요구 조향각, 요구 가속도 | 정형 데이터 |
+
+[출처 : 한국자동차연구원]
+
+그런데 자율주행 데이터는 빅데이터로 사람이 일일이 확인하기는 불가능에 가깝다. 따라서 ‘구문적 정확성’과 ‘통계적 충분성·균일성’에 대한 자동화가 필요하다. (그림 Ⅰ-1)은 자율주행 데이터를 DB에 적재하여, ‘구문적 정확성’ 및 ‘통계적 충분성·균일성’을 자동화 분석하여 적정 품질을 만족할 때까지 자율주행 데이터를 수집·정제·가공 단계를 재수행하게 함으로써 인공지능 소프트웨어가 고품질의 자율주행 데이터를 활용할 수 있게 한다.
+
+<!-- hwpx:skip -->
+![(그림 Ⅱ.1-1) 구문적 정확성 및 통계적 충분성·균일성 분석 기반의 자율주행 데이터 품질 고도화 프로세스](원표준_쪽그림/그림_Ⅱ.1-1.png)
+<!-- hwpx:/skip -->
+<!-- hwpx:figure 원표준_쪽그림/그림_Ⅱ.1-1.png -->
+
+**(그림 Ⅱ.1-1) 구문적 정확성 및 통계적 충분성·균일성 분석 기반의 자율주행 데이터 품질 고도화 프로세스**
+
+<!-- hwpx:pagebreak -->
+## 부록 Ⅲ 참조구현 안내 [개정 추가]
+
+(본 부록은 표준을 보충하기 위한 내용으로 표준의 일부는 아님)
 
 이 표준은 참조구현을 공개하지 아니한다. 향후 공개하는 경우 이 부록에 위치·언어·라이선스를 적고, 참조구현은 표준의 일부가 아니며 협회는 그 내용에 대하여 보증하지 아니한다는 문구를 함께 둔다(운영요령 제19조의3제8항).
 
-## 부록 (자유 작성) 원 표준 대비 교정 사항
+<!-- hwpx:pagebreak -->
+## 부록 Ⅳ 원 표준 대비 교정 사항 [개정 추가]
+
+(본 부록은 표준을 보충하기 위한 내용으로 표준의 일부는 아님)
 
 원 표준의 현행 진단에서 확인된 정합성 결함(1건 — DQV 용어 오용 1건(dqv:Measurement를 값 타입으로 사용))을 이 개정에서 본문·부속서로 교정했다. 교정 결과는 자가점검표 2부에 적었다.
 
@@ -668,12 +1144,62 @@ ex:dist-9 a adq:ClassDistribution ; adq:classKey "description.violation_type" ; 
 |---|---|---|
 | 인용 표준 | 원 표준의 인용 표준 TTAK.KO-10.1339 · TTAK.KO-11.0262/R1을 2절에서 누락 | 2절에 계승 |
 | 소관 위원회 | PG604 (지능형 모빌리티) | 원 표준대로 PG604 (소프트웨어 품질평가) |
-| 요소 범위 | "21개 전체"로 기재했으나 원 표준의 `id`, 오류율 산식, 오류 구분 5종·검증기준 6종, 검증 단계 6종, 의미적 정확성, 분석 결과 항목(제공 파일 수·오류 파일 수·분류체계 분포 등)이 빠짐 | 원 표준 내용을 빠짐없이 객체 9개·요소 38개와 4.5 목록(품질 지표 5·차원 2·코드)으로 규정 |
+| 요소 범위 | "21개 전체"로 기재했으나 원 표준의 `id`, 오류율 산식, 오류 구분 5종·검증기준 6종, 검증 단계 6종, 의미적 정확성, 분석 결과 항목(제공 파일 수·오류 파일 수·분류체계 분포 등)이 빠짐 | 원 표준 내용을 빠짐없이 객체 9개·요소 38개와 7.5 목록(품질 지표 5·차원 2·코드)으로 규정 |
 | `size` | height·width를 문자열 요소 하나로 합침 | 원 표준 Key대로 `size(height)`(정수 200~400)·`size(width)`(정수 300~600) 두 요소 |
 | `annotations` · `attributes` | 문자열, 선택 | 원 표준대로 객체 배열 · 객체(클래스 Key → 소분류 값), 필수, Null 불가 |
 | `label` · `type` | 유효값 목록 미기재 · 형상에 `adq:id` 등 @context에 없는 경로 사용 | <표 Ⅰ.1-1>의 유효값(자동차 · Bbox·Seg)을 예시 사전규격으로 수록하고 @context·형상의 경로를 일치시킴 |
 | 통계적 충분성·균일성 | 값 영역 "0~1 (비율)", 필수 요소로 규정 | 원 표준은 수치 기준을 두지 않고 전문가 자문으로 데이터별 선정 — 수치 범위를 삭제하고 분포 분석(`ClassDistribution`)으로 보고 |
-| 품질 지표·차원 | `syntaxAccuracy` 등을 속성으로, `accuracy`·`diversity`를 문자열 요소로 둠. 구문 정확성 형상이 실재하지 않는 노드(`adq:syntaxAccuracy`)를 대상으로 해 부속서 C와 맞물리지 않음 | `dqv:Metric`·`dqv:Dimension` 개체(4.5·부속서 C)로 두고 측정은 `isMeasurementOf`로 가리킴. 품질목표 형상은 모든 구문적 정확성 측정에 적용 |
+| 품질 지표·차원 | `syntaxAccuracy` 등을 속성으로, `accuracy`·`diversity`를 문자열 요소로 둠. 구문 정확성 형상이 실재하지 않는 노드(`adq:syntaxAccuracy`)를 대상으로 해 부속서 C와 맞물리지 않음 | `dqv:Metric`·`dqv:Dimension` 개체(7.5·부속서 C)로 두고 측정은 `isMeasurementOf`로 가리킴. 품질목표 형상은 모든 구문적 정확성 측정에 적용 |
 | `hasDimension` | 품질 측정의 요소로 규정 | `dqv:inDimension`의 정의역대로 품질 지표(`Metric`)의 요소로 이동 |
 | 부속서 C 예시 | 근거 없는 수치(균형 지수 0.86 · 다양성 점수 0.82) 포함 | 원 표준 부록 Ⅰ.2·Ⅰ.3의 수치(오류 0·0·10·350·140·0, 분포 6,500/3,500 및 7종)만 수록 |
 | @context 프로파일 표시 | ③ AI 데이터세트(품질 블록) | ④ 품질 지표 (선언서와 일치) |
+
+> **[개정 대체]** 원 표준의 부록 Ⅲ-1~Ⅲ-6은 AI-Ready 개정으로 자유 작성 부록 Ⅲ·Ⅳ가 앞에 들어서므로 부록 Ⅴ-1~Ⅴ-6으로 번호를 바꾼다(내용은 원 표준과 같다).
+
+<!-- hwpx:pagebreak -->
+## 부록 Ⅴ-1 지식재산권 확약서 정보
+
+(본 부록은 표준을 보충하기 위한 내용으로 표준의 일부는 아님)
+
+아래에 기재된 지식재산권 확약서 이외에도 본 표준이 발간된 후 접수된 확약서가 있을 수 있으니, TTA 웹사이트에서 확인하시기 바랍니다.
+
+해당 사항 없음.
+
+<!-- hwpx:pagebreak -->
+## 부록 Ⅴ-2 시험인증 관련 사항
+
+(본 부록은 표준을 보충하기 위한 내용으로 표준의 일부는 아님)
+
+해당 사항 없음.
+
+<!-- hwpx:pagebreak -->
+## 부록 Ⅴ-3 본 표준의 연계(family) 표준
+
+(본 부록은 표준을 보충하기 위한 내용으로 표준의 일부는 아님)
+
+해당 사항 없음.
+
+<!-- hwpx:pagebreak -->
+## 부록 Ⅴ-4 참고 문헌
+
+(본 부록은 표준을 보충하기 위한 내용으로 표준의 일부는 아님)
+
+아래 기재된 참고 문헌의 발간일이 기재된 경우, 해당 표준(문서)의 해당 버전에 대해서만 유효하며, 연도를 표시하지 않은 경우에는 해당 표준(권고)의 최신 버전을 따른다.
+
+한국지능정보사회진흥원(NIA), 인공지능 학습용 데이터 품질관리 가이드라인 v2.0, 2022.
+
+<!-- hwpx:pagebreak -->
+## 부록 Ⅴ-5 영문표준 해설서
+
+(본 부록은 표준을 보충하기 위한 내용으로 표준의 일부는 아님)
+
+해당 사항 없음.
+
+<!-- hwpx:pagebreak -->
+## 부록 Ⅴ-6 표준의 이력
+
+(본 부록은 표준을 보충하기 위한 내용으로 표준의 일부는 아님)
+
+| 판수 | 채택일 | 표준번호 | 내용 | 담당 위원회 |
+|---|---|---|---|---|
+| 제1판 | 2022.12.07 | 제정<br>TTAK.KO-11.0310 | - | 소프트웨어<br>품질평가<br>프로젝트그룹<br>(PG604) |

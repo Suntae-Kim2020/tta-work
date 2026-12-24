@@ -180,7 +180,7 @@
     "standard": "TTAK.KO-10.1594",
     "title": "AI 모델의 학습 데이터세트 관리와 상호운용성 지원을 위한 메타데이터",
     "profile": "③ AI 데이터세트",
-    "note": "키는 원 표준의 클래스·속성명. koai 접두어는 이 표준의 네임스페이스(원 표준 부록 Ⅰ의 https://knowledgemap.kr/koai/model# 대신 TTA 네임스페이스). 원 표준이 실재하지 않는 외부 용어로 표기한 속성은 같은 뜻의 실재 용어로 매핑(4절 <표 4-3> 비고). license는 객체마다 범위가 달라(모델 IRI, 데이터세트·문서 문자열) 형 변환을 두지 않으므로 모델의 라이선스는 {\"@id\": ...}로 적는다.",
-    "unitNote": "원 표준이 자유 텍스트로 둔 단위(<표 6-5> unit '%, sec, tokens' / <표 6-7> metricUnit '비율, %, 점수')를 qudt:unit(QUDT 단위 IRI, 규범)으로 승격하고 unitCode·metricUnitCode(qudt:ucumCode)를 함께 둔다. 단위별 대응은 4.6과 부속서 C. 요소 키 unit과 겹치므로 QUDT 단위 네임스페이스 접두어(unit:)는 두지 않는다 — JSON 데이터에서는 단위를 전체 IRI(예: http://qudt.org/vocab/unit/PERCENT)로 적는다."
+    "note": "키는 원 표준의 클래스·속성명. koai 접두어는 이 표준의 네임스페이스(원 표준 부록 Ⅰ의 https://knowledgemap.kr/koai/model# 대신 TTA 네임스페이스). 원 표준이 실재하지 않는 외부 용어로 표기한 속성은 같은 뜻의 실재 용어로 매핑(6.2절 각 표 (다)의 비고). license는 객체마다 범위가 달라(모델 IRI, 데이터세트·문서 문자열) 형 변환을 두지 않으므로 모델의 라이선스는 {\"@id\": ...}로 적는다.",
+    "unitNote": "원 표준이 자유 텍스트로 둔 단위(<표 6-5> unit '%, sec, tokens' / <표 6-7> metricUnit '비율, %, 점수')를 qudt:unit(QUDT 단위 IRI, 규범)으로 승격하고 unitCode·metricUnitCode(qudt:ucumCode)를 함께 둔다. 단위별 대응은 6.4와 부속서 C. 요소 키 unit과 겹치므로 QUDT 단위 네임스페이스 접두어(unit:)는 두지 않는다 — JSON 데이터에서는 단위를 전체 IRI(예: http://qudt.org/vocab/unit/PERCENT)로 적는다."
   }
 }

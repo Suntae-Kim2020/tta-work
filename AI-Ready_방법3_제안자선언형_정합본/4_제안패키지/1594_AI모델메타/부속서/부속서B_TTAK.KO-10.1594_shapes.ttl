@@ -5,9 +5,9 @@
 # 이용조건 표시 근거: 운영요령 제19조의3제7항 · 작성지침 6.6
 # ============================================================================
 # SHACL 검증 스키마 — TTAK.KO-10.1594
-# 4절 요소 정의표(원천)에서 생성: 객체별 필수 여부 → sh:minCount, 다중성(최대 1) → sh:maxCount,
-# 코드(4.5) → sh:in, 단위(4.6) → sh:pattern, 데이터 유형 → sh:datatype / sh:nodeKind.
-# 하위 객체(TrainingSet·ValidationSet·TestSet, HyperParameter)는 상위 객체의 제약을 상속해 형상에 함께 둔다(4.7).
+# 6.2절 요소 정의표(원천)에서 생성: 객체별 필수 여부 → sh:minCount, 다중성(최대 1) → sh:maxCount,
+# 코드(6.3) → sh:in, 단위(6.4) → sh:pattern, 데이터 유형 → sh:datatype / sh:nodeKind.
+# 하위 객체(TrainingSet·ValidationSet·TestSet, HyperParameter)는 상위 객체의 제약을 상속해 형상에 함께 둔다(6.5).
 
 @prefix dcat: <http://www.w3.org/ns/dcat#> .
 @prefix dct: <http://purl.org/dc/terms/> .
@@ -65,7 +65,7 @@ koai:AIModelShape a sh:NodeShape ; ;
 koai:ModelDerivationShape a sh:NodeShape ; ;
   sh:targetClass koai:ModelDerivation ;
   sh:property [ sh:path koai:derivativeModel ; sh:name "파생 모델" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:message "파생 모델(koai:derivativeModel): 필수 · 최대 1개 · IRI" ] ;
-  sh:property [ sh:path koai:derivativeMethod ; sh:name "파생 방식" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "Finetune" "Distill" "Merge" ) ; sh:message "파생 방식(koai:derivativeMethod): 필수 · 최대 1개 · 4.5 허용값 중 하나" ] ;
+  sh:property [ sh:path koai:derivativeMethod ; sh:name "파생 방식" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "Finetune" "Distill" "Merge" ) ; sh:message "파생 방식(koai:derivativeMethod): 필수 · 최대 1개 · 6.3 허용값 중 하나" ] ;
   sh:property [ sh:path koai:derivativeDate ; sh:name "파생일" ; sh:maxCount 1 ; sh:datatype xsd:dateTime ; sh:message "파생일(koai:derivativeDate): 최대 1개 · xsd:dateTime" ] ;
   sh:property [ sh:path koai:derivativeNote ; sh:name "파생 비고" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "파생 비고(koai:derivativeNote): 최대 1개" ] .
 
@@ -214,7 +214,7 @@ koai:MetricShape a sh:NodeShape ; ;
   sh:property [ sh:path koai:metricName ; sh:name "지표 이름" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "지표 이름(koai:metricName): 필수 · 최대 1개" ] ;
   sh:property [ sh:path dct:description ; sh:name "지표 설명" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "지표 설명(dct:description): 최대 1개" ] ;
   sh:property [ sh:path koai:metricType ; sh:name "지표 유형" ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "지표 유형(koai:metricType): 필수 · 최대 1개" ] ;
-  sh:property [ sh:path koai:preferredDirection ; sh:name "선호 방향" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "maximize" "minimize" ) ; sh:message "선호 방향(koai:preferredDirection): 필수 · 최대 1개 · 4.5 허용값 중 하나" ] ;
+  sh:property [ sh:path koai:preferredDirection ; sh:name "선호 방향" ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:in ( "maximize" "minimize" ) ; sh:message "선호 방향(koai:preferredDirection): 필수 · 최대 1개 · 6.3 허용값 중 하나" ] ;
   sh:property [ sh:path koai:hasFormula ; sh:name "산식" ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:message "산식(koai:hasFormula): 최대 1개" ] ;
   sh:property [ sh:path koai:usedInTask ; sh:name "사용 태스크" ; sh:nodeKind sh:IRI ; sh:message "사용 태스크(koai:usedInTask): IRI" ] ;
   sh:property [ sh:path koai:referenceURL ; sh:name "참조 링크" ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:message "참조 링크(koai:referenceURL): 최대 1개 · IRI" ] ;
